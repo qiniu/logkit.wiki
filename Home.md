@@ -1,19 +1,20 @@
-logkit快速开始
+Logkit快速开始
 ======
 
 简介
 ------
 
-logkit是Pandora开发的一个通用的日志收集工具，可以将不同数据源的数据方便的发送到Pandora进行数据分析，除了基本的数据发送功能，logkit还有容错、并发、监控、删除等功能。
+Logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志收集工具，可以将不同数据源的数据方便的发送到Pandora进行数据分析，除了基本的数据发送功能，Logkit还有容错、并发、监控、删除等功能。
 
 支持的数据源
 ------
 
-1. 文件(包括csv格式的文件，kafka-rest日志文件，nginx日志文件等,并支持以[grok](https://www.elastic.co/blog/do-you-grok-grok)的方式解析日志)
-2. MySQL
-3. Microsoft SQL Server(MSSQL)
-4. ElasticSearch
-5. MongoDB
+* [File Reader](https://github.com/qiniu/logkit/wiki/File-Reader): 包括csv格式的文件，kafka-rest日志文件，nginx日志文件等,并支持以grok的方式解析日志。
+* [ElasticSearch Reader](https://github.com/qiniu/logkit/wiki/ElasticSearch-Reader): 读取ElasticSearch中的数据。
+* [MongoDB Reader](https://github.com/qiniu/logkit/wiki/MongoDB-Reader): 读取MongoDB中的数据。
+* [MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader): 读取MySQL中的数据。
+* [MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader): 读取Microsoft SQL Server中的数据。
+* [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader): 读取Kafka中的数据。
 
 工作方式
 -----
