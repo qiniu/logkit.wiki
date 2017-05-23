@@ -7,10 +7,10 @@
 1. `batch_size` 可选，每读取多少数据作为一个batch，单位为byte。默认2097152（2MB:`2*1024*1024`）
 1. `batch_interval` 可选，每读取多长时间作为一个batch，无论batch达到多少都直接进行解析和发送。默认60秒
 1. `batch_try_times` 可选，每个batch最多尝试发送多少次，如果仍然发送失败，则抛弃该数据。默认永远不抛弃数据始终重试
-1. `reader` 格式为`map[string]string`的配置，详细配置见wiki`reader`部分
-1. `parser` 格式为`map[string]string`的配置，用来配置日志解析方式，详细配置见wiki`parser`部分
-1. `senders` 格式为`map[string]string`组成的数组，用来配置日志发送的策略，详细配置见wiki`senders`部分
-1. `cleaner`  格式为`map[string]string`组成的数组，用来配置日志的删除策略，详细配置见wiki`cleaner`部分
+1. `reader` 格式为`map[string]string`的配置，详细配置见[wiki`readers`部分](https://github.com/qiniu/logkit/wiki/Readers)。
+1. `parser` 格式为`map[string]string`的配置，用来配置日志解析方式，详细配置见[wiki`parsers`部分](https://github.com/qiniu/logkit/wiki/Parsers)。
+1. `senders` 格式为`map[string]string`组成的数组，用来配置日志发送的策略，详细配置见[wiki`senders`部分](https://github.com/qiniu/logkit/wiki/Senders)。
+1. `cleaner`  格式为`map[string]string`组成的数组，用来配置日志的删除策略，详细配置见[wiki`cleaner`部分](https://github.com/qiniu/logkit/wiki/Cleaner)。
 
 ## 注意
 
