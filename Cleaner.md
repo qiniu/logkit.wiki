@@ -16,7 +16,7 @@ cleaner是logkit提供的日志删除功能，可以方便用户删除已经读�
 1. `reserve_file_number` 最大保留的已读取文件数，当超过这个数量时就会把多出的文件删除，默认为保留10个.
 1. `reserve_file_size` 最大保留已读文件总大小，当已读文件的总大小超过这个值时，会把最老的那部分删掉，默认保留10GB，单位为MB.
 
-### 多个runner读取同一份日志时的Cleaner
+## 多个runner读取同一份日志时的Cleaner
 
 1. cleaner的主要功能是删除的控制，当日志只被一个runner读取时，建议配置cleaner来控制日志的删除。
 1. 当同一个日志目录有多个runner在读取时，如果不启用cleaner，则表示该runner放弃控制日志的删除。
