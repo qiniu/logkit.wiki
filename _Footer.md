@@ -1,1 +1,1 @@
-[快速开始](https://github.com/qiniu/logkit/wiki) [Pandora](https://pandora-docs.qiniu.com)
+[快速开始](https://github.com/qiniu/logkit/wiki) | [Pandora](https://pandora-docs.qiniu.com)
