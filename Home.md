@@ -6,22 +6,31 @@ Logkit快速开始
 
 Logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志收集工具，可以将不同数据源的数据方便的发送到Pandora进行数据分析，除了基本的数据发送功能，Logkit还有容错、并发、监控、删除等功能。
 
-支持的数据源
+【收集数据】支持的数据源
 ------
 
-* [File Reader](https://github.com/qiniu/logkit/wiki/File-Reader): 包括csv格式的文件，kafka-rest日志文件，nginx日志文件等,并支持以grok的方式解析日志。
+* [File Reader](https://github.com/qiniu/logkit/wiki/File-Reader): 读取文件中的日志数据，包括csv格式的文件，kafka-rest日志文件，nginx日志文件等,并支持以grok的方式解析日志。
 * [ElasticSearch Reader](https://github.com/qiniu/logkit/wiki/ElasticSearch-Reader): 读取ElasticSearch中的数据。
 * [MongoDB Reader](https://github.com/qiniu/logkit/wiki/MongoDB-Reader): 读取MongoDB中的数据。
 * [MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader): 读取MySQL中的数据。
 * [MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader): 读取Microsoft SQL Server中的数据。
 * [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader): 读取Kafka中的数据。
 
+【发送数据】支持的发送服务端
+------
+
+1. [Pandora Sender](https://github.com/qiniu/logkit/wiki/Pandora-Sender): 发送到Pandora(七牛大数据处理平台)。
+1. [ElasticSearch Sender](https://github.com/qiniu/logkit/wiki/ElasticSearch-Sender): 发送到ElasticSearch。
+1. [File Sender](https://github.com/qiniu/logkit/wiki/File-Sender): 发送到本地文件。
+1. [InfluxDB Sender](https://github.com/qiniu/logkit/wiki/InfluxDB-Sender): 发送到InfluxDB。
+1. [MongoDB Accumulate Sender](https://github.com/qiniu/logkit/wiki/Mongodb-Accumulate-Sender): 聚合后发送到MongoDB。
+
 工作方式
 -----
-logkit本身支持多种数据源，并且可以同时发送多个数据源的数据到Pandora，每个数据源对应一个逻辑上的runner，一个runner负责一个数据源的数据推送，工作原理如下图所示
+Logkit本身支持多种数据源，并且可以同时发送多个数据源的数据到Pandora，每个数据源对应一个逻辑上的runner，一个runner负责一个数据源的数据推送，工作原理如下图所示
 
 
-![logkit 工作原理图](https://qiniu.github.io/pandora-docs/_media/logkit.png)
+![Logkit 工作原理图](https://qiniu.github.io/pandora-docs/_media/logkit.png)
 
 使用方式
 ------
