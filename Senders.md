@@ -1,4 +1,10 @@
-Senders的主要作用是将Parser后的数据发送至Sender支持的各类服务，目前支持发送到的服务包括： Pandora(七牛大数据处理平台)、ElasticSearch、File(发送到本地文件)、InfluxDB、MongoDB五种服务。
+Senders的主要作用是将Parser后的数据发送至Sender支持的各类服务，目前支持发送到的服务包括： Pandora、ElasticSearch、File、InfluxDB、MongoDB五种服务。
+
+1. [Pandora Sender](https://github.com/qiniu/logkit/wiki/Pandora-Sender): 发送到Pandora(七牛大数据处理平台)。
+1. [ElasticSearch Sender](https://github.com/qiniu/logkit/wiki/ElasticSearch-Sender): 发送到ElasticSearch。
+1. [File Sender](https://github.com/qiniu/logkit/wiki/File-Sender): 发送到本地文件。
+1. [InfluxDB Sender](https://github.com/qiniu/logkit/wiki/InfluxDB-Sender): 发送到InfluxDB。
+1. [MongoDB Accumulate Sender](https://github.com/qiniu/logkit/wiki/Mongodb-Accumulate-Sender): 聚合后发送到MongoDB。
 
 除了上述五种发送到服务之外，logkit还支持一种发送到本地磁盘进行数据发送预处理的模式(`fault_tolerant`设置为true，`ft_strategy`设置为`always_save`)，进行了`fault_tolerant`模式设置后，数据的reader/parser就和发送异步，数据可以持续读取并解析进入磁盘队列，sender则可以多线程发送，可以有效提升发送效率，并发发送数据。
 
