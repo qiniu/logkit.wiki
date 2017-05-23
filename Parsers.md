@@ -3,7 +3,7 @@ Parser 是在数据被logkit读取后，用户可以根据需要定制化的解�
 目前logkit已经内置7中数据解析方式，他们分别为：
 
 1. `csv`(按行通过分隔符解析)
-1. `json`(按行通过json反序列化解析)
+1. `json`(通过json反序列化解析)
 1. `grok`(通过配置grok pattern解析)
 1. `_sql`(内置的sql解析)
 1. `qiniulog`(七牛开源的golang日志库日志格式解析)
