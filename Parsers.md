@@ -1,0 +1,35 @@
+Parser 是在数据被logkit读取后，用户可以根据需要定制化的解析日志格式，抽取数据中的字段，转化为结构化数据的方式。
+
+目前logkit已经内置7中数据解析方式，他们分别为：
+
+1. `csv`(按行通过分隔符解析)
+1. `json`(按行通过json反序列化解析)
+1. `grok`(通过配置grok pattern解析)
+1. `_sql`(内置的sql解析)
+1. `qiniulog`(七牛开源的golang日志库日志格式解析)
+1. `kafkarest`(Kafkarest日志解析)
+1. `raw`(直接按行读取返回)
+
+若上述内置的解析器依旧无法满足您的需求，Logkit也支持用户根据需要自己实现解析逻辑，只需要实现如下两个接口。具体的构建方式参见[自定义Parser和Sender]()。
+
+```
+type LogParser interface {
+    Name() string
+    // parse lines into structured datas
+    Parse(lines []string) (datas []sender.Data, err error)
+}
+```
+
+## Parser 典型配置如下
+
+```
+    "parser":{
+        "name":"req_csv",
+        "type":"csv"
+    },
+```
+
+1. `name` parser的name，用来标识
+2. `type` parser的类型
+
+根据不同的Parser，还需要填写其他特定Parser相关的配置文件，详情请参阅各Parser的配置页面。
