@@ -1,0 +1,14 @@
+JSON Parser 是通过json反序列化解析日志的方式。若日志的json格式不规范，则解析失败，解析失败的数据会被忽略。
+
+## 典型配置如下
+
+```
+    "parser":{
+        "name":"req_json",
+        "type":"json",
+        "labels":"machine nb110,team pandora"
+    },
+```
+
+* JSON parser是一个schema free的parser，会把json的字符串反序列化成map[string]interface{}，然后交由sender做处理。
+* labels中定义的标签如果跟数据有冲突，labels中的标签会被舍弃
