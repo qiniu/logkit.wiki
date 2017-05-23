@@ -92,4 +92,4 @@ logkit.conf是logkit工具本身的配置文件，主要用于指定logkit运行
 
 对于csv文件的上传，只需要修改上述配置文件的`log_path`,`csv_schema`,`pandora_ak`,`pandora_sk`,`pandora_repo_name`就完成了一个基本的上传csv文件的logkit配置。
 
-** 对于需要更多数据源类型的使用者，可以接着阅读[更多内容](https://github.com/qiniu/logkit/blob/develop/README.md)。**
+### 对于需要更多数据源类型的使用者，可以接着阅读[更多内容](https://github.com/qiniu/logkit/blob/master/README.md)。
