@@ -25,11 +25,13 @@ type LogParser interface {
 ```
     "parser":{
         "name":"req_csv",
-        "type":"csv"
+        "type":"csv",
+        "labels":"machine nb110,team pandora"
     },
 ```
 
 1. `name` parser的name，用来标识
 2. `type` parser的类型
+3. `labels` 对于所有的Parser，我们均提供了标签功能，用于记录一些额外的信息，添加到结构化的数据字段中，如常见的日志所在机器、业务所述团队等信息，`labels`的写法则是标签名称和数值以空格隔开`<标签名> <标签内容>`，多个标签提供逗号分隔。
 
 根据不同的Parser，还需要填写其他特定Parser相关的配置文件，详情请参阅各Parser的配置页面。
