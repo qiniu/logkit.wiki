@@ -2,13 +2,13 @@ Parser 是在数据被logkit读取后，用户可以根据需要定制化的解�
 
 目前logkit已经内置7中数据解析方式，他们分别为：
 
-1. `csv`(按行通过分隔符解析)
-1. `json`(通过json反序列化解析)
-1. `grok`(通过配置grok pattern解析)
-1. `_sql`(内置的sql解析)
-1. `qiniulog`(七牛开源的golang日志库日志格式解析)
-1. `kafkarest`(Kafkarest日志解析)
-1. `raw`(直接按行读取返回)
+1. `csv`(按行通过分隔符解析): [csv parser](https://github.com/qiniu/logkit/wiki/CSV-Parser)
+1. `json`(通过json反序列化解析): [json parser](https://github.com/qiniu/logkit/wiki/JSON-Parser)
+1. `grok`(通过配置grok pattern解析): [grok parser](https://github.com/qiniu/logkit/wiki/Grok-Parser)
+1. `_sql`(内置的sql解析): [Inner SQL Parser](https://github.com/qiniu/logkit/wiki/Inner-SQL-Parser)
+1. `qiniulog`(七牛开源的golang日志库日志格式解析): [Qiniu Log Parser](https://github.com/qiniu/logkit/wiki/Qiniu-Log-Parser)
+1. `kafkarest`(Kafkarest日志解析): [KafkaRestLog Parser](https://github.com/qiniu/logkit/wiki/KafkaRestLog-Parser)
+1. `raw`(直接按行读取返回): [Raw Parser](https://github.com/qiniu/logkit/wiki/Raw-Parser)
 
 若上述内置的解析器依旧无法满足您的需求，Logkit也支持用户根据需要自己实现解析逻辑，只需要实现如下两个接口。具体的构建方式参见[自定义Parser和Sender]()。
 
