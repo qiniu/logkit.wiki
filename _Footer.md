@@ -1,1 +1,1 @@
-[快速开始](https://github.com/qiniu/logkit/wiki) | [Pandora](https://pandora-docs.qiniu.com) | [Readers](https://github.com/qiniu/logkit/wiki/Readers) | [Parsers](https://github.com/qiniu/logkit/wiki/Parsers) | [Senders](https://github.com/qiniu/logkit/wiki/Senders)
+:[快速开始](https://github.com/qiniu/logkit/wiki) | [Pandora](https://pandora-docs.qiniu.com) | [Readers](https://github.com/qiniu/logkit/wiki/Readers) | [Parsers](https://github.com/qiniu/logkit/wiki/Parsers) | [Senders](https://github.com/qiniu/logkit/wiki/Senders):
