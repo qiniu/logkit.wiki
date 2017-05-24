@@ -6,7 +6,7 @@ Logkit快速开始
 
 Logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志收集工具，可以将不同数据源的数据方便的发送到Pandora进行数据分析，除了基本的数据发送功能，Logkit还有容错、并发、监控、删除等功能。
 
-【收集数据】支持的数据源
+[收集数据]支持的数据源
 ------
 
 * [File Reader](https://github.com/qiniu/logkit/wiki/File-Reader): 读取文件中的日志数据，包括csv格式的文件，kafka-rest日志文件，nginx日志文件等,并支持以grok的方式解析日志。
@@ -16,7 +16,7 @@ Logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 * [MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader): 读取Microsoft SQL Server中的数据。
 * [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader): 读取Kafka中的数据。
 
-【发送数据】支持的发送服务端
+[发送数据]支持的发送服务端
 ------
 
 1. [Pandora Sender](https://github.com/qiniu/logkit/wiki/Pandora-Sender): 发送到Pandora(七牛大数据处理平台)。
