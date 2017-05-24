@@ -25,6 +25,13 @@ Logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 1. [InfluxDB Sender](https://github.com/qiniu/logkit/wiki/InfluxDB-Sender): 发送到InfluxDB。
 1. [MongoDB Accumulate Sender](https://github.com/qiniu/logkit/wiki/Mongodb-Accumulate-Sender): 聚合后发送到MongoDB。
 
+典型使用场景
+-----
+
+1. 收集业务日志(包括nginx等基础组件日志)至Pandora进行大数据分析
+1. 将MongoDB/MySQL/MSSQL/ElasticSearch/Kafka中的数据导入Pandora进行大数据分析
+
+
 工作方式
 -----
 Logkit本身支持多种数据源，并且可以同时发送多个数据源的数据到Pandora，每个数据源对应一个逻辑上的runner，一个runner负责一个数据源的数据推送，工作原理如下图所示
