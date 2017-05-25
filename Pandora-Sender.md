@@ -16,6 +16,7 @@
         "flow_rate_limit":"1024",
         "pandora_schema":"field1 pandora_field1,field2,field3 pandora_field3,...",
         "pandora_auto_create":"pandora_field1 *s,field2 l,pandora_field3 d,field4 f",
+        "pandora_gzip":"false",
         "pandora_schema_update_interval":"300"
 }
 ```
@@ -44,6 +45,7 @@
 1. **自动创建Pandora数据源**，通过`pandora_auto_create`字段创建。
 1. **流量控制**，通过`request_rate_limit`以及`flow_rate_limit`可以控制每秒的请求数以及每秒的请求数据量。
 1. **字段选择与别名**，通过`pandora_schema`可以选择要发送到Pandora的字段，同时可以将Parser出的字段名通过别名的方式与Pandora的名字进行一一对应。
+1. `pandora_gzip` *可选字段*, 是否使用gzip压缩传输数据，默认不压缩。注意，压缩会占用CPU资源，但是会节省带宽，有利有弊，请根据业务情况选择。
 1. **类型转换**，对于解析到的如`string`，`long`等类型，会根据Pandora实际创建的数据源字段类型，进行一定的类型转换，可以进行类型转换的Pandora字段包括`string`(转换为字符串), `long`(转换为int64整型), `float`(转换为float64浮点型), `date`(转换为rfc3339格式的字符串时间表示)，支持的转换为时间类型的数据包括：
     - 精确到`微秒`的整型（可以从数字、字符串中提取）
     - `2006/01/02 15:04:05`,
