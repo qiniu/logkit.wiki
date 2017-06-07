@@ -32,7 +32,7 @@
 1. `request_rate_limit` *可选字段*，每秒请求数限制，默认不限速，注意填写的为数字字符串，如`"500"`,表示每秒限制最多500个请求。注意，限速并发准确值，会有数值上的偏差，偏差范围在每秒`20`个请求以内。
 1. `flow_rate_limit` *可选字段*, 每秒的流量限制，单位为`KB`,默认不限速，注意填写的为数字字符串，如`"1024"`，表示限速每秒`1024KB`，注意，限速并发准确值，会有数值上的偏差，偏差范围在`1KB`以内。**若单个batch的大小超过了流量限制，Logkit会将batch一拆为二。警告：若单个点的大小超过了流量限速的最大限制，logkit将发送不出该点，请根据单条日志大小谨慎配置。**
 1. `pandora_gzip` *可选字段*, 是否使用gzip压缩传输数据，默认不压缩。注意，压缩会占用CPU资源，但是会节省带宽，有利有弊，请根据业务情况选择。
-1. `pandora_uuid` *可选字段*，是否在数据结果中自动生成UUID，UUID的生成规则采用RFC4122中描述的[V4版本](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_.28random.29)，Random规则生成。在发现数据中出现重复时，可以使用logkit的`padnora_uuid`功能，在数据中自动生成一个`Pandora_UUID`字段，该字段保证了发送出去的每一条数据都拥有一个唯一的UUID，可以用于数据去重等需要。
+1. `pandora_uuid` *可选字段*，是否在数据结果中自动生成`Pandora_UUID`字段，`Pandora_UUID`的生成规则采用RFC4122中描述的[V4版本](https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_.28random.29)Random规则生成。`padnora_uuid`功能在数据中自动生成一个`Pandora_UUID`字段，该字段保证了发送出去的每一条数据都拥有一个唯一的UUID，可以用于数据去重等需要。
 1. `pandora_auto_create` *可选字段*，该字段表示字段创建，默认为空，不自动创建。若填写该字段，则表示自动创建。repo的DSL创建规则为`<字段名称> <类型>`,字段名称和类型用空格符隔开，不同自动用逗号隔开。若字段必填，则在类型前加`*`号表示。
     * pandora date类型：`date`,`DATE`,`d`,`D`
     * pandora long类型：`long`,`LONG`,`l`,`L`
