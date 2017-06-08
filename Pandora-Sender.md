@@ -47,6 +47,7 @@
 ## 常见功能
 
 1. **自动创建Pandora数据源**，通过`pandora_auto_create`字段创建。
+1. **自动添加Pandora数据字段**，通过`pandora_schema_free`字段，可以自动更新Pandora的数据源，添加字段。
 1. **流量控制**，通过`request_rate_limit`以及`flow_rate_limit`可以控制每秒的请求数以及每秒的请求数据量，若设置的batchsize过大导致流量限制，Logkit会自动将batch拆分。
 1. **压缩传输**， 通过`pandora_gzip`配置，可以选择使用gzip压缩的方式传输数据，大大节约带宽。
 1. **字段选择与别名**，通过`pandora_schema`可以选择要发送到Pandora的字段，同时可以将Parser出的字段名通过别名的方式与Pandora的名字进行一一对应。
