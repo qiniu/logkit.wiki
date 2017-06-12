@@ -35,7 +35,7 @@ MicroSoft SQL Server Reader是以定时任务的形式去执行sql语句，将sq
 * `mssql_offset_key`: 指定一个mssql的列名，作为offset的记录，类型必须是整型。每次查询会指定这个key做where条件限制，避免单次查询性能消耗过大。
 * `mssql_limit_batch`: `mssql_sql`的语句，若数据量大，可以填写该字段，分批次查询。
     - 若`mssql_offset_key`存在，假设填写为100，则查询范式为`select * from table where mssql_offset_key >= 0 and mssql_offset_key < 0 + 100`;
-    - 若没填写`mssql_offset_key`，则类似于 `select * from table limit 0,100`。
+    - 若没填写`mssql_offset_key`，则直接执行整个SQL `select * from table`，没有分页。
 * `mssql_exec_onstart`: `true`表示启动时执行一次，以后再按cron处理;`false`则表示到cron预设的时间才执行，默认为true。
 * `魔法变量`: 目前支持`年`,`月`,`日`,`时`,`分`,`秒`的魔法变量。
     - @(YYYY) 年份
