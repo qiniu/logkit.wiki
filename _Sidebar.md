@@ -22,6 +22,7 @@
     1. [InfluxDB Sender](https://github.com/qiniu/logkit/wiki/InfluxDB-Sender)
     1. [MongoDB Accumulate Sender](https://github.com/qiniu/logkit/wiki/Mongodb-Accumulate-Sender)
   - [Cleaner](https://github.com/qiniu/logkit/wiki/Cleaner)
+* [基础信息采集](https://github.com/qiniu/logkit/wiki/%E5%9F%BA%E7%A1%80%E4%BF%A1%E6%81%AF%E9%87%87%E9%9B%86)
 * [自定义Parser和Sender](https://github.com/qiniu/logkit/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89Parser%E5%92%8CSender)
 * [监控](https://github.com/qiniu/logkit/wiki/%E7%9B%91%E6%8E%A7)
 * [最佳实践](https://github.com/qiniu/logkit/wiki/Best-Practice)
