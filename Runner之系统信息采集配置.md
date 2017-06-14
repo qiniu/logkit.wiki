@@ -61,34 +61,34 @@ metric配置： `{"type":"processes"}`
 
 ### 共有
 
-* "blocked":  不可中断的睡眠状态下的进程数, 进程标志位为：`'U', 'D', 'L'`
-* "zombies":  僵尸态进程数， 进程标志位为：`'Z'`
-* "stopped":  暂停状态进程数，进程标志位为：`'T'`
-* "running":  运行中的进程数，进程标志位为：`'R'`
-* "sleeping": 可中断进程数，进程标志位为：`'S'`
-* "total":   总进程数
-* "unknown": 未知状态进程数
+* "processes_blocked":  不可中断的睡眠状态下的进程数, 进程标志位为：`'U', 'D', 'L'`
+* "processes_zombies":  僵尸态进程数， 进程标志位为：`'Z'`
+* "processes_stopped":  暂停状态进程数，进程标志位为：`'T'`
+* "processes_running":  运行中的进程数，进程标志位为：`'R'`
+* "processes_sleeping": 可中断进程数，进程标志位为：`'S'`
+* "processes_total":   总进程数
+* "processes_unknown": 未知状态进程数
 
 ### 系统特定
 	
 #### `freebsd`相关
 
-* "idle": 挂起的空闲进程数，进程标志位为：`'I'`
-* "wait": 等待中的进程数，进程标志位为：`'W'`
+* "processes_idle": 挂起的空闲进程数，进程标志位为：`'I'`
+* "processes_wait": 等待中的进程数，进程标志位为：`'W'`
 
 #### `darwin`相关
 
-* "idle": 挂起的空闲进程数，进程标志位为：`'I'`
+* "processes_idle": 挂起的空闲进程数，进程标志位为：`'I'`
 
 #### `openbsd`相关
 
-* "idle": 挂起的空闲进程数，进程标志位为：`'I'`
+* "processes_idle": 挂起的空闲进程数，进程标志位为：`'I'`
 
 #### `linux`相关
 
-* "dead": 回收中的进程数，进程标志位为：`'X'`
-* "paging": 等待中的进程数，进程标志位为：`'W'`
-* "total_threads": 总线程数
+* "processes_dead": 回收中的进程数，进程标志位为：`'X'`
+* "processes_paging": 等待中的进程数，进程标志位为：`'W'`
+* "processes_total_threads": 总线程数
 
 
 ## 系统--网络(netstat)
