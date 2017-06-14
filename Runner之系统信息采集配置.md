@@ -146,11 +146,40 @@ metric配置： {"type":"swap"},
 
 metric配置： {"type":"cpu"}
 
-## 系统--内核(kernel_vmstat)
+### CPU 总量
+
+* "time_user":       用户进程用时
+* "time_system":     系统内核用时
+* "time_idle":       空闲CPU用时
+* "time_nice":       优先级调度用时
+* "time_iowait":     iowait用时
+* "time_irq":        中断用时
+* "time_softirq":    软中断用时
+* "time_steal":      Steal用时
+* "time_guest":      Guest用时
+* "time_guest_nice": GuestNice用时
+* "cpu":             CPU序号名称
+
+### CPU 用量
+
+* "usage_user":       用户用量百分比(0~100)
+* "usage_system":     系统用量百分比(0~100)
+* "usage_idle":       空闲百分比(0~100)
+* "usage_nice":       优先级调度程序用量百分比(0~100)
+* "usage_iowait":     IOwait时间占比(0~100)
+* "usage_irq":        中断时间占比(0~100)
+* "usage_softirq":    软中断时间占比(0~100)
+* "usage_steal":      虚拟CPU的竞争等待时间占比(0~100)
+* "usage_guest":      虚拟进程的CPU用时占比(0~100)
+* "usage_guest_nice": 虚拟进程CPU调度用时占比(0~100)
+* "cpu":              CPU序号名称
+
+
+## 系统--内核(kernel_vmstat) *仅Linux系统适用*
 
 metric配置： {"type":"kernel_vmstat"},
 
-## 系统--内核(kernel)
+## 系统--内核(kernel) *仅Linux系统适用*
 
 metric配置： {"type":"kernel"},
 
