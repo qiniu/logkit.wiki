@@ -128,13 +128,13 @@ metric配置： {"type":"net"}
 metric配置： {"type":"mem"}
 
 * "total":             内存总数
-* "available":         vm.Available,
-* "used":              vm.Used,
-* "free":              vm.Free,
-* "cached":            vm.Cached,
-* "buffered":          vm.Buffers,
-* "active":            vm.Active,
-* "inactive":          vm.Inactive,
+* "available":         可用内存数
+* "used":              已用内存数
+* "free":              空闲内存
+* "cached":            用于缓存的内存
+* "buffered":          文件buffer内存
+* "active":            活跃使用的内存总数，包括cache和buffer内存
+* "inactive":          空闲的内存数，包括free和avalible的内存
 * "used_percent":      内存已用百分比(0~100)
 * "available_percent": 内存剩余百分比(0~100)
 
