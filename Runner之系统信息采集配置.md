@@ -47,17 +47,49 @@
 
 metric配置： `{"type":"system"}`
 
-* "load1": 1分钟平均
-* "load5": 5分钟平均load值
-* "load15": 15分钟的平均load值
-* "n_users": 用户数
-* "n_cpus": CPU核数
-* "uptime": 系统启动时间
-* "uptime_format": 格式化的系统运行时间
+* "system_load1": 1分钟平均
+* "system_load5": 5分钟平均load值
+* "system_load15": 15分钟的平均load值
+* "system_n_users": 用户数
+* "system_n_cpus": CPU核数
+* "system_uptime": 系统启动时间
+* "system_uptime_format": 格式化的系统运行时间
 
 ## 系统--进程信息(processes)
 
 metric配置： `{"type":"processes"}`
+
+### 共有
+
+* "blocked":  不可中断的睡眠状态下的进程数, 进程标志位为：`'U', 'D', 'L'`
+* "zombies":  僵尸态进程数， 进程标志位为：`'Z'`
+* "stopped":  暂停状态进程数，进程标志位为：`'T'`
+* "running":  运行中的进程数，进程标志位为：`'R'`
+* "sleeping": 可中断进程数，进程标志位为：`'S'`
+* "total":   总进程数
+* "unknown": 未知状态进程数
+
+### 系统特定
+	
+#### `freebsd`相关
+
+* "idle": 
+* "wait"
+
+#### `darwin`相关
+
+* "idle"
+
+#### `openbsd`相关
+
+* "idle"
+
+#### `linux`相关
+
+* "dead"
+* "paging"
+* "total_threads"
+
 
 ## 系统--网络(netstat)
 
