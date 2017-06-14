@@ -26,4 +26,4 @@
 * [自定义Parser和Sender](https://github.com/qiniu/logkit/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89Parser%E5%92%8CSender)
 * [监控](https://github.com/qiniu/logkit/wiki/%E7%9B%91%E6%8E%A7)
 * [最佳实践](https://github.com/qiniu/logkit/wiki/Best-Practice)
-
+* [Download](https://github.com/qiniu/logkit/wiki/Download)
