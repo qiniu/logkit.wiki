@@ -73,22 +73,22 @@ metric配置： `{"type":"processes"}`
 	
 #### `freebsd`相关
 
-* "idle": 
-* "wait"
+* "idle": 挂起的空闲进程数，进程标志位为：`'I'`
+* "wait": 等待中的进程数，进程标志位为：`'W'`
 
 #### `darwin`相关
 
-* "idle"
+* "idle": 挂起的空闲进程数，进程标志位为：`'I'`
 
 #### `openbsd`相关
 
-* "idle"
+* "idle": 挂起的空闲进程数，进程标志位为：`'I'`
 
 #### `linux`相关
 
-* "dead"
-* "paging"
-* "total_threads"
+* "dead": 回收中的进程数，进程标志位为：`'X'`
+* "paging": 等待中的进程数，进程标志位为：`'W'`
+* "total_threads": 总线程数
 
 
 ## 系统--网络(netstat)
