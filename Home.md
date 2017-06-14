@@ -6,6 +6,11 @@ Logkit快速开始
 
 Logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志收集工具，可以将不同数据源的数据方便的发送到Pandora进行数据分析，除了基本的数据发送功能，Logkit还有容错、并发、监控、删除等功能。
 
+下载
+-----
+
+请移步至[Download页面](https://github.com/qiniu/logkit/wiki/Download)
+
 收集数据 支持的数据源
 ------
 
