@@ -125,7 +125,18 @@ metric配置： {"type":"net"}
 
 ## 系统--内存(mem)
 
-metric配置： {"type":"mem"},
+metric配置： {"type":"mem"}
+
+* "total":             内存总数
+* "available":         vm.Available,
+* "used":              vm.Used,
+* "free":              vm.Free,
+* "cached":            vm.Cached,
+* "buffered":          vm.Buffers,
+* "active":            vm.Active,
+* "inactive":          vm.Inactive,
+* "used_percent":      内存已用百分比(0~100)
+* "available_percent": 内存剩余百分比(0~100)
 
 ## 系统--CPU(swap)
 
