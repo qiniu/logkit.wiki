@@ -1,0 +1,88 @@
+除了日志收集之外，logkit还提供系统信息采集的功能，方便安装了logkit的用户可以同时把logkit作为机器的agent，采集机器以及机器上部署的常见基础组件的各类指标。
+
+# 配置说明
+
+一份基本的系统信息采集的配置文件如下：
+
+```
+{
+    "name":"metric",
+    "metric":[
+    	{"type":"system"},
+    	{"type":"processes"},
+    	{"type":"netstat"},
+    	{"type":"net"},
+    	{"type":"mem"},
+    	{"type":"swap"},
+    	{"type":"kernel_vmstat"},
+    	{"type":"kernel"},
+    	{"type":"disk"},
+    	{"type":"diskio"},
+    	{"type":"cpu"}
+     ],
+    "senders":[{
+        "name":"pandora_sender",
+        "sender_type":"pandora",
+        "pandora_ak":"<yourak>",
+        "pandora_sk":"<yoursk>",
+        "pandora_host":"https://pipeline.qiniu.com",
+        "pandora_repo_name":"metrics",
+        "pandora_region":"nb",
+	"pandora_schema_free":"true"
+}]
+}
+```
+
+可以看到配置文件的结构与用户日志数据采集的配置相似，只是去掉了原来的`reader`和`parser`模块，增加了`metric`模块。
+
+* `metric`模块包含了支持的各项系统信息采集的指标类别，下文会详细描述支持的各类指标以及指标的字段名称和含义说明。
+* `senders`模块则与runner之数据收集的sender配置相同，由于metric的字段较多，建议使用`pandora sender`时开启 `pandora_schema_free`功能，字段增加检测到的字段。
+
+**注意，若同时写了`metric`模块以及`reader`、`parser`模块，则只识别`metric`模块数据，`reader`和`parser`会被忽略。**
+
+
+# 指标类别说明
+
+## 系统--CPU
+
+metric配置： `{"type":"system"}`
+
+* "load1": 1分钟平均
+* "load5": 5分钟平均load值
+* "load15": 15分钟的平均load值
+* "n_users": 用户数
+* "n_cpus": CPU核数
+* "uptime": 系统启动时间
+* "uptime_format": 格式化的系统运行时间
+
+## 系统--CPU
+
+metric配置： `{"type":"processes"}`
+
+## 系统--CPU
+
+    	{"type":"netstat"},
+
+## 系统--CPU
+
+    	{"type":"net"},
+
+## 系统--CPU
+
+    	{"type":"mem"},
+
+## 系统--CPU
+
+    	{"type":"swap"},
+
+## 系统--CPU
+
+    	{"type":"kernel_vmstat"},
+
+## 系统--CPU
+
+    	{"type":"kernel"},
+
+    	{"type":"disk"},
+    	{"type":"diskio"},
+    	{"type":"cpu"}
