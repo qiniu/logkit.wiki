@@ -91,13 +91,37 @@ metric配置： `{"type":"processes"}`
 * "processes_total_threads": 总线程数
 
 
-## 系统--网络(netstat)
+## 系统--网络连接情况(netstat)
 
-metric配置： {"type":"netstat"},
+metric配置： {"type":"netstat"}
 
-## 系统--网络(net)
+* "netstat_tcp_established": `ESTABLISHED`状态的网络链接数
+* "netstat_tcp_syn_sent":    `SYN_SENT`状态的网络链接数
+* "netstat_tcp_syn_recv":    `SYN_RECV`状态的网络链接数
+* "netstat_tcp_fin_wait1":   `FIN_WAIT1`状态的网络链接数
+* "netstat_tcp_fin_wait2":   `FIN_WAIT2`状态的网络链接数
+* "netstat_tcp_time_wait":   `TIME_WAIT`状态的网络链接数
+* "netstat_tcp_close":       `CLOSE`状态的网络链接数
+* "netstat_tcp_close_wait":  `CLOSE_WAIT`状态的网络链接数
+* "netstat_tcp_last_ack":    `LAST_ACK`状态的网络链接数
+* "netstat_tcp_listen":      `LISTEN`状态的网络链接数
+* "netstat_tcp_closing":     `CLOSING`状态的网络链接数
+* "netstat_tcp_none":        `NONE`状态的网络链接数
+* "netstat_udp_socket":      `UDP`状态的网络链接数
 
-metric配置： {"type":"net"},
+## 系统--网络设备状态(net)
+
+metric配置： {"type":"net"}
+
+* "net_bytes_sent":   网卡发包总数(bytes)
+* "net_bytes_recv":   网卡收包总数(bytes)
+* "net_packets_sent": 网卡发包数量
+* "net_packets_recv": 网卡收包数量
+* "net_err_in":       网卡收包错误数量
+* "net_err_out":      网卡发包错误数量
+* "net_drop_in":      网卡收 丢包数量
+* "net_drop_out":     网卡发 丢包数量
+* "net_interface":    网卡设备名称
 
 ## 系统--内存(mem)
 
