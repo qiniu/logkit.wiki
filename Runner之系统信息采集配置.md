@@ -183,39 +183,39 @@ metric配置： {"type":"kernel_vmstat"}
 
 metric配置： {"type":"kernel"}
 
-* "interrupts": 内核中断次数
-* "context_switches": 内核上下文切换次数
-* "processes_forked": fork的进程数
-* "boot_time": 内核启动时间
-* "disk_pages_in": 磁盘换入数量
-* "disk_pages_out": 磁盘换出数量
+* "kernel_interrupts": 内核中断次数
+* "kernel_context_switches": 内核上下文切换次数
+* "kernel_processes_forked": fork的进程数
+* "kernel_boot_time": 内核启动时间
+* "kernel_disk_pages_in": 磁盘换入数量
+* "kernel_disk_pages_out": 磁盘换出数量
 
 ## 系统--磁盘(disk)
 
 metric配置： {"type":"disk"}
 
-* "path":         磁盘路径
-* "device":       磁盘设备名
-* "fstype":       文件系统类型
-* "total":        磁盘总大小
-* "free":         磁盘剩余大小
-* "used":         磁盘用量
-* "used_percent": 磁盘已用百分比
-* "inodes_total": 总inode数量
-* "inodes_free":  空闲的inode数量
-* "inodes_used":  适用的inode数量
+* "disk_path":         磁盘路径
+* "disk_device":       磁盘设备名
+* "disk_fstype":       文件系统类型
+* "disk_total":        磁盘总大小
+* "disk_free":         磁盘剩余大小
+* "disk_used":         磁盘用量
+* "disk_used_percent": 磁盘已用百分比
+* "disk_inodes_total": 总inode数量
+* "disk_inodes_free":  空闲的inode数量
+* "disk_inodes_used":  适用的inode数量
 
 ## 系统--磁盘IO(diskio)
 
 metric配置： {"type":"diskio"}
 
-* "reads":            磁盘被读的总次数
-* "writes":           磁盘被写的总次数
-* "read_bytes":       读取的总数据量
-* "write_bytes":      写入的总数据量
-* "read_time":        磁盘读取总用时
-* "write_time":       磁盘写入总用时
-* "io_time":          io总时间
-* "iops_in_progress": 运行中的每秒IO数据量
-* "name":             磁盘名称
+* "diskio_reads":            磁盘被读的总次数
+* "diskio_writes":           磁盘被写的总次数
+* "diskio_read_bytes":       读取的总数据量
+* "diskio_write_bytes":      写入的总数据量
+* "diskio_read_time":        磁盘读取总用时
+* "diskio_write_time":       磁盘写入总用时
+* "diskio_io_time":          io总时间
+* "diskio_iops_in_progress": 运行中的每秒IO数据量
+* "diskio_name":             磁盘名称
 
