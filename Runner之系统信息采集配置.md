@@ -43,7 +43,7 @@
 
 # 指标类别说明
 
-## 系统--CPU
+## 系统--概览(system)
 
 metric配置： `{"type":"system"}`
 
@@ -55,34 +55,43 @@ metric配置： `{"type":"system"}`
 * "uptime": 系统启动时间
 * "uptime_format": 格式化的系统运行时间
 
-## 系统--CPU
+## 系统--进程信息(processes)
 
 metric配置： `{"type":"processes"}`
 
-## 系统--CPU
+## 系统--网络(netstat)
 
-    	{"type":"netstat"},
+metric配置： {"type":"netstat"},
 
-## 系统--CPU
+## 系统--网络(net)
 
-    	{"type":"net"},
+metric配置： {"type":"net"},
 
-## 系统--CPU
+## 系统--内存(mem)
 
-    	{"type":"mem"},
+metric配置： {"type":"mem"},
 
-## 系统--CPU
+## 系统--CPU(swap)
 
-    	{"type":"swap"},
+metric配置： {"type":"swap"},
 
-## 系统--CPU
+## 系统--CPU(cpu)
 
-    	{"type":"kernel_vmstat"},
+metric配置： {"type":"cpu"}
 
-## 系统--CPU
+## 系统--内核(kernel_vmstat)
 
-    	{"type":"kernel"},
+metric配置： {"type":"kernel_vmstat"},
 
-    	{"type":"disk"},
-    	{"type":"diskio"},
-    	{"type":"cpu"}
+## 系统--内核(kernel)
+
+metric配置： {"type":"kernel"},
+
+## 系统--磁盘(disk)
+
+metric配置： {"type":"disk"},
+
+## 系统--磁盘IO(diskio)
+
+metric配置： {"type":"diskio"},
+
