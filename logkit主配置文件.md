@@ -2,10 +2,10 @@
 
 `logkit.conf`主配置参数如下:
 
-1. `max_procs` go的runtime.GOMAXPROCS
-1. `debug_level` 日志输出级别，0为debug，数字越高级别越高
-1. `bind_host` 可选项，监听的host及端口地址，默认不填则随机选择一个4000及以上的可用端口。
-1. `confs_path` 监听Runner配置文件夹，是一个列表，列表中的每一项都是一个监听的配置文件文件夹，如果每一项中文件夹下配置发生增加、减少或者变更，会根据配置创建相应的runner，每个conf文件是一个runner，可以使用表达式来监听文件夹。当符合表达式的文件夹增加或减少时，每隔十秒能检测出变动。
+1. `max_procs` *可选项*，go的runtime.GOMAXPROCS
+1. `debug_level` *可选项*，日志输出级别，0为debug，数字越高级别越高
+1. `bind_host` *可选项*，监听的host及端口地址，默认不填则随机选择一个4000及以上的可用端口。
+1. `confs_path` *必填项*，监听Runner配置文件夹，是一个列表，列表中的每一项都是一个监听的配置文件文件夹路径。**文件夹路径若为相对路径，则根据运行logkit路径为基础路径寻找相对路径**，如果每一项中文件夹下配置发生增加、减少或者变更，会根据配置创建相应的runner，每个conf文件是一个runner，可以使用表达式来监听文件夹。当符合表达式的文件夹增加或减少时，每隔十秒能检测出变动。
 1. `confs_path` 中最大能监听的文件数取决于系统的`fs.inotify.max_user_instances`，请谨慎添加，目前qiniu的服务器默认限制数在128.
 1. `clean_self_log` *可选项*，是否清理logkit本身产生的日志，默认删除 `./run/*.log-*` 匹配命中的日志文件，保留文件名时间戳最新的5个文件。
 1. `clean_self_dir` *可选项*，logkit本身日志的路径，默认为 `./run`
