@@ -11,6 +11,7 @@ file reader 是logkit从文件读取日志的配置方式，共包含`dir`、`fi
         "encoding":"utf-8",
         "donefile_retention":"7",
         "read_from":"newest",
+        "readio_limit":"20",
         "ignore_hidden":"true",  // 可不选，默认开启
         "ignore_file_suffix":".pid, .swp", // 可不选，默认不忽略
         "valid_file_pattern":"qiniulog-*.log" // 可不选，默认为 "*"
@@ -30,6 +31,7 @@ file reader 是logkit从文件读取日志的配置方式，共包含`dir`、`fi
 1. `stat_interval` 可选项，针对`tailx`读取模式读取的日志，刷新过期的跟踪日志文件, 刷新`logpath`模式串，感知新增日志的定时检查时间, 写法为数字加单位符号组成的字符串`duration`写法，支持时`h`、分`m`、秒`s`为单位,类似`3h`(3小时),`10m`(10分钟),`5s`(5秒),默认`3m`(3分钟)。
 1. `datasource_tag` 可选项，表示把读取日志的路径名称也作为标签，记录到解析出来的数据结果中，默认不添加，若`datasource_tag`不为空，则以该字段名称作为标签名称。例如 "datasource_tag":"mydatasource"; 则最终解析的日志中会增加一个字段`mydatasource`记录读取到日志的路径。可用于区分`tailx`模式下的日志数据是从哪个日志路径下读取的问题。
 1. `ignore_hidden` 可选项，读取的过程中是否忽略隐藏文件，默认忽略
+1. `readio_limit` 可选项，读取文件的磁盘限速，填写正整数，单位为`MB/s`, 默认限速20MB/s.
 1. `ignore_file_suffix` 可选项，针对`dir`读取模式需要解析的日志文件，可以设置读取的过程中忽略哪些文件后缀名，默认忽略的后缀包括`".pid", ".swap", ".go", ".conf", ".tar.gz", ".tar", ".zip",".a", ".o", ".so"`
 1. `donefile_retention` 可选项，日志读取完毕后donefile的保留时间，默认7天。如果donefile里面的文件一直因为别的runner不能删除，donefile也不会删除。
 1. `valid_file_pattern` 可选项，针对`dir`读取模式需要解析的日志文件，可以设置匹配文件名的模式串，匹配方式为glob展开模式，默认为`*`，即匹配文件夹下全部文件。
