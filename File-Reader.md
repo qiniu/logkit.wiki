@@ -36,5 +36,4 @@ file reader 是logkit从文件读取日志的配置方式，共包含`dir`、`fi
 1. `donefile_retention` 可选项，日志读取完毕后donefile的保留时间，默认7天。如果donefile里面的文件一直因为别的runner不能删除，donefile也不会删除。
 1. `valid_file_pattern` 可选项，针对`dir`读取模式需要解析的日志文件，可以设置匹配文件名的模式串，匹配方式为glob展开模式，默认为`*`，即匹配文件夹下全部文件。
 1. `encoding` 可选项，读取日志文件的编码方式，默认为`utf-8`，即按照`utf-8`的编码方式读取文件。支持读取文件的编码格式包括：`UTF-16`,`GB18030`,`GBK`,`cp51932`,`windows-51932`,`EUC-JP`,`EUC-KR`,`ISO-2022-JP`,`Shift_JIS`,`TCVN3`及其相关国际化通用别名。
-1. `head_pattern` 可选项，默认不填，reader每次读取一行，若要读取多行，则填写`head_pattern`表示匹配多行的第一行使用的正则表达式。`tailx`模式在多行匹配时，若一条日志的多行被截断到多个文件，那么此时无法匹配多行。`dir`、`file`模式下会自动处理文件截断的拼接。`head_pattern`最多缓存`20MB`的日志文件进行匹配。使用多行匹配情况的一个经典场景就是使用grok parser解析应用日志，此时需要在`head_pattern`中指定行首的正则表达式，每当匹配到符合行首正则表达式的时候，就将之前的多行一起返回，交由grok parser解析。如果配置的`parser`只能解析单行,如目前提供的`csv_parser`,`json_parser`，那么此处的`head_pattern`必须为空，否则会导致解析错误。
-
+1. `head_pattern` 可选项，默认不填，reader每次读取一行，若要读取多行，则填写`head_pattern`表示匹配多行的第一行使用的正则表达式。`tailx`模式在多行匹配时，若一条日志的多行被截断到多个文件，那么此时无法匹配多行。`dir`、`file`模式下会自动处理文件截断的拼接。`head_pattern`最多缓存`20MB`的日志文件进行匹配。使用多行匹配情况的一个经典场景就是使用grok parser解析应用日志，此时需要在`head_pattern`中指定行首的正则表达式，每当匹配到符合行首正则表达式的时候，就将之前的多行一起返回，交由grok parser解析。
