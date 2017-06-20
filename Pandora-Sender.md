@@ -18,6 +18,7 @@
         "pandora_auto_create":"pandora_field1 *s,field2 l,pandora_field3 d,field4 f",
         "pandora_gzip":"false",
         "pandora_uuid":"false",
+        "pandora_schema_free":"true",
         "pandora_schema_update_interval":"300"
 }
 ```
