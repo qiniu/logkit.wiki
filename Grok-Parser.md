@@ -65,7 +65,7 @@ Grok Parser是一个类似于Logstash Grok Parser一样的解析配置方式，�
        * `drop` 表示扔掉该字段
     - `验证自定义pattern的正确性`：[http://grokdebug.herokuapp.com](http://grokdebug.herokuapp.com), 这个网站可以debug你的grok pattern
 
-## grokdebug用法
+## 如何调试您的grok pattern【grokdebug用法】
 
 1. 访问网址： http://grokdebug.herokuapp.com 
 2. 如下图所示，填写各类信息：
