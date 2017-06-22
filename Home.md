@@ -80,14 +80,14 @@ logkit.conf是logkit工具本身的配置文件，主要用于指定logkit运行
 
 1. `max_procs` logkit运行过程中最多用到多少个核
 2. `debug_level` 日志输出级别，0为debug，数字越高级别越高
-3. `confs_path` 是一个列表，列表中的每一项都是一个runner的配置文件夹，如果每一项中文件夹下配置发生增加、减少或者变更，logkit会相应的增加、减少或者变更runner，配置文件夹中的每个配置文件都代表了一个runner。
+3. `confs_path` 必填项，监听Runner配置文件夹，是一个列表，列表中的每一项都是一个监听的配置文件文件夹路径。**文件夹路径若为相对路径，则根据运行logkit路径为基础路径寻找相对路径**，如果每一项中文件夹下配置发生增加、减少或者变更，会根据配置创建相应的runner，每个conf文件是一个runner，可以使用表达式来监听文件夹。当符合表达式的文件夹增加或减少时，每隔十秒能检测出变动。
 
 典型的配置如下：
 ```
 {
     "max_procs": 8,
     "debug_level": 1,
-    "confs_path": ["confs"]
+    "confs_path": ["/your/path/to/confs"]
 }
 ```
 上面的配置指定了一个runner的配置文件夹，这个配置文件夹下面每个以.conf结尾的文件就代表了一个运行的runner，也就代表了一个logkit正在运行的推送数据的线程。
