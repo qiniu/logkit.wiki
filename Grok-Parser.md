@@ -64,3 +64,55 @@ Grok Parser是一个类似于Logstash Grok Parser一样的解析配置方式，�
 		 - `Jan _2 15:04:05.000000000` StampNano,
        * `drop` 表示扔掉该字段
     - `验证自定义pattern的正确性`：[http://grokdebug.herokuapp.com](http://grokdebug.herokuapp.com), 这个网站可以debug你的grok pattern
+
+## grokdebug用法
+
+1. 访问网址： http://grokdebug.herokuapp.com 
+2. 如下图所示，填写各类信息：
+
+![](http://op26gaeek.bkt.clouddn.com/grok_debuger.png)
+
+### 一条示例日志：
+
+```
+[04/Jun/2016:12:41:45 +0100] 1.25 200 192.168.1.1 5.432µs 101
+```
+
+### 最终使用的grok pattern
+
+```
+%{TEST_LOG_A}
+```
+
+### 基础的grok pattern构成
+
+```
+# Test A log line:
+#   [04/Jun/2016:12:41:45 +0100] 1.25 200 192.168.1.1 5.432µs 101
+DURATION %{NUMBER}[nuµm]?s
+RESPONSE_CODE %{NUMBER:response_code}
+RESPONSE_TIME %{DURATION:response_time}
+TEST_LOG_A \[%{HTTPDATE:timestamp:date}\] %{NUMBER:myfloat:float} %{RESPONSE_CODE} %{IPORHOST:clientip} %{RESPONSE_TIME} %{NUMBER:myint:long}
+
+# Test B log line:
+#   [04/06/2016--12:41:45] 1.25 mystring dropme nomodifier
+TEST_TIMESTAMP %{MONTHDAY}/%{MONTHNUM}/%{YEAR}--%{TIME}
+TEST_LOG_B \[%{TEST_TIMESTAMP:timestamp:date}\] %{NUMBER:myfloat:float} %{WORD:mystring:string} %{WORD:dropme:drop} %{WORD:nomodifier}
+```
+
+### 将grok pattern debug调试完成后的配置落实到logkit配置中
+
+1. 将 `基础的grok pattern构成` 里面的grok pattern填写到本地文件中，假设存储路径为 `/home/user/logkit/grok_pattern`
+2. 在 logkit的Runner配置文件中，填写grok parser的 `grok_custom_pattern_files` 配置项 ：`"grok_custom_pattern_files":"/home/user/logkit/grok_pattern"`
+3. 将 `最终使用的grok pattern` 里面的模式串，填写到 grok parser的  `grok_patterns`配置项：`"grok_patterns":"%{TEST_LOG_A}"`
+
+根据上述配置，一个完整的grok parser配置如下：
+
+```
+"parser":{
+        "name":"nginx_parser",
+        "type":"grok",
+        "grok_patterns":"%{TEST_LOG_A}",
+        "grok_custom_pattern_files":"/home/user/logkit/grok_pattern"
+    },
+```
