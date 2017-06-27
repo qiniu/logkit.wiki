@@ -1,6 +1,6 @@
-MicroSoft SQL Server Reader 是为了让logkit支持多种数据源支持而增加的一种输入模式，区别于普通的文件输入，MicroSoft SQL Server Reader是从 Microsoft SQL Server 中读取数据。
+Microsoft SQL Server Reader 是为了让logkit支持多种数据源支持而增加的一种输入模式，区别于普通的文件输入，Microsoft SQL Server Reader是从 Microsoft SQL Server 中读取数据。
 
-MicroSoft SQL Server Reader是以定时任务的形式去执行sql语句，将sql读取到的内容全部获取则任务结束，等到下一个定时任务的到来。
+Microsoft SQL Server Reader是以定时任务的形式去执行sql语句，将sql读取到的内容全部获取则任务结束，等到下一个定时任务的到来。
 
 ## 典型配置如下
 
