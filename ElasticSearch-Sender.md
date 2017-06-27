@@ -1,4 +1,4 @@
-ElasticSearch Sender 是将解析后的结构化数据发送到ElasticSearch的发送器
+Elasticsearch Sender 是将解析后的结构化数据发送到Elasticsearch的发送器
 
 ## 典型配置
 
