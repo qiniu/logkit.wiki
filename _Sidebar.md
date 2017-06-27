@@ -6,7 +6,7 @@
     1. [Elasticsearch Reader](https://github.com/qiniu/logkit/wiki/ElasticSearch-Reader)
     1. [MongoDB Reader](https://github.com/qiniu/logkit/wiki/MongoDB-Reader)
     1. [MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader)
-    1. [MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader)
+    1. [Microsoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader)
     1. [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader)
   - [Parsers](https://github.com/qiniu/logkit/wiki/Parsers)
     1. [csv parser](https://github.com/qiniu/logkit/wiki/CSV-Parser)
