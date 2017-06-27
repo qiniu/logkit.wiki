@@ -3,7 +3,7 @@
 * [Runner之数据采集](https://github.com/qiniu/logkit/wiki/Runner%E4%B9%8B%E6%95%B0%E6%8D%AE%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE)
   - [Readers](https://github.com/qiniu/logkit/wiki/Readers)
     1. [File Reader](https://github.com/qiniu/logkit/wiki/File-Reader)
-    1. [ElasticSearch Reader](https://github.com/qiniu/logkit/wiki/ElasticSearch-Reader)
+    1. [Elasticsearch Reader](https://github.com/qiniu/logkit/wiki/ElasticSearch-Reader)
     1. [MongoDB Reader](https://github.com/qiniu/logkit/wiki/MongoDB-Reader)
     1. [MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader)
     1. [MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader)
