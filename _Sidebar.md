@@ -17,7 +17,7 @@
     1. [Raw Parser](https://github.com/qiniu/logkit/wiki/Raw-Parser)
   - [Senders](https://github.com/qiniu/logkit/wiki/Senders)
     1. [Pandora Sender](https://github.com/qiniu/logkit/wiki/Pandora-Sender)
-    1. [ElasticSearch Sender](https://github.com/qiniu/logkit/wiki/ElasticSearch-Sender)
+    1. [Elasticsearch Sender](https://github.com/qiniu/logkit/wiki/ElasticSearch-Sender)
     1. [File Sender](https://github.com/qiniu/logkit/wiki/File-Sender)
     1. [InfluxDB Sender](https://github.com/qiniu/logkit/wiki/InfluxDB-Sender)
     1. [MongoDB Accumulate Sender](https://github.com/qiniu/logkit/wiki/Mongodb-Accumulate-Sender)
