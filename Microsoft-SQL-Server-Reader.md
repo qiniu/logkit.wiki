@@ -55,11 +55,10 @@ Microsoft SQL Server Reader是以定时任务的形式去执行sql语句，将sq
 
 对于 SQL Server 2008 和 2008 R2 引擎使用登录报错的情况，需要安装一下补丁。
 
-* SQL Server 2008 R2 用户安装 SQL Server 2008 R2 Service Pack 2
+* SQL Server 2008 R2 用户安装 SQL Server 2008 R2 Service Pack 2 [下载链接](https://www.microsoft.com/en-us/download/details.aspx?id=30437)
 * SQL Server 2008 用户，则需要安装 Microsoft SQL Server 2008 Service Pack 3 并更新。
 
 详见[官方链接](http://support.microsoft.com/kb/2653857)
 
 > SQL Server 2008 and 2008 R2 engine cannot handle login records when SSL encryption is not disabled. To fix SQL Server 2008 R2 issue, install SQL Server 2008 R2 Service Pack 2. To fix SQL Server 2008 issue, install Microsoft SQL Server 2008 Service Pack 3 and Cumulative update package 3 for SQL Server 2008 SP3. More information: http://support.microsoft.com/kb/2653857
 
-[SQL Server 2008 R2 Service Pack 2 下载链接](https://www.microsoft.com/en-us/download/details.aspx?id=30437)
