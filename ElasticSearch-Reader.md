@@ -10,6 +10,7 @@ Elasticsearch Reader 是logkit提供的从Elasticsearch读取日志的配置方�
         "es_limit_batch":"100",
         "es_index":"app-repo-123",
         "es_type": "type_app",
+        "es_version":"2.x",
         "es_keepalive":"1d"
     },
 ```
@@ -22,3 +23,4 @@ Elasticsearch Reader 是logkit提供的从Elasticsearch读取日志的配置方�
 1. `es_index` es的索引名称，必填。
 1. `es_type` es的type名称
 1. `es_keepalive` es reader一旦挂掉了，重启后可以继续读取数据的ID(Offset记录)在es服务端保存的时长，默认1d，写法按es的单位为准，`m`分钟,`h`小时,`d`天。
+1. `es_version` 可通过该参数指定数据源Elasticsearch版本，可选参数，目前支持`2.x` , `5.x` 两个版本，默认2.x。
