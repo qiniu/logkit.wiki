@@ -8,6 +8,7 @@
     1. [MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader)
     1. [Microsoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader)
     1. [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader)
+    1. [Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader)
   - [Parsers](https://github.com/qiniu/logkit/wiki/Parsers)
     1. [csv parser](https://github.com/qiniu/logkit/wiki/CSV-Parser)
     1. [json parser](https://github.com/qiniu/logkit/wiki/JSON-Parser)
