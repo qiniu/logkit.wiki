@@ -15,13 +15,12 @@ Grok Parser是一个类似于Logstash Grok Parser一样的解析配置方式，�
     },
 ```
 
-* `grok_patterns` 是按照逗号分隔的字符串，每个部分格式按照`字段名 字段类型`构成，字段类型现在支持`string`, `long`, `jsonmap`, `float`。
-* `labels` 填一些额外的标签信息，同样逗号分隔，每个部分由空格隔开，左边是标签的key，右边是value。
-* `grok_mode` 指定`grok_mode`为`multi` 可以针对多行日志解析,。grok和普通正则一样，默认是不支持匹配回车换行,只针对单行进行解析。注意：指定为`multi`以后，**grok会把日志中的换行符替换为空格解析**。同时若grok parser希望解析多行，则需要在`reader`模块填写 `head_pattern` 行首正则表达式。
-* `patterns` 填写解析日志的grok pattern名称，包括一些[logkit自身内置的patterns](https://github.com/qiniu/logkit/blob/develop/grok_patterns/logkit-patterns)以及自定义的pattern名称，以及社区的常见grok pattern，如[logstash的内置pattern](https://github.com/logstash-plugins/logstash-patterns-core/blob/master/patterns/grok-patterns)以及常见的[grok库pattern](https://github.com/vjeantet/grok/tree/master/patterns)
+* `grok_patterns`  *必填项*, 用于匹配日志的grok表达式，多个用逗号分隔。填写解析日志的grok pattern名称，包括一些[logkit自身内置的patterns](https://github.com/qiniu/logkit/blob/develop/grok_patterns/logkit-patterns)以及自定义的pattern名称，以及社区的常见grok pattern，如[logstash的内置pattern](https://github.com/logstash-plugins/logstash-patterns-core/blob/master/patterns/grok-patterns)以及常见的[grok库pattern](https://github.com/vjeantet/grok/tree/master/patterns)
     - 填写方式是`%{QINIU_LOG_FORMAT},%{COMMON_LOG_FORMAT}`，以百分号和花括号包裹pattern名称，多个pattern名称以逗号分隔。
     - 实际匹配过程中会按顺序依次去parse文本内容，以第一个匹配的pattern解析文本内容。
     - 需要注意的是，每多一个pattern，解析时都会多解析一个，直到成功为止，所以pattern的数量多有可能降低解析的速度，在数据量大的情况下，建议一个pattern解决数据解析问题。
+* `labels` *可选项*, 填一些额外的标签信息，同样逗号分隔，每个部分由空格隔开，左边是标签的key，右边是value。
+* `grok_mode` *可选项*, 若指定`grok_mode`为`multi` 可以针对多行日志解析，默认为空，单行匹配。grok和普通正则一样，默认是不支持匹配回车换行,只针对单行进行解析。注意：指定为`multi`以后，**grok会把日志中的换行符替换为空格解析**。同时若grok parser希望解析多行，则需要在`reader`模块填写 `head_pattern` 行首正则表达式。
 * `grok_custom_patterns` 用户自定义的grok pattern内容，需符合logkit自定义pattern的写法，**按行分隔**，参见**自定义pattern的写法和用法说明**
 * `grok_custom_pattern_files` 用户自定义的一些grok pattern文件，当自定义pattern太长太多，建议用文件功能。 **！！！注意：如果修改pattern文件，需要更新logkit Runner相关配置文件，或者重启logkit才能生效！！！**
 * `Grok Parser中解析出的字段` 就是grok表达式中命名的字段，还包括labels中定义的标签名，可以在sender中选择需要发送的字段和标签。
