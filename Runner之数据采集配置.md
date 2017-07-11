@@ -43,20 +43,19 @@
         "reserve_file_size":"10240"
     },
     "parser":{
-        "name":"csv_parser",
-        "type":"csv",
-        "csv_schema":"logtype string, service string, timestamp long, method string, path string , reqheader string, bucket string, httpcode long, respheader string, unkown1 string, unkown2 long, unkown3 long, unkown4 string, machine string"
+        "name":"json_parser",
+        "type":"json"
     },
     "senders":[{
-        "name":"req_io.pandora.sender",
+        "name":"test_sender",
         "sender_type":"pandora",
         "fault_tolerant":"false",
         "pandora_ak":"your_ak",
         "pandora_sk":"your_sk",
         "pandora_host":"https://pipeline.qiniu.com",
-        "pandora_repo_name":"repo_req_io",
+        "pandora_repo_name":"repo_test",
         "pandora_region":"nb",
-        "pandora_schema":"logtype pandora_field1,service,timestamp pandora_field3"
+        "pandora_schema_free":"true"
 }]
 }
 ```
