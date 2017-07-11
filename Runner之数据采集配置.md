@@ -20,20 +20,16 @@
 
 ```
 {
-    "name":"csv_logkit_runner",
+    "name":"logkit_runner",
     "batch_len": 1000,
     "batch_size": 2097152,
     "batch_interval": 300, 
-    "batch_try_times": 3,
-    "mutiline":false,
     "reader":{
         "log_path":"/home/user/app/log/dir/",
         "meta_path":"./metapath",
         "donefile_retention":"7",
         "read_from":"newest",
         "mode":"dir",
-        "ignore_hidden":"true",
-        "ignore_file_suffix":".pid, .swp",
         "valid_file_pattern":"qiniulog-*.log" // 可不选，默认为 "*"
     },
      "cleaner":{
