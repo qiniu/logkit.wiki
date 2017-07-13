@@ -25,7 +25,7 @@
     "clean_self_dir":"./run",        # 选填，clean_self_log 为true时候生效，默认 "./run" 
     "clean_self_pattern":"*.log-*",  # 选填，clean_self_log 为true时候生效，默认 "*.log-*"
     "clean_self_cnt":5,              # 选填，clean_self_log 为true时候生效，默认 5
-    "timeformat_layouts":["2017:06:03 23:59:59","[02/Jan/2006:15:04:05 -0700]"]
+    "timeformat_layouts":["2006-01-02 15:04:05","[02/Jan/2006:15:04:05 -0700]"],
     "confs_path": ["confs","confs2", "/home/me/*/confs"]
 }
 ```
