@@ -19,3 +19,9 @@ v1.2.1
 # MacOS 版本下载
 
 [MacOS 版本下载](http://op26gaeek.bkt.clouddn.com/logkit_mac.tar.gz)
+
+# Docker 镜像版本下载
+
+```
+docker pull wonderflow/logkit
+```
