@@ -1,10 +1,16 @@
 # Windows 版本 logkit下载
 
-[windows 版本下载](http://op26gaeek.bkt.clouddn.com/logkit_windows.zip)
+[windows 64位版本下载](http://op26gaeek.bkt.clouddn.com/logkit_windows.zip)
+
+[windows 32位版本下载](http://op26gaeek.bkt.clouddn.com/logkit_windows_32.zip)
+
 
 # Linux 版本 logkit下载
 
-[linux 版本下载](http://op26gaeek.bkt.clouddn.com/logkit.tar.gz)
+[linux 64位版本下载](http://op26gaeek.bkt.clouddn.com/logkit.tar.gz)
+
+[linux 32位版本下载](http://op26gaeek.bkt.clouddn.com/logkit32.tar.gz)
+
 
 # MacOS 版本下载
 
