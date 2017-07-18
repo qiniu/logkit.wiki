@@ -30,3 +30,38 @@ Nginx Parser 是专门解析Nginx日志的解析器。仅需指定nginx的配置
 
 * http://op26gaeek.bkt.clouddn.com/nginx%01config.png
 ![](http://op26gaeek.bkt.clouddn.com/nginx%01config.png)
+
+```
+{
+    "name":"pipeline_qiniu_com",
+    "reader":{
+        "mode":"file",
+    	"log_path":"/opt/nginx/logs/pipeline.log"
+    },
+    "parser":{
+	    "name":"nginx_parser",
+        "type":"nginx",
+        "nginx_log_format_path":"/opt/nginx/conf/nginx.conf",
+        "nginx_log_format_name":"main",
+        "nginx_schema":"time_local:date, status:long, bytes_sent:long, body_bytes_sent:long,request_time:float",
+        "labels":"machine {{.node}}"
+    },
+    "senders":[{
+        "name":"pandora_sender",
+        "sender_type":"pandora",
+        "pandora_ak":"{{ .pandora_ak }}",
+        "pandora_sk":"{{ .pandora_sk }}",
+        "pandora_host":"http://pipeline.qiniu.io",
+        "pandora_repo_name":"pandora_nginx_log",
+        "pandora_region":"nb",
+	    "pandora_schema_free":"true",
+        "pandora_gzip": "true",
+        "pandora_enable_logdb":"true",
+    	"fault_tolerant":"true",
+        "ft_save_log_path":"./meta/pipeline_qiniu_com_ft/appft",
+        "ft_strategy":"always_save",
+        "ft_procs":"2"
+}]
+}
+
+```
