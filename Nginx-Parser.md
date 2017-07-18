@@ -19,12 +19,14 @@ Nginx Parser 是专门解析Nginx日志的解析器。仅需指定nginx的配置
 * `nginx_schema` 默认情况下nginx日志都被解析为string，指定该格式可以设置为float、long、date等三种类型。指定范式为逗号分隔每个字段和类型，每个字段和类型用空格分隔，左边为字段名称，右边为类型。
 * labels中定义的标签如果跟数据有冲突，labels中的标签会被舍弃
 
-http://op26gaeek.bkt.clouddn.com/logformat.png
-*图1*
+* 图1 http://op26gaeek.bkt.clouddn.com/logformat.png
 
-http://op26gaeek.bkt.clouddn.com/realnginxconfig.png
-* 图2 *
+![图1](http://op26gaeek.bkt.clouddn.com/logformat.png)
+
+* 图2 http://op26gaeek.bkt.clouddn.com/realnginxconfig.png
+![图2](http://op26gaeek.bkt.clouddn.com/realnginxconfig.png)
 
 ## Nginx Parser时完整的logkit配置
 
-http://op26gaeek.bkt.clouddn.com/nginx%01config.png
+* http://op26gaeek.bkt.clouddn.com/nginx%01config.png
+![](http://op26gaeek.bkt.clouddn.com/nginx%01config.png)
