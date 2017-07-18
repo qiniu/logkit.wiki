@@ -13,6 +13,7 @@
     1. [csv parser](https://github.com/qiniu/logkit/wiki/CSV-Parser)
     1. [json parser](https://github.com/qiniu/logkit/wiki/JSON-Parser)
     1. [grok parser](https://github.com/qiniu/logkit/wiki/Grok-Parser)
+    1. [nginx parser](https://github.com/qiniu/logkit/wiki/Nginx-Parser)
     1. [Qiniu Log Parser](https://github.com/qiniu/logkit/wiki/Qiniu-Log-Parser)
     1. [KafkaRestLog Parser](https://github.com/qiniu/logkit/wiki/KafkaRestLog-Parser)
     1. [Raw Parser](https://github.com/qiniu/logkit/wiki/Raw-Parser)
