@@ -1,3 +1,7 @@
+# Logkit version 
+
+v1.2.1
+
 # Windows 版本 logkit下载
 
 [windows 64位版本下载](http://op26gaeek.bkt.clouddn.com/logkit_windows.zip)
