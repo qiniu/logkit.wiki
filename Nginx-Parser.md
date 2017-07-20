@@ -15,7 +15,7 @@ Nginx Parser 会根据Nginx配置文件去寻找Nginx日志的生成格式，举
 
 通过上述生成的正则表达式，就可以匹配 Nginx access日志了。
 
-**上述方式生成的正则表达式可以解析大部分情况下的Nginx配置，但是确实也存在一些情况会出现解析异常，如上述的case下，如果http_user_agent没有通过双引号引起来，那么就会导致提前匹配到useragent中可能存在的空格，导致解析失败。针对这样的情况，我们就推荐使用[Grok Parser](https://github.com/qiniu/logkit/wiki/Grok-Parser)来解析**
+**上述方式生成的正则表达式可以解析大部分情况下的Nginx配置，但是确实也存在一些情况会出现解析异常，如上述的case下，如果`http_user_agent`没有通过双引号引起来，那么就会导致提前匹配到`http_user_agent`中可能存在的空格，导致解析失败。针对这样的情况，我们就推荐使用[Grok Parser](https://github.com/qiniu/logkit/wiki/Grok-Parser)来解析**
 
 ## 典型配置如下
 
