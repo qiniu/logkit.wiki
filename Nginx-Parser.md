@@ -1,5 +1,22 @@
 Nginx Parser 是专门解析Nginx日志的解析器。仅需指定nginx的配置文件地址，即可进行nginx日志解析。
 
+## Nginx Parser的解析原理
+
+Nginx Parser 会根据Nginx配置文件去寻找Nginx日志的生成格式，举例来说:
+
+```
+   log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                      '$status $bytes_sent $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for" '
+                      '$upstream_addr $host $sent_http_x_reqid $request_time';
+```
+
+这个日志格式会生成一个正则表达式，匹配每个`$`符号后的字符串，以格式中定义的分隔符为正则表达式的终结符。 如 `$remote_addr` 后面跟着空格，则认为匹配的remote_addr 字段，匹配到空格为止。 如果被双引号`""`包裹，如`"$http_user_agent"`，则认为匹配到双引号为止，又比如`[$time_local]`会认为匹配左括号`[`开始到右括号`]`结尾。
+
+通过上述生成的正则表达式，就可以匹配 Nginx access日志了。
+
+**上述方式生成的正则表达式可以解析大部分情况下的Nginx配置，但是确实也存在一些情况会出现解析异常，如上述的case下，如果http_user_agent没有通过双引号引起来，那么就会导致提前匹配到useragent中可能存在的空格，导致解析失败。针对这样的情况，我们就推荐使用[Grok Parser](https://github.com/qiniu/logkit/wiki/Grok-Parser)来解析**
+
 ## 典型配置如下
 
 ```
