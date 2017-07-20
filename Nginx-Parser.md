@@ -57,7 +57,7 @@ Nginx Parser 会根据Nginx配置文件去寻找Nginx日志的生成格式，举
     	"log_path":"/opt/nginx_logs/logs/access.log"
     },
     "parser":{
-	    "name":"nginx_parser",
+	"name":"nginx_parser",
         "type":"nginx",
         "nginx_log_format_path":"/opt/nginx/conf/nginx.conf",
         "nginx_log_format_name":"main",
@@ -71,7 +71,7 @@ Nginx Parser 会根据Nginx配置文件去寻找Nginx日志的生成格式，举
         "pandora_host":"https://pipeline.qiniu.com",
         "pandora_repo_name":"my_nginx_log",
         "pandora_region":"nb",
-	    "pandora_schema_free":"true",
+	"pandora_schema_free":"true",
         "pandora_gzip": "true",
         "pandora_enable_logdb":"true",
     	"fault_tolerant":"true",
