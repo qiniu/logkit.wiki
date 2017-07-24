@@ -6,7 +6,7 @@
 
 ```
 {
-    "max_procs": 8,
+    "max_procs": 8,                  # 选填，默认为机器的CPU数量
     "debug_level": 1,                # 选填，默认为0，打印DEBUG日志
     "bind_host":"127.0.0.1:4000",    # 选填，默认自己找一个4000以上的可用端口开启
     "profile_host":"localhost:6060", # 选填，默认为空，不开启
@@ -14,8 +14,8 @@
     "clean_self_dir":"./run",        # 选填，clean_self_log 为true时候生效，默认 "./run" 
     "clean_self_pattern":"*.log-*",  # 选填，clean_self_log 为true时候生效，默认 "*.log-*"
     "clean_self_cnt":5,              # 选填，clean_self_log 为true时候生效，默认 5
-    "timeformat_layouts":["2006-01-02 15:04:05","[02/Jan/2006:15:04:05 -0700]"],
-    "confs_path": ["confs","confs2", "/home/me/*/confs"]
+    "timeformat_layouts":["[02/Jan/2006:15:04:05 -0700]"], #选填，默认为空。
+    "confs_path": ["confs","confs2", "/home/me/*/confs"] #必填，监听的日志目录
 }
 ```
 
