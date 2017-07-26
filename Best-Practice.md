@@ -37,7 +37,12 @@
         "pandora_host":"https://pipeline.qiniu.com",
         "pandora_repo_name":"<your pandora repo(工作流名称)>",
         "pandora_region":"nb",
-	"pandora_auto_create":"member_id l,video_id l,video_name s,game_id l,game_game s"
+        "pandora_schema_free":"true",
+        "pandora_enable_logdb":"true",
+        "fault_tolerant":"true",
+        "ft_save_log_path":"./ft_log",
+        "ft_strategy":"always_save",
+        "ft_procs":"5"
     }]
 }
 ```
