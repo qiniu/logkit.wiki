@@ -25,8 +25,8 @@
 }
 ```
 
-1. `pandora_ak` *必填*，qiniu账号的ak.可以直接填写ak，也可使用`"${YOUR\_ENV\_AK\_NAME}"`从系统环境变量`YOUR_ENV_AK_NAME`中读取ak
-1. `pandora_sk` *必填*，qiniu账号的sk.可以直接填写sk，也可使用`"${YOUR\_ENV\_SK\_NAME}"`从系统环境变量`YOUR_ENV_SK_NAME`中读取sk
+1. `pandora_ak` *必填*，qiniu账号的ak.可以直接填写ak，若不想把ak字符串直接写到配置文件，也可使用`"${YOUR\_ENV\_AK\_NAME}"`从系统环境变量`YOUR_ENV_AK_NAME`中读取ak
+1. `pandora_sk` *必填*，qiniu账号的sk.可以直接填写sk，若不想把sk字符串直接写到配置文件，也可使用`"${YOUR\_ENV\_SK\_NAME}"`从系统环境变量`YOUR_ENV_SK_NAME`中读取sk
 1. `pandora_host` *必填*，pandora 服务地址
 1. `pandora_repo_name` *必填*， pandora 的repo名字
 1. `pandora_region` *必填*，pandora 服务的地域
