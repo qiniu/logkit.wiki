@@ -2,7 +2,7 @@
 
 ## Runner配置字段说明：
 
-1. `name` 用来标识runner的名字。用来记录日志。
+1. `name` 必填，用来标识runner的名字，一个运行的logkit的runner的唯一标志，重名的runner将只加载一个。同时也用来标志日志。
 1. `batch_len` 可选，每读取多少行作为一个batch，进行解析和发送。默认无限制
 1. `batch_size` 可选，每读取多少数据作为一个batch，单位为byte。默认2097152（2MB:`2*1024*1024`）
 1. `batch_interval` 可选，每读取多长时间作为一个batch，无论batch达到多少都直接进行解析和发送。默认60秒
