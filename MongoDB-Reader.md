@@ -1,4 +1,4 @@
-MongoDB reader 是logkit提供的从MongoDB读取数据的配置方式。
+MongoDB reader 是logkit提供的从MongoDB读取数据的配置方式。**MongoDB reader 输出的是json字符串，需要使用json的parser解析。**
 
 ## 典型配置如下
 
@@ -17,7 +17,6 @@ MongoDB reader 是logkit提供的从MongoDB读取数据的配置方式。
     },
 ```
 
-1. MongoDB reader 输出的是json字符串，需要使用json的parser解析。
 1. `mongo_host` *选填* 是mongodb的url地址，基础的是mongo的host地址以及端口，默认是`localhost:9200`，扩展形式可以写为：
  `mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][/[database][?options]]`，用户名密码也可以写在这里。
 1. `meta_path` *选填* 默认自动生成，是reader的读取offset的记录路径，记录mongo读取时的Offset，路径必须是一个文件夹。
