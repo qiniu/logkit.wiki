@@ -7,6 +7,7 @@ Qiniu Log Parser 为使用了七牛开源的Golang日志库(https://github.com/q
         "name":"pandora_qiniulog",
         "type":"qiniulog",
         "qiniulog_prefix":"pandora",
+        "qiniulog_log_headers":"",
         "labels":"machine nb110,team pandora"
     },
 ```
