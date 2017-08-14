@@ -14,6 +14,7 @@
     "clean_self_dir":"./run",        # 选填，clean_self_log 为true时候生效，默认 "./run" 
     "clean_self_pattern":"*.log-*",  # 选填，clean_self_log 为true时候生效，默认 "*.log-*"
     "clean_self_cnt":5,              # 选填，clean_self_log 为true时候生效，默认 5
+    "static_root_path":"./public", # 必填，logkit页面的静态资源路径，即项目中public目录下的内容，包括html、css以及js文件，请尽量填写绝对路径
     "timeformat_layouts":["[02/Jan/2006:15:04:05 -0700]"], #选填，默认为空。
     "confs_path": ["confs","confs2", "/home/me/*/confs"] #必填，监听的日志目录
 }
@@ -27,6 +28,7 @@
 1. `debug_level` *可选项*，日志输出级别，0为debug，1为INFO，2为WARN，3为ERROR，4为PANIC，5位FATAL，数字越高则不打印低级别的日志，
 1. `bind_host` *可选项*，监听的host及端口地址，默认不填则随机选择一个4000及以上的可用端口。
 1. `profile_host` *可选项*，默认为空，不开启profile，若不为空，则开启golang的profile service，填写诸如"localhost:6060"
+1. `static_root_path` *必填项*，logkit页面的静态资源路径，即项目中public目录下的内容，包括html、css以及js文件，请尽量填写绝对路径。
 1. `confs_path` *必填项*，监听Runner配置文件夹，是一个列表，列表中的每一项都是一个监听的配置文件文件夹路径。**文件夹路径若为相对路径，则根据运行logkit路径为基础路径寻找相对路径**，如果每一项中文件夹下配置发生增加、减少或者变更，会根据配置创建相应的runner，每个conf文件是一个runner，可以使用表达式来监听文件夹。当符合表达式的文件夹增加或减少时，每隔十秒能检测出变动。
 1. `confs_path` 中最大能监听的文件数取决于系统的`fs.inotify.max_user_instances`，请谨慎添加，目前qiniu的服务器默认限制数在128.
 1. `clean_self_log` *可选项*，是否清理logkit本身产生的日志，默认删除 `./run/*.log-*` 匹配命中的日志文件，保留文件名时间戳最新的5个文件。
