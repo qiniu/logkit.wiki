@@ -1,4 +1,4 @@
-# Logkit version  v1.2.2
+# Logkit version  v1.2.3
 
 # Windows 版本 logkit下载
 
