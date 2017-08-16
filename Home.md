@@ -62,14 +62,40 @@ wget http://op26gaeek.bkt.clouddn.com/logkit.tar.gz && tar xvf logkit.tar.gz && 
 wget http://op26gaeek.bkt.clouddn.com/logkit_mac.tar.gz && tar xvf logkit_mac.tar.gz && cd _package_mac/
 ```
 
-2. 修改runner的配置，以解析 nginx 日志为例
+**Windows 版本**
+
+请下载 http://op26gaeek.bkt.clouddn.com/logkit_windows.zip 并解压缩，进入目录
+
+2. 修改logkit基本配置
 
 ```
-打开 confs/nginx.conf
+打开 logkit.conf
 ```
 
-按照图示进行修改
-![需要修改的字段](https://raw.githubusercontent.com/qiniu/logkit/develop/resources/democonfig.png)
+logkit.conf是logkit工具基础配置文件，主要用于指定logkit运行时需要的资源和各个runner配置文件的具体路径。
+
+
+典型的配置如下：
+
+
+```
+{
+	"max_procs": 8,
+	"debug_level": 1,
+	"clean_self_log":true,
+	"bind_host":"localhost:3000",
+	"static_root_path":"./public",
+	"confs_path": ["confs*"]
+}
+```
+
+初步使用，你只需要关注并根据实际需要修改其中三个选项：
+
+1. `bind_host` logkit页面绑定的端口后，启动后可以根据这个页面配置logkit。
+1. `static_root_path` logkit页面的静态资源路径，**强烈建议写成绝对路径**
+1. `confs_path` 除了通过页面配置添加以外，logkit还支持直接监控文件夹添加runner。（如果你只通过页面添加logkit runner，那么无需修改此配置）
+列表中的每一项都是一个runner的配置文件夹，如果每一项中文件夹下配置发生增加、减少或者变更，logkit会相应的增加、减少或者变更runner，配置文件夹中的每个配置文件都代表了一个runner。该指定了一个runner的配置文件夹，这个配置文件夹下面每个以.conf结尾的文件就代表了一个运行的runner，也就代表了一个logkit正在运行的推送数据的线程。
+
 
 3. 启动logkit工具
 
@@ -77,53 +103,22 @@ wget http://op26gaeek.bkt.clouddn.com/logkit_mac.tar.gz && tar xvf logkit_mac.ta
 ./logkit -f logkit.conf
 ```
 
-logkit.conf是logkit工具本身的配置文件，主要用于指定logkit运行时需要的资源和各个runner配置文件的具体路径。
+4. 通过浏览器打开logkit配置页面
 
-1. `max_procs` logkit运行过程中最多用到多少个核
-2. `debug_level` 日志输出级别，0为debug，数字越高级别越高
-3. `confs_path` 必填项，监听Runner配置文件夹，是一个列表，列表中的每一项都是一个监听的配置文件文件夹路径。**文件夹路径若为相对路径，则根据运行logkit路径为基础路径寻找相对路径**，如果每一项中文件夹下配置发生增加、减少或者变更，会根据配置创建相应的runner，每个conf文件是一个runner，可以使用表达式来监听文件夹。当符合表达式的文件夹增加或减少时，每隔十秒能检测出变动。
+浏览器访问的地址就是您在第2步中填写的 `bind_host` 选项地址
 
-典型的配置如下：
-```
-{
-    "max_procs": 8,
-    "debug_level": 1,
-    "confs_path": ["/your/path/to/confs"]
-}
-```
-上面的配置指定了一个runner的配置文件夹，这个配置文件夹下面每个以.conf结尾的文件就代表了一个运行的runner，也就代表了一个logkit正在运行的推送数据的线程。
+* 根据页面配置数据源、配置解析方式、配置发送方式
+
+![配置数据源](https://raw.githubusercontent.com/qiniu/logkit/develop/resources/logkitconfig1.png)
+
+* 在配置解析方式的页面您还可以根据配置尝试解析您的样例数据
+
+![尝试解析](https://raw.githubusercontent.com/qiniu/logkit/develop/resources/logkitconfig2.png)
+
+* 最后在确认并添加页面点击生成配置文件，再点击添加Runner即可生效
+
+![添加runner](https://raw.githubusercontent.com/qiniu/logkit/develop/resources/logkitconfig3.png）
 
 
-配置详解
-------
-
-典型的 csv Runner配置如下。
-
-```
-{
-    "name":"csv_runner", # 用来标识runner的名字,用以在logkit中区分不同runner的日志
-    "reader":{
-        "mode":"dir", # 是读取方式，支持`dir`和`file`两种
-        "log_path":"/home/user/app/log/dir/", # 需要收集的日志的文件（夹）路径
-        "meta_path":"./metapath", # 是reader的读取offset的记录路径，必须是文件夹
-    },
-    "parser":{
-        "name":"csv_parser", # parser的名字，用以在logkit中区分不同的parser
-        "type":"csv",
-        "csv_schema":"timestamp long, method string, path string, httpcode long" # 按照逗号分隔的字符串，每个部分格式按照`字段名 字段类型`构成，字段类型现在支持`string`, `long`, `jsonmap`, `float`
-    },
-    "senders":[{ # senders是
-        "name":"pandora_sender",
-        "sender_type":"pandora", # 如果数据要发送到Pandora，那么必须写pandora
-        "pandora_ak":"your_ak", # 账号的ak
-        "pandora_sk":"your_sk", # 账号的sk
-        "pandora_host":"https://pipeline.qiniu.com",
-        "pandora_repo_name":"your_repo_name", # 账号的repo name
-        "pandora_region":"nb",
-        "pandora_schema":"" # 留空表示将parse出来的字段全数发到pandora
-}]
-}
-```
-
-对于csv文件的上传，只需要修改上述配置文件的`log_path`,`csv_schema`,`pandora_ak`,`pandora_sk`,`pandora_repo_name`就完成了一个基本的上传csv文件的logkit配置。
+更多配置相关内容，请参阅logkit wiki中对应页面内容。
 
