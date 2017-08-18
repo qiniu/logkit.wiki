@@ -33,3 +33,7 @@ MongoDB reader 是logkit提供的从MongoDB读取数据的配置方式。**Mongo
 1. `mongo_limit_batch` *选填* 默认为"100", 表示单次请求获取的数据量。
 1. `mongo_exec_onstart` *选填* 默认为`false`, `true`表示启动时执行一次，以后再按cron处理;`false`则表示到cron预设的时间才执行，默认为true。
 1. `mongo_filters`  *选填* 表示collection的过滤规则，默认不过滤，全部获取。最外层是collection名称，里面对应的是json的规则。如示例所示，表示`foo`这个collection，`i`字段的值大于10的全部数据。
+
+## 注意
+
+导出mongo的字段中，包含"_id" 的话，在打入Pandora的数据中，默认也会包含"_id"，这份数据如果再要导出到LogDB，就会出现错误，因为`_id`是LogDB的保留字段。此时可以在Pandora Sender中指定 `pandora_schema` 字段设置别名，如 `"pandora_schema":"_id id,...",` 这样就可以正常导入。其他出现字段冲突的情况都可以使用别名功能处理。
