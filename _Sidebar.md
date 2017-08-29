@@ -17,6 +17,7 @@
     1. [Qiniu Log Parser](https://github.com/qiniu/logkit/wiki/Qiniu-Log-Parser)
     1. [KafkaRestLog Parser](https://github.com/qiniu/logkit/wiki/KafkaRestLog-Parser)
     1. [Raw Parser](https://github.com/qiniu/logkit/wiki/Raw-Parser)
+  - [Transformers](https://github.com/qiniu/logkit/wiki/Transformers)
   - [Senders](https://github.com/qiniu/logkit/wiki/Senders)
     1. [Pandora Sender](https://github.com/qiniu/logkit/wiki/Pandora-Sender)
     1. [Elasticsearch Sender](https://github.com/qiniu/logkit/wiki/ElasticSearch-Sender)
