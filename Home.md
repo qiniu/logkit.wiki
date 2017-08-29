@@ -31,6 +31,12 @@ Logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 1. [InfluxDB Sender](https://github.com/qiniu/logkit/wiki/InfluxDB-Sender): 发送到InfluxDB。
 1. [MongoDB Accumulate Sender](https://github.com/qiniu/logkit/wiki/Mongodb-Accumulate-Sender): 聚合后发送到MongoDB。
 
+数据解析与变换
+-----
+
+1. [Parsers](https://github.com/qiniu/logkit/wiki/Parsers)：针对整体数据的解析，支持包括json、csv、grok等大多数主流日志解析方式。
+2. [Transforms](https://github.com/qiniu/logkit/wiki/Transformers): 针对字段做数据变换, 支持包括字符串操作、ip扩展等多种数据变换方式。
+
 典型使用场景
 -----
 
