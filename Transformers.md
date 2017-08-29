@@ -9,6 +9,7 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 一份带有 Transformer的配置如下：
 
 ```
+{
                 "name":"test2.csv",
 		"reader":{
 			"log_path":"./tests/logdir",
@@ -29,7 +30,7 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 			"sender_type":"file",
 			"file_send_path":"./test2/test2_csv_file.txt"
 		}]
-	}
+}
 ```
 
 可以看到，在reader、parser 和 sender 同级别下面，增加一个 transforms 字段，对应的就是不同transformer对应的列表。
@@ -40,8 +41,8 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 
 目前支持的Transformer有：
 
-* [replace transformer]() : 针对字段做字符串替换。 
-* [ip transformer](): 针对ip做运营商信息字段扩展。
+* [replace transformer](https://github.com/qiniu/logkit/wiki/%E3%80%90replace%E3%80%91Transformer) : 针对字段做字符串替换。 
+* [ip transformer](https://github.com/qiniu/logkit/wiki/%E3%80%90IP%E3%80%91Transformer): 针对ip做运营商信息字段扩展。
 
 ## 如何贡献更多 Transformer ？
 
