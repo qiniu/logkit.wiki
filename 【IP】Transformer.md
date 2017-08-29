@@ -1,0 +1,20 @@
+只能在parser后使用，对ip进行数据的扩展，扩展出如下字段：
+
+* "Region"： 区域信息
+* "City"：城市信息
+* "Country"：国家信息
+* "Isp"：运营商信息
+
+
+**配置如下**:
+
+```
+{
+		"type":"IP",
+		"stage":"after_parser",
+		"key":"MyIpFieldKey",
+		"data_path":"your/path/to/ip.dat"
+}
+```
+
+其中 data_path 填写你拥有的ip数据库文件路径，可以在 ipip.net 下载，也可以使用logkit 源码包中的ip数据库（https://github.com/qiniu/logkit/blob/develop/transforms/ip/17monipdb.dat）。
