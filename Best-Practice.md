@@ -1,10 +1,44 @@
-在实际使用logkit的过程中，我们总结了一些最佳实践：
+## 读取的日志在不同路径下该如何配置？
 
-1. 如果有多个sender，并且希望sender之间互不影响，那么我们建议做成多份配置文件，而不是单份配置文件写多个sender。
-1. 如果多个reader，并且每个reader都不能遗漏日志，那么每一个reader都应该对应配置一个cleaner，来控制日志的删除。
-1. 在发送到Pandora的过程中，如果发现repo创建错误，需要修改，那么先把发送到pandora的logkit配置移除，修改为新的以后，再将配置移入，无需重启logkit。
-1. 我们在grok_patterns里面写了一些基本的示例，其中NGINX_LOG比COMMON_LOG_FORMAT性能好，PADNORA_NGINX是我们自己的nginx配置生成的匹配，更全面。grok的pattern编写完请一定要看一下benchmark，参阅[grok文章](https://www.elastic.co/blog/do-you-grok-grok)
+1. 可以写多份配置文件
+2. 可以使用file reader中的 `tailx` 模式: https://github.com/qiniu/logkit/wiki/File-Reader#tailx%E6%A8%A1%E5%BC%8F
 
+## 定位logkit读取的日志来源
+
+1. 在所有`parser`中都有一个label功能，这个功能可以用于填写机器编号，ip，服务名、团队名称等各种各样用于区别logkit数据来源的标签，这些标签会附加在logkit的日志中，便于在大的方向上定位日志来源。
+2. 如果是在tailx模式下，一个配置文件可以读多个路径，可以使用 `datasource_tag` 功能，将读取的日志路径作为一个字段记录在日志中
+
+## 不重不漏的高效发送日志数据
+
+1. sender模式(https://github.com/qiniu/logkit/wiki/Senders)中有一个 `fault_tolerant` 选项，默认是不开启的，开启后会使用磁盘队列进行容错，开启后需要填写容错的磁盘队列存储的位置，同时容错策略（ft_strategy）选择："always_save", 此时数据就保证不重不漏了。
+2. 在开启磁盘队列后，数据就可以并发的发送，配置"ft_procs":"2"，就是开2个并发发送，速度就能大大提升。
+3. 如果还嫌不够快怎么办？可以用内存队列替换磁盘队列噢，但是需要说明，使用内存队列在logkit 异常退出时有丢失数据的风险。
+
+## 发送一份数据到多个数据源？
+
+1. 在有多个sender，并且希望sender之间互不影响的前提下，那么我们建议做成多份配置文件，而不是单份配置文件写多个sender。
+
+## 多个reader读取下还想删除日志怎么办？
+
+1. 如果多个reader，并且每个reader都不能遗漏日志，并且还需要删除日志，那么只要每一个reader都应该对应配置一个cleaner，那么多个cleaner会协作，由最后有个读取完成的cleaner来控制日志的删除。
+
+## 发送到Pandora的数据变化怎么处理？
+
+1. 在发送到Pandora的过程中，如果数据字段有增加，只要配置sender的 `pandora_schema_free` 为true即可，会自动识别并更新数据源的schema
+1. 发送到Pandora的数据，类型不能被logkit自动判别怎么办？ 此时在配置 `pandora_schema_free` 的情况下，再配置一下 `pandora_auto_create `, 只需要填写那些特殊的类型即可，比如 `jsonstring`，其他字段依旧可以通过`pandora_schema_free` 自动更新。比如:
+```
+"pandora_auto_create":"filedx jsonstring"
+```
+1. Pandora不接受的字段名称如何处理呢？ 在ELK中，常见的就是`@timestamp`，但是 `@` 符号，pandora是不支持的，此时只要使用 `pandora_schema`字段配置一下pandora的别名即可。同样不支持的符号还包括中划线、竖线等，目前Pandora支持的符号是数字、字母以及下划线。
+具体写法如下：
+```
+"pandora_schema":"@timestamp timestamp,..."
+```
+注意最后要填写`,...` 表示其他字段都要。因为 pandora_schema 除了别名功能以外，还支持字段的选择，如果不加",..."则表示其他字段都不选。
+
+## Grok解析特别难怎么办？
+
+我们特意写了一个调试grok的教程，欢迎阅读：https://github.com/qiniu/logkit/wiki/Grok-Parser#%E5%A6%82%E4%BD%95%E8%B0%83%E8%AF%95%E6%82%A8%E7%9A%84grok-patterngrokdebug%E7%94%A8%E6%B3%95
 
 ## 带有默认值的最佳实践配置
 
