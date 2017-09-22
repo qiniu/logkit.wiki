@@ -43,6 +43,7 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 
 * [replace transformer](https://github.com/qiniu/logkit/wiki/%5Breplace%5DTransformer) : 针对字段做字符串替换。 
 * [ip transformer](https://github.com/qiniu/logkit/wiki/%5BIP%5DTransformer): 针对ip做运营商信息字段扩展。
+* [date transformer](https://github.com/qiniu/logkit/wiki/%5Bdate%5DTransformer): 将字段解析为时间并做一些转换。
 
 ## 如何贡献更多 Transformer ？
 
