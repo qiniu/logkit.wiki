@@ -41,8 +41,8 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 
 目前支持的Transformer有：
 
-* [replace transformer](https://github.com/qiniu/logkit/wiki/%E3%80%90replace%E3%80%91Transformer) : 针对字段做字符串替换。 
-* [ip transformer](https://github.com/qiniu/logkit/wiki/%E3%80%90IP%E3%80%91Transformer): 针对ip做运营商信息字段扩展。
+* [replace transformer](https://github.com/qiniu/logkit/wiki/%5Breplace%5DTransformer) : 针对字段做字符串替换。 
+* [ip transformer](https://github.com/qiniu/logkit/wiki/%5BIP%5DTransformer): 针对ip做运营商信息字段扩展。
 
 ## 如何贡献更多 Transformer ？
 
