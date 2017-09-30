@@ -49,8 +49,9 @@
     * pandora bool类型:  `bool`,`BOOL`,`B`,`b`,`boolean`
     * pandora array类型: `array`,`ARRAY`,`A`,`a`;括号中跟具体array元素的类型，如a(l)，表示array里面都是long。同时，也可以省略小括号前的array类型申明，直接写`(l)`，表示 array类型，里面的元素是long
     * pandora map类型: `map`,`MAP`,`M`,`m`;使用花括号表示具体类型，表达map里面的元素，如map{a l,b map{c b,x s}}, 表示map结构体里包含a字段，类型是long，b字段又是一个map，里面包含c字段，类型是bool，还包含x字段，类型是string。同时，也可以省略花括号前面的map类型，直接写`{s l}`,表示map类型，里面的元素s为long类型。
-1. `pandora_force_convert` *可选字段*，默认为 “false”。开启后会强制类型转换，如定义的pandora schema为long，而实际的为string，则会尝试将string解析为long类型（int64），若无法解析，则忽略该字段内容。使用这个功能可以解决一整条数据中有些字段生成的类型不确定导致写入pandora失败的问题。
-
+1. `pandora_force_convert` *可选字段*，默认为 `false`。开启后会强制类型转换，如定义的pandora schema为long，而实际的为string，则会尝试将string解析为long类型（int64），若无法解析，则忽略该字段内容。使用这个功能可以解决一整条数据中有些字段生成的类型不确定导致写入pandora失败的问题。
+1. `pandora_auto_convert_date` *可选字段*，默认为 `true`开启。会自动将用户的自动尝试转换为Pandora 的时间类型(date)，pandora的时间类型为符合RFC3339格式的字符串，若已经符合该类型，则无需开启，关闭可节省CPU开销。默认开启，会尝试将进行各种类型的格式转换，包括不同的时间格式字符串的变化，整型作为unix timestamp进行转换等等。
+1. `ignore_invalid_field` *可选字段*，默认为 `true`开启，会进行数据格式校验，并忽略不符合格式的字段数据，默认开启，关闭可以节省CPU开销。如Pandora的类型选择了jsonstring，若字符串不是合法的json字符串，就会忽略改部分字段内容，其他字段正常上报。
 
 ## 常见功能
 
