@@ -44,7 +44,9 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 * [replace transformer](https://github.com/qiniu/logkit/wiki/%5Breplace%5DTransformer) : 针对字段做字符串替换。 
 * [IP transformer](https://github.com/qiniu/logkit/wiki/%5BIP%5DTransformer): 针对ip做运营商信息字段扩展。
 * [date transformer](https://github.com/qiniu/logkit/wiki/%5Bdate%5DTransformer): 将字段解析为时间并做一些转换。
-* [discard transfomer](https://github.com/qiniu/logkit/wiki/%5Bdiscard%5DTransformer): 将制定字段的数据抛弃。
+* [discard transformer](https://github.com/qiniu/logkit/wiki/%5Bdiscard%5DTransformer): 将指定字段的数据抛弃。
+* [split transformer](https://github.com/qiniu/logkit/wiki/%5Bsplit%5DTransformer): 将指定字段的数据切分为字符串数组。
+* [convert transformer](https://github.com/qiniu/logkit/wiki/%5Bconvert%5DTransformer): 按照dsl将数据进行格式转换。
 
 ## 如何贡献更多 Transformer ？
 
