@@ -41,14 +41,14 @@
 1. `pandora_enable_logdb` *可选字段*, 默认为`false`，不启用，该字段表示是否在用户`pandora_schema_free`状态下直接将数据导出到[Pandora日志检索服务](https://qiniu.github.io/pandora-docs/#/quickstart/logdb)。所以若`pandora_enable_logdb`生效的前提是`pandora_schema_free`是生效的。该配置会自动创建日志检索服务的仓库，同时在`pandora_schema_free`字段增加的情况下更新日志检索服务的仓库，更新导出。 **注意，创建的日志检索服务仓库，数据默认保存3天，如需长时间保存，请到七牛官方日志检索服务页面修改数据仓库的数据保存时间；对于已经存在的数据源，并且已经创建过同名导出，自动创建导出将不生效；自动创建导出的repo名称需要统一为小写，logdb命名的repo名称不支持大写**。
 1. `pandora_logdb_name` *可选字段*, 默认与`pandora_repo_name`相同，可指定`pandora_enable_logdb`创建的日志检索仓库名称。
 1. `pandora_logdb_host` *可选字段*, 默认为`https://logdb.qiniu.com`，创建日志检索仓库的服务地址。
-1. `pandora_auto_create` *可选字段*，该字段表示字段创建，默认为空，不自动创建。若填写该字段，则表示自动创建。repo的DSL创建规则为`<字段名称> <类型>`,字段名称和类型用空格符隔开，不同自动用逗号隔开。若字段必填，则在类型前加`*`号表示。
+1. `pandora_auto_create` *可选字段*，该字段表示字段创建，默认为空，不自动创建。若填写该字段，则表示自动创建。repo的DSL创建规则为`<字段名称> <类型>`,字段名称和类型用空格符隔开，不同字段用逗号隔开。若字段必填，则在类型前加`*`号表示。
     * pandora date类型：`date`,`DATE`,`d`,`D`
     * pandora long类型：`long`,`LONG`,`l`,`L`
     * pandora float类型: `float`,`FLOAT`,`F`,`f`
     * pandora string类型: `string`,`STRING`,`S`,`s`
     * pandora bool类型:  `bool`,`BOOL`,`B`,`b`,`boolean`
     * pandora array类型: `array`,`ARRAY`,`A`,`a`;括号中跟具体array元素的类型，如a(l)，表示array里面都是long。同时，也可以省略小括号前的array类型申明，直接写`(l)`，表示 array类型，里面的元素是long
-    * pandora map类型: `map`,`MAP`,`M`,`m`;使用花括号表示具体类型，表达map里面的元素，如map{a l,b map{c b,x s}}, 表示map结构体里包含a字段，类型是long，b字段又是一个map，里面包含c字段，类型是bool，还包含x字段，类型是string。同时，也可以省略花括号前面的map类型，直接写`{s l}`,表示map类型，里面的元素s为long类型。
+    * pandora map类型: `map`,`MAP`,`M`,`m`;使用花括号表示具体类型，表达map里面的元素，如`map{a l,b map{c b,x s}}`, 表示map结构体里包含a字段，类型是`long`，b字段又是一个map，里面包含c字段，类型是`bool`，还包含x字段，类型是`string`。同时，也可以省略花括号前面的`map`类型，直接写`{s l}`,表示map类型，里面的元素s为`long`类型。
 1. `pandora_force_convert` *可选字段*，默认为 `false`。开启后会强制类型转换，如定义的pandora schema为long，而实际的为string，则会尝试将string解析为long类型（int64），若无法解析，则忽略该字段内容。使用这个功能可以解决一整条数据中有些字段生成的类型不确定导致写入pandora失败的问题。
 1. `pandora_auto_convert_date` *可选字段*，默认为 `true`开启。会自动将用户的自动尝试转换为Pandora 的时间类型(date)，pandora的时间类型为符合RFC3339格式的字符串，若已经符合该类型，则无需开启，关闭可节省CPU开销。默认开启，会尝试将进行各种类型的格式转换，包括不同的时间格式字符串的变化，整型作为unix timestamp进行转换等等。
 1. `ignore_invalid_field` *可选字段*，默认为 `true`开启，会进行数据格式校验，并忽略不符合格式的字段数据，默认开启，关闭可以节省CPU开销。如Pandora的类型选择了jsonstring，若字符串不是合法的json字符串，就会忽略改部分字段内容，其他字段正常上报。
