@@ -1,4 +1,4 @@
-数据切分的Transformer
+数据切割的Transformer
 
 可以在Parser后使用，针对key指定的字段做数据切割。
 
