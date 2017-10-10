@@ -19,12 +19,12 @@
 
 DSL规则为`<字段名称> <类型>`,字段名称和类型用空格符隔开，不同字段用逗号隔开。若字段必填，可以转换的类型包括：
 
-* long类型(int64)：long,LONG,l,L
-* float类型(float64): float,FLOAT,F,f 
-* string类型: string,STRING,S,s 
-* bool类型: bool,BOOL,B,b,boolean
-* array类型: array,ARRAY,A,a;括号中跟具体array元素的类型，如a(l)，表示array里面都是long。同时，也可以省略小括号前的array类型申明，直接写(l)，表示 array类型，里面的元素是long
-* map类型: map,MAP,M,m;使用花括号表示具体类型，表达map里面的元素，如map{a l,b map{c b,x s}}, 表示map结构体里包含a字段，类型是long，b字段又是一个map，里面包含c字段，类型是bool，还包含x字段，类型是string。同时，也可以省略花括号前面的map类型，直接写{s l},表示map类型，里面的元素s为long类型。
+* long类型(int64): `long,LONG,l,L`
+* float类型(float64): `float,FLOAT,F,f`
+* string类型: `string,STRING,S,s`
+* bool类型: `bool,BOOL,B,b,boolean`
+* array类型: `array,ARRAY,A,a`；括号中跟具体`array`元素的类型，如`a(l)`，表示`array`里面都是`long`。同时，也可以省略小括号前的array类型申明，直接写(l)，表示 `array` 类型，里面的元素是`long`
+* map类型: `map,MAP,M,m`；使用花括号表示具体类型，表达`map`里面的元素，如`map{a l,b map{c b,x s}}`, 表示`map`结构体里包含`a`字段，类型是`long`，`b`字段又是一个`map`，里面包含`c`字段，类型是`bool`，还包含`x`字段，类型是`string`。同时，也可以省略花括号前面的`map`类型，直接写`{s l}`,表示`map`类型，里面的元素`s`为`long`类型。
 
 ## 配置
 
