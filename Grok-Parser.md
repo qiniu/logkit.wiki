@@ -122,5 +122,47 @@ TEST_LOG_B \[%{TEST_TIMESTAMP:timestamp:date}\] %{NUMBER:myfloat:float} %{WORD:m
 
 ### 常用grok pattern介绍
 
-1. `NOTSPACE` 匹配所有非空格的内容，这个是性能极高且最为常用的一个pattern，比如你的日志内容是“abc efg”，那么你只要
-1. `QUOTEDSTRING` ， 获取所有被双引号括起来的字符串内容。
+1. `NOTSPACE` 匹配所有非空格的内容，这个是性能较高且最为常用的一个pattern，比如你的日志内容是`abc efg`，那么你只要写两个`NOTSPACE`的组合Pattern即可，如 `%{NOTSPACE:field1} %{NOTSPACE:field2}`。
+1. `QUOTEDSTRING` ， 匹配所有被双引号括起来的字符串内容，跟NOTSAPCE类似，会包含双引号一起解析出来，如`"abc" - "efx sx"` 这样一串日志，写一个组合Pattern`%{QUOTEDSTRING:field1} - %{QUOTEDSTRING:field2}`，field2就包含数据`"efx sx"`，这个同样性能较高，好处是不怕有空格等其他特殊字符，缺点是解析的内容包含了双引号本身，如果要转换成long等类型需要去掉引号。
+1. `DATA` 匹配所有字符，这个pattern需要结合一些特殊的语境使用，如双引号等特殊字符。举例来说 `"abc" - "efx sx"`，这样一串日志，可以写一个组合Pattern `"%{DATA:field1}" - "%{DATA:field2}"`，这个就起到了`QUOTEDSTRING`的效果，另外数据中不会包涵双引号。
+1. `HTTPDATE` 匹配常见的HTTP日期类型，类似nginx和Apache生产的timestamp都可以用这个Pattern解析。如`[30/Sep/2017:10:50:53 +0800]`，就可以写一个组合Pattern `[%{HTTPDATE:ts:date}]`，中括号里面包含 `HTTPDATE` 这个Pattern，就把时间字符串匹配出来了。
+1. `NUMBER` 匹配数字类型，包括整数和浮点数，利用这个Pattern就可以把nginx里面的如响应时间这样的数据解析出来。如`"10.10.111.117:8888" [200] "0.002"`，就可以写`"%{NOTSPACE:ip}" [%{NUMBER:status:long}] "%{NUMBER:resptime:float}"` 来解析出status状态码以及resptime响应时间。
+
+基本上，上述这些基础的grok Pattern 组合起来，就可以解决几乎所有nginx的日志解析，但有时候会遇到一些特殊情况，如某个字段可能存在也可能不存在，比如如下两行日志，我们都希望解析。
+
+1. POST中包含HTTP协议信息
+```
+"POST /resouce/abc HTTP/1.1"
+```
+
+2. POST中不包含协议信息
+```
+"GET /resouce/abc"
+```
+
+此时就需要编写一种组合场景，表达`或`的逻辑，此时可以在Pattern组合中融入正则表达式的组概念，如下串即可解析：
+```
+"(?:%{WORD:verb} %{NOTSPACE:request}(?: HTTP/%{NUMBER:httpversion}))"
+```
+其中括号就是正则表达式的组，组里面还可以包含组，每个组通过"?"问号开头表示可以存在0次或1次，":"冒号后表达匹配的内容。
+
+在nginx日志中常常还会出现内容为空的情况，为空时nginx字段填充`-`横杠，此时也可以用类似的方法写`或`。
+如这两种数据 `0.123` 以及 `-`，如果把"-"当成正常的数字去解析，就会出错，所以需要去掉没有数字的情况，如：
+```
+(?:%{NUMBER:bytes}|-)
+```
+
+最后，假设我们遇到一种不太规则的nginx日志写法，如：
+
+```
+110.220.330.550 - - [12/Oct/2017:14:16:50 +0800] "POST /v2/repos/xsxsxs/data HTTP/1.1" 200 729 2 "-" "Faraday v0.13.1" "-" 127.9.2.1:80 www.qiniu.com xsxsxsxsx122dxsxs 0.019
+```
+
+我们就可以用上面描述的方法拼接出如下的串：
+```
+NGINX_LOG %{NOTSPACE:client_ip} %{USER:ident} %{USER:auth} \[%{HTTPDATE:ts:date}\] "(?:%{WORD:verb} %{NOTSPACE:request}(?: HTTP/%{NUMBER:http_version:float})?|%{DATA})" %{NUMBER:resp_code} (?:%{NUMBER:resp_bytes:long}|-) (?:%{NUMBER:resp_body_bytes:long}|-) "(?:%{NOTSPACE:referrer}|-)" %{QUOTEDSTRING:agent} %{QUOTEDSTRING:forward_for} %{NOTSPACE:upstream_addr} (%{HOSTNAME:host}|-) (%{NOTSPACE:reqid}) %{NUMBER:resp_time:float}
+```
+
+最后，你可以在logkit的web页面上调试一下。
+
+![](http://ou3jgt6kj.bkt.clouddn.com/grok_nginx.png)
