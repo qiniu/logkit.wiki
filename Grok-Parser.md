@@ -115,3 +115,12 @@ TEST_LOG_B \[%{TEST_TIMESTAMP:timestamp:date}\] %{NUMBER:myfloat:float} %{WORD:m
         "grok_custom_pattern_files":"/home/user/logkit/grok_pattern"
     },
 ```
+
+## 如何使用grok parser 解析nginx/apache日志？
+
+使用grok parser解析nginx/apache日志的过程，实际上就是利用grok pattern(正则表达式)去匹配您的nginx日志，对于像nginx/apache日志这样的成熟日志内容，日志的所有组成部分均已经有非常成熟的grok pattern可以使用，下面我们先介绍下用于解析nginx/apache日志时常用的几个内置在logkit的grok pattern。
+
+### 常用grok pattern介绍
+
+1. `NOTSPACE` 匹配所有非空格的内容，这个是性能极高且最为常用的一个pattern，比如你的日志内容是“abc efg”，那么你只要
+1. `QUOTEDSTRING` ， 获取所有被双引号括起来的字符串内容。
