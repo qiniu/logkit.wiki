@@ -46,6 +46,7 @@
     * pandora long类型：`long`,`LONG`,`l`,`L`
     * pandora float类型: `float`,`FLOAT`,`F`,`f`
     * pandora string类型: `string`,`STRING`,`S`,`s`
+    * pandora jsonstring类型: `jsonstring`,`JSONSTRING`,`JSON`,`json`
     * pandora bool类型:  `bool`,`BOOL`,`B`,`b`,`boolean`
     * pandora array类型: `array`,`ARRAY`,`A`,`a`;括号中跟具体array元素的类型，如a(l)，表示array里面都是long。同时，也可以省略小括号前的array类型申明，直接写`(l)`，表示 array类型，里面的元素是long
     * pandora map类型: `map`,`MAP`,`M`,`m`;使用花括号表示具体类型，表达map里面的元素，如`map{a l,b map{c b,x s}}`, 表示map结构体里包含a字段，类型是`long`，b字段又是一个map，里面包含c字段，类型是`bool`，还包含x字段，类型是`string`。同时，也可以省略花括号前面的`map`类型，直接写`{s l}`,表示map类型，里面的元素s为`long`类型。
