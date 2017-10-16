@@ -53,6 +53,9 @@
 1. `pandora_force_convert` *可选字段*，默认为 `false`。开启后会强制类型转换，如定义的pandora schema为long，而实际的为string，则会尝试将string解析为long类型（int64），若无法解析，则忽略该字段内容。使用这个功能可以解决一整条数据中有些字段生成的类型不确定导致写入pandora失败的问题。
 1. `pandora_auto_convert_date` *可选字段*，默认为 `true`开启。会自动将用户的自动尝试转换为Pandora 的时间类型(date)，pandora的时间类型为符合RFC3339格式的字符串，若已经符合该类型，则无需开启，关闭可节省CPU开销。默认开启，会尝试将进行各种类型的格式转换，包括不同的时间格式字符串的变化，整型作为unix timestamp进行转换等等。
 1. `ignore_invalid_field` *可选字段*，默认为 `true`开启，会进行数据格式校验，并忽略不符合格式的字段数据，默认开启，关闭可以节省CPU开销。如Pandora的类型选择了jsonstring，若字符串不是合法的json字符串，就会忽略改部分字段内容，其他字段正常上报。
+1. `pandora_enable_kodo` *可选字段*, 默认为`false`，不启用，该字段表示是否在用户`pandora_schema_free`状态下直接将数据导出到七牛云存储。所以若`pandora_enable_kodo`生效的前提是`pandora_schema_free`是生效的。注意：该配置**不会自动创建云存储的bucket**，使用该功能注意提前创建bucket，同时在`pandora_schema_free`字段增加的情况下会更新导出。 **注意，自动导出到云存储的数据默认保存30天，如需长时间保存，请到workflow页面修改导出的数据保存时间**。
+1. `pandora_bucket_name` *当pandora_enable_kodo生效是必填*, 默认与`pandora_repo_name`相同，指定云存储的bucket名称。
+1. `qiniu_email` *当pandora_enable_kodo生效时必填*, 填写您账户的邮箱。
 
 ## 常见功能
 
