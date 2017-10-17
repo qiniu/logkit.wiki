@@ -1,6 +1,6 @@
 Parser 是在数据被logkit读取后，用户可以根据需要定制化的解析日志格式，抽取数据中的字段，转化为结构化数据的方式。
 
-目前logkit已经内置7中数据解析方式，他们分别为：
+目前logkit已经内置一部分数据解析方式，他们分别为：
 
 1. `csv`(按行通过分隔符解析): [csv parser](https://github.com/qiniu/logkit/wiki/CSV-Parser)
 1. `json`(通过json反序列化解析): [json parser](https://github.com/qiniu/logkit/wiki/JSON-Parser)
