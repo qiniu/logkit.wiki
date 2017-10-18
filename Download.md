@@ -21,5 +21,5 @@
 # Docker 镜像版本下载
 
 ```
-docker pull wonderflow/logkit
+docker pull wonderflow/logkit:v1.3.4
 ```
