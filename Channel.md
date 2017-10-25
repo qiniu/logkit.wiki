@@ -48,6 +48,12 @@ logkit的设计思路是把整个Channel，包括多线程发送做成一个框�
 
 注意到，策略上变为 `concurrent`，同时也要指定错误数据的存放位置。
 
+## 具体参数功能描述
+
+可以在Sender首页查看 [https://github.com/qiniu/logkit/wiki/Senders](https://github.com/qiniu/logkit/wiki/Senders)
+
+# 其他
+
 除了正常的作为待发送数据的等待队列以外，Channel如下一些非常有趣而实用的功能。
 
 ## 错误数据筛选
