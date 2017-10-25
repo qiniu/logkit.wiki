@@ -50,7 +50,7 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 
 ## 如何贡献更多 Transformer ？
 
-
+目前logkit的Transformer接口如下：
 
 ```
 // 注意： transform的规则是，出错要把数据原样返回
@@ -64,4 +64,135 @@ type Transformer interface {
 	Stage() string
 	Stats() utils.StatsInfo
 }
+```
+
+* `Description() string` : 描述并返回Transformer作用的字符串
+* `SampleConfig() string`: 描述并返回Transformer示例配置的字符串
+* `ConfigOptions() []utils.Option`: 描述并返回Transform配置选项的方法。
+* `Type() string`: 描述Transform 类型的方法
+* `Transform([]sender.Data) ([]sender.Data, error)`： 转换Transform数据，该方法转换的是Parser后的数据，接受的是Data数组。
+* `RawTransform([]string) ([]string, error)`: 转换Transform数据，该方法转换的是Parser前的数据，接受的是string数组
+* `Stage() string`: 表示Transform是用于Parser前还是Parser后
+* `Stats() utils.StatsInfo`: 统计Transform成功失败的数据
+
+### Transformer注册
+
+如下所示，每个Transformer需要在init方法中注册自己，这样只需import对应的包就能注册，无需额外的代码侵入。
+
+```
+func init() {
+	transforms.Add("discard", func() transforms.Transformer {
+		return &Discarder{}
+	})
+}
+```
+
+注册时返回的实际上是一个create方法，create的就是对应Transformer的结构体。
+
+### Transformer个性化配置
+
+Transformer中最有趣的是如何将各种不同的配置统一的定义到Transformer中呢？ 答案就是利用json协议，将配置的json字符串反序列化到生成Transformer结构体中，即实现了每个具体Transformer的赋值。
+
+```
+		creater, _ := transforms.Transformers[TransformType] //从注册中获得对应类型的Transformer creator
+		trans := creater()  //调用Transformer creator创建Transformer对象
+		err = json.Unmarshal(bts, trans)  // 将配置的json字符串反序列化到对象的结构体中
+```
+
+通过上述过程，用户的不同配置就能让不同Transformer感知了。
+
+所以在定义Transformer时需要注意描述好对应的json格式key名称，并且保证变量名是大写的，如下所示为一个表示字符串替换的Transformer定义：
+
+```
+type Replacer struct {
+	StageTime string `json:"stage"`
+	Key       string `json:"key"`
+	Old       string `json:"old"`
+	New       string `json:"new"`
+}
+```
+
+### Transformer的执行顺序
+
+Transformer可以在Parser前使用也可以在Parser后使用，其中 `Stage()`方法表示的就是这个位置。
+
+Parser前使用即Reader刚刚获取的数据就做一次Transform转换，针对的就是reader中读取的字符串，这里你可以做一些诸如字符串替换、字符串切割的Transformer，以便直接使用诸如`json parser` 这样通用的Parser，省的再去编写复杂的解析过程。
+
+Parser后使用的Transform就多了，因为经过了Parser，带有了schema信息，可以知道数据的字段名称和类型，所以可以针对某些字段做转换，比如字符串操作、IP扩展等等。
+
+多个Transformer可以按顺序串联起来依次执行，写配置文件的时候按顺序填写在json数组中即可。
+
+### Transformer的参数说明
+
+为了使logkit可以在前端更好的展示，Transformer中还需要写`ConfigOptions()`接口，该接口返回的就是每个Transformer的配置对应的字段名称、数据类型以及作用说明。
+
+## 一个示例的Transformer
+
+```
+package mutate
+
+import (
+	"errors"
+
+	"github.com/qiniu/logkit/sender"
+	"github.com/qiniu/logkit/transforms"
+	"github.com/qiniu/logkit/utils"
+)
+
+type Discarder struct {
+	Key   string `json:"key"`
+	stats utils.StatsInfo
+}
+
+func (g *Discarder) RawTransform(datas []string) ([]string, error) {
+	return datas, errors.New("discard transformer not support rawTransform")
+}
+
+func (g *Discarder) Transform(datas []sender.Data) ([]sender.Data, error) {
+	var ferr error
+	errnums := 0
+	for i := range datas {
+		delete(datas[i], g.Key)
+	}
+	g.stats.Errors += int64(errnums)
+	g.stats.Success += int64(len(datas) - errnums)
+	return datas, ferr
+}
+
+func (g *Discarder) Description() string {
+	return "discard onefield from data"
+}
+
+func (g *Discarder) Type() string {
+	return "discard"
+}
+
+func (g *Discarder) SampleConfig() string {
+	return `{
+		"type":"discard",
+		"key":"DiscardFieldKey"
+	}`
+}
+
+func (g *Discarder) ConfigOptions() []utils.Option {
+	return []utils.Option{
+		transforms.KeyStageAfterOnly,
+		transforms.KeyFieldName,
+	}
+}
+
+func (g *Discarder) Stage() string {
+	return transforms.StageAfterParser
+}
+
+func (g *Discarder) Stats() utils.StatsInfo {
+	return g.stats
+}
+
+func init() {
+	transforms.Add("discard", func() transforms.Transformer {
+		return &Discarder{}
+	})
+}
+
 ```
