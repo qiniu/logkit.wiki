@@ -50,4 +50,18 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 
 ## 如何贡献更多 Transformer ？
 
-to be comming soon...
+
+
+```
+// 注意： transform的规则是，出错要把数据原样返回
+type Transformer interface {
+	Description() string
+	SampleConfig() string
+	ConfigOptions() []utils.Option
+	Type() string
+	Transform([]sender.Data) ([]sender.Data, error)
+	RawTransform([]string) ([]string, error)
+	Stage() string
+	Stats() utils.StatsInfo
+}
+```
