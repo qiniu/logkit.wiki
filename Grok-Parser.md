@@ -124,7 +124,7 @@ TEST_LOG_B \[%{TEST_TIMESTAMP:timestamp:date}\] %{NUMBER:myfloat:float} %{WORD:m
 
 1. `NOTSPACE` 匹配所有非空格的内容，这个是性能较高且最为常用的一个pattern，比如你的日志内容是`abc efg`，那么你只要写两个`NOTSPACE`的组合Pattern即可，如 `%{NOTSPACE:field1} %{NOTSPACE:field2}`。
 1. `QUOTEDSTRING` ， 匹配所有被双引号括起来的字符串内容，跟NOTSAPCE类似，会包含双引号一起解析出来，如`"abc" - "efx sx"` 这样一串日志，写一个组合Pattern`%{QUOTEDSTRING:field1} - %{QUOTEDSTRING:field2}`，field2就包含数据`"efx sx"`，这个同样性能较高，好处是不怕有空格等其他特殊字符，缺点是解析的内容包含了双引号本身，如果要转换成long等类型需要去掉引号。
-1. `DATA` 匹配所有字符，这个pattern需要结合一些特殊的语境使用，如双引号等特殊字符。举例来说 `"abc" - "efx sx"`，这样一串日志，可以写一个组合Pattern `"%{DATA:field1}" - "%{DATA:field2}"`，这个就起到了`QUOTEDSTRING`的效果，另外数据中不会包涵双引号。
+1. `DATA` 匹配所有字符，这个pattern需要结合一些特殊的语境使用，如双引号等特殊字符。举例来说 `"abc" - "efx sx"`，这样一串日志，可以写一个组合Pattern `"%{DATA:field1}" - "%{DATA:field2}"`，这个就起到了`QUOTEDSTRING`的效果，另外数据中不会包含双引号。
 1. `HTTPDATE` 匹配常见的HTTP日期类型，类似nginx和Apache生产的timestamp都可以用这个Pattern解析。如`[30/Sep/2017:10:50:53 +0800]`，就可以写一个组合Pattern `[%{HTTPDATE:ts:date}]`，中括号里面包含 `HTTPDATE` 这个Pattern，就把时间字符串匹配出来了。
 1. `NUMBER` 匹配数字类型，包括整数和浮点数，利用这个Pattern就可以把nginx里面的如响应时间这样的数据解析出来。如`"10.10.111.117:8888" [200] "0.002"`，就可以写`"%{NOTSPACE:ip}" [%{NUMBER:status:long}] "%{NUMBER:resptime:float}"` 来解析出status状态码以及resptime响应时间。
 
