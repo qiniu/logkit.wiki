@@ -47,6 +47,9 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 * [discard transformer](https://github.com/qiniu/logkit/wiki/%5Bdiscard%5DTransformer): 将指定字段的数据抛弃。
 * [split transformer](https://github.com/qiniu/logkit/wiki/%5Bsplit%5DTransformer): 将指定字段的数据切分为字符串数组。
 * [convert transformer](https://github.com/qiniu/logkit/wiki/%5Bconvert%5DTransformer): 按照dsl将数据进行格式转换。
+* [urlparam transformer](https://github.com/qiniu/logkit/wiki/%5Burlparam%5DTransformer): 将指定字段的数据按照url参数的格式转换为键值对。
+* [arrayexpand transformer](https://github.com/qiniu/logkit/wiki/%5Barrayexpand%5DTransformer): 将指定字段的数组展开并转换为键值对。
+
 
 ## 如何贡献更多 Transformer ？
 
