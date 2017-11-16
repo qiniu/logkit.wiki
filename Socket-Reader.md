@@ -5,13 +5,17 @@ Socket Reader 是logkit提供的以端口监听的方式接受并读取日志的
 ```
    "reader":{
       "mode":"socket",
-      "socket_service_address":"tcp://:5142"
+      "socket_service_address":"tcp://:5142",
+      "socket_max_connections":"0",
+      "socket_read_timeout":"0",
+      "socket_keep_alive_period":"5m",
+      "socket_read_buffer_size":"65535"
     },
 ```
 
 ## 配置参数说明
 
-1. `socket_service_address`: 监听的url地址。协议和形式也可以多样化，包括：
+1. `socket_service_address`: *必填项*，监听的url地址。协议和形式也可以多样化，包括：
     * `tcp` 监听所有 tcp 协议的数据，如 `tcp://127.0.0.1:http`
     * `tcp4` 仅监听 ipv4 地址传输的 tcp 协议数据，如`tcp4://:3110`
     * `tcp6` 仅监听 ipv6 地址传输的 tcp 协议数据，如`tcp6://:3110` 或者 `tcp6://[2001:db8::1]:3110`
@@ -21,7 +25,7 @@ Socket Reader 是logkit提供的以端口监听的方式接受并读取日志的
     * `unix` 监听面向字节流的unix套接字的数据传输协议，如`unix:///tmp/sys.sock`
     * `unixgram` 监听面向报文的unix套接字的数据传输协议，如`unixgram:///tmp/sys.sock`
     * `unixpacket` 监听面向数据包的unix套接字的数据传输协议，如`unixpacket:///tmp/sys.sock`
-1. `socket_max_connections`: 使用TCP协议时最大并发连接数， 设置为 0 为无限制.
-1. `socket_read_timeout`: 面向字节流的Socket连接读取的超时时间(tcp\unix)，设置为 0 为无限制，填写格式可以包含单位秒(s)、分(m)、时(h)，如`3s`(3秒) `1m`(1分钟)等等。
-1. `socket_read_buffer_size`: 读取数据的Buffer大小，默认设置为65535。
-1. `socket_keep_alive_period`:  TCP连接的keep_alive时间，设置为 0 表示关闭keep_alive，填写格式可以包含单位秒(s)、分(m)、时(h)，如`3s`(3秒) `1m`(1分钟)等等。
+1. `socket_max_connections`: *非必填项*，使用TCP协议时最大并发连接数， 设置 0 为无限制, 默认无限制.
+1. `socket_read_timeout`: 面向字节流的Socket连接读取的超时时间(tcp\unix)，设置 0 为不超时，默认为不超时，填写格式可以包含单位秒(s)、分(m)、时(h)，如`3s`(3秒) `1m`(1分钟)等等。
+1. `socket_read_buffer_size`:  *非必填项*，读取数据的Buffer大小，默认设置为65535。
+1. `socket_keep_alive_period`:   *非必填项*，TCP连接的keep_alive时间，设置为 0 表示关闭keep_alive，填写格式可以包含单位秒(s)、分(m)、时(h)，如`3s`(3秒) `1m`(1分钟)等等。
