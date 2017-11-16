@@ -31,6 +31,7 @@ logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 1. [File Sender](https://github.com/qiniu/logkit/wiki/File-Sender): 发送到本地文件。
 1. [InfluxDB Sender](https://github.com/qiniu/logkit/wiki/InfluxDB-Sender): 发送到InfluxDB。
 1. [MongoDB Accumulate Sender](https://github.com/qiniu/logkit/wiki/Mongodb-Accumulate-Sender): 聚合后发送到MongoDB。
+1. [Kafka Sender](https://github.com/qiniu/logkit/wiki/Kafka-Sender): 发送到Kafka。
 
 数据解析与变换
 -----
