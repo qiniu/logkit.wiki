@@ -17,7 +17,12 @@
     "rest_dir":"./.logkitconfs",     # 选填，通过web页面存放的logkit配置文件夹，默认为logkit程序运行目录的子目录`.logkitconfs`下
     "static_root_path":"./public",   # 必填，logkit页面的静态资源路径，即项目中public目录下的内容，包括html、css以及js文件，请尽量填写绝对路径
     "timeformat_layouts":["[02/Jan/2006:15:04:05 -0700]"], #选填，默认为空。
-    "confs_path": ["confs","confs2", "/home/me/*/confs"] #必填，监听的日志目录
+    "confs_path": ["confs","confs2", "/home/me/*/confs"], #必填，监听的日志目录
+    "cluster": {                   # 启用 cluster 功能时必须添加该项
+        "master_url": [],          # slave 至少填一个 master 的 url
+        "is_master": true,         # master 必须置为 true
+        "enable": true             # 启用 cluster 必须置为 true
+    }
 }
 ```
 
@@ -37,8 +42,7 @@
 1. `clean_self_pattern` *可选项*，logkit本身日志的模式，默认为 `*.log-*`
 1. `clean_self_cnt` *可选项*，保留logkit日志文件个数，默认为 5
 1. `timeformat_layouts` 可选项，增加的自定义时间格式，是一个json字符串数组，默认为空。logkit本身支持一系列[常规的时间格式转换](https://github.com/qiniu/logkit/wiki/Pandora-Sender)，对于特殊的时间格式，可以通过这个参数指定解析。另一方面，为了提高时间类型数据解析的速度，可以通过这个选项快速匹配时间的格式。时间格式的写法必须符合golang的时间格式定义方法，参见https://golang.org/pkg/time/#pkg-constants ，简单来说，年份必须是`2006`，月份必须是`1`或者`Jan`，日必须是`2`,时必须是`3`，分必须是`4`,秒必须是`5`，时区必须是`+7`。比如比如RFC3339的格式定义为`2006-01-02T15:04:05+07:00`，又或者我们自己定义一个简单版的时间 `2006|01|02|03|04|05`，年月日时分秒分别用竖线`|`分隔，假设当前时间为2017年6月6日20时38分12秒，则按我们定义的格式显示为 `2017|06|06|20|38|12`。
-
-
+1. `cluster` *可选项*, 该配置项为`logkit` cluster 功能的相关配置，详细说明请参考 [Cluster](https://github.com/qiniu/logkit/wiki/Cluster)
 
 注意：清理logkit本身日志的，需要保证日志进行rotate，如果日志只是重定向到一个文件内，那日志是不会被删除的。推荐[rotatelogs](https://httpd.apache.org/docs/2.4/programs/rotatelogs.html)方式如下：
 
