@@ -73,7 +73,7 @@
 
 ### 注意事项
 
-* 若 arrayexpand 解析生成的字段与数据中原有字段冲突，则会抛出 warning 日志并丢弃相应的字段信息
+* 若 arrayexpand 解析生成的字段与数据中原有字段冲突，则会再加一个数字位进行重命名。
     例如:
 
     ```
@@ -96,6 +96,7 @@
         "arrayfield0": "a",
         "arrayfield1": "b",
         "arrayfield2": "c",
+        "arrayfield3_0": "b",
         "arrayfield4": "e"
     }
     ```
