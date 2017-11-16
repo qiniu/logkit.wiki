@@ -36,6 +36,7 @@
     1. [File Sender](https://github.com/qiniu/logkit/wiki/File-Sender)
     1. [InfluxDB Sender](https://github.com/qiniu/logkit/wiki/InfluxDB-Sender)
     1. [MongoDB Accumulate Sender](https://github.com/qiniu/logkit/wiki/Mongodb-Accumulate-Sender)
+    1. [Kafka Sender](https://github.com/qiniu/logkit/wiki/Kafka-Sender)
   - [Cleaner](https://github.com/qiniu/logkit/wiki/Cleaner)
 * [Runner之系统信息采集](https://github.com/qiniu/logkit/wiki/Runner%E4%B9%8B%E7%B3%BB%E7%BB%9F%E4%BF%A1%E6%81%AF%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE)
 * [自定义Parser和Sender](https://github.com/qiniu/logkit/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89Parser%E5%92%8CSender)
