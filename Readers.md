@@ -7,6 +7,8 @@ logkit目前提供六种读取日志的方式，分别为[File Reader](https://g
 * [MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader): 读取MySQL中的数据。
 * [MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader): 读取Microsoft SQL Server中的数据。
 * [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader): 读取Kafka中的数据。
+* [Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader): 读取Redis中的数据。
+* [Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader): 读取Socket中的数据。
 
 
 ## 如何添加更多Reader（自定义Reader）？
