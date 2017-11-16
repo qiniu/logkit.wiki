@@ -1,5 +1,6 @@
 * [快速开始](https://github.com/qiniu/logkit/wiki)
 * [主配置文件说明](https://github.com/qiniu/logkit/wiki/logkit%E4%B8%BB%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
+* [集群功能Cluster](https://github.com/qiniu/logkit/wiki/Cluster)
 * [Runner之数据采集](https://github.com/qiniu/logkit/wiki/Runner%E4%B9%8B%E6%95%B0%E6%8D%AE%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE)
   - [Readers](https://github.com/qiniu/logkit/wiki/Readers)
     1. [File Reader](https://github.com/qiniu/logkit/wiki/File-Reader)
