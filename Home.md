@@ -1,10 +1,10 @@
-Logkit快速开始
+logkit快速开始
 ======
 
 简介
 ------
 
-Logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志收集工具，可以将不同数据源的数据方便的发送到Pandora进行数据分析，除了基本的数据发送功能，Logkit还有容错、并发、监控、删除等功能。
+logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志收集工具，可以将不同数据源的数据方便的发送到Pandora进行数据分析，除了基本的数据读取、解析、变换、发送、删除等功能，logkit还具有集群管理、可视化页面配置等强大的功能。
 
 下载
 -----
@@ -21,6 +21,7 @@ Logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 * [MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader): 读取Microsoft SQL Server中的数据。
 * [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader): 读取Kafka中的数据。
 * [Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader): 读取Redis中的数据。
+* [Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader): 读取tcp\udp\unixsocket协议中的数据。
 
 发送数据 支持的发送服务端
 ------
@@ -36,6 +37,13 @@ Logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 
 1. [Parsers](https://github.com/qiniu/logkit/wiki/Parsers)：针对整体数据的解析，支持包括json、csv、grok等大多数主流日志解析方式。
 2. [Transforms](https://github.com/qiniu/logkit/wiki/Transformers): 针对字段做数据变换, 支持包括字符串操作、ip扩展等多种数据变换方式。
+
+
+
+集群化功能
+-----
+
+logkit支持通过集群化的方式管理，批量管理所有机器的数据收集任务，详情参见logkit [Cluster功能介绍](https://github.com/qiniu/logkit/wiki/Cluster)。
 
 典型使用场景
 -----
