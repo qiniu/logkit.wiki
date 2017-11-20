@@ -13,7 +13,7 @@
             "attributes":{}
         },
         {
-            "type":"processes"
+            "type":"processes",
             "attributes":{}
         },
         {
@@ -229,7 +229,8 @@
         "net_interface": true,
     },
     "config": {
-        "interfaces": []
+        "interfaces": [],
+        "skip_protocols_state":true
     }
 }
 ```
@@ -249,6 +250,7 @@
 
 `config` 代表该系统指标需要配置的参数，各参数说明如下:
 * "interfaces": 配置后可以收集特定网卡的信息，为空时收集所有网卡的信息
+* "skip_protocols_state": 是否忽略网络协议相关的状态信息(注意: 无法对网络协议方面的状态信息进行字段筛选)
 
 ## 系统--内存(mem)
 ### 配置
