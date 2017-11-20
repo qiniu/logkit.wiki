@@ -5,6 +5,7 @@ Senders的主要作用是将Parser后的数据发送至Sender支持的各类服�
 1. [File Sender](https://github.com/qiniu/logkit/wiki/File-Sender): 发送到本地文件。
 1. [InfluxDB Sender](https://github.com/qiniu/logkit/wiki/InfluxDB-Sender): 发送到InfluxDB。
 1. [MongoDB Accumulate Sender](https://github.com/qiniu/logkit/wiki/Mongodb-Accumulate-Sender): 聚合后发送到MongoDB。
+1. [Kafka Sender](https://github.com/qiniu/logkit/wiki/Kafka-Sender): 发送到Kafka。
 
 除了上述五种发送到服务之外，logkit还支持一种发送到本地磁盘进行数据发送预处理的模式(`fault_tolerant`设置为true，`ft_strategy`设置为`always_save`)，进行了`fault_tolerant`模式设置后，数据的reader/parser就和发送异步，数据可以持续读取并解析进入磁盘队列，sender则可以多线程发送，可以有效提升发送效率，并发发送数据。
 
@@ -145,3 +146,19 @@ func (c *CustomSender) Close() error {
 }
 
 ```
+
+## 关于 Sender 发送信息统计的约定
+由于 sender 模块具有失败重发功能，信息统计比较复杂，为了减少分歧，现对 sender 模块的发送信息统计做以下约定：
+
+1. 所有 sender 的发送信息统计由其调用方负责:
+    * 由于 sender 本身无法知道自己发送的 data 是首次发送还是失败重发的，所以每个 sender 只做好自己本次数据发送的状态统计，并将本次发送的状态反馈给其调用方；
+    * sender 的调用方目前有两种:
+        * 第一种为 runner(目前具体为 runner 和 metric runner 两个), 在现有两个 runner 的实现中，均有一个 `trySend()` 的函数，此函数中对于数据为首次发送还是失败重发做了区分，并分别做了处理，具体为:
+            * 若为首次发送，则 总成功条数 = 之前成功条数 + 本次成功条数，总失败条数 = 之前失败条数 + 本次失败条数;
+            * 若为失败重发，则 总成功条数 = 之前成功条数 + 本次成功条数，总失败条数 = 之前失败条数 - 本次成功条数;
+        * 第二种为 `fault_tolerant` sender，该 sender 是对普通 sender 的高级封装，它可以根据用户的设定将发送失败的数据进行本地持久化，并不断的调用普通 sender 重新发送，直到发送成功为止。所以该 sender 为 `StatsSender` sender，它本身记录着所调用的 sender 的发送信息;
+	* 除非需要，请不要将 sender 定义为 `StatsSender`, 如果定义为 `StatsSender`, 那么需要对发送信息的统计负责。包括首次发送和失败重发，都要能够准确记录;
+1. 虽然在开启 ft 模式后, runner 也调用了 `fault_tolerant` sender, 但是 `fault_tolerant` sender 不必将统计信息返回给 runner (其实，对于 `fault_tolerant` sender 来说，它失败重发的那部分状态是无法直接反馈传递给 runner 的)。因为当我们请求 runner 目前的状态的时候，`StatsSender` 的状态是从 `StatsSender` 那里直接获取的，而不是由 runner 提供. 具体可以看 runner 中 `Status()` 函数的实现;
+1. sender 的返回值目前有两种:
+    * 第一种为返回普通的 `error`, 若返回 `nil` 则调用方认为所有数据发送成功，否则认为所有数据发送失败;
+    * 第二种为返回 `utils.StatsError`, 返回值为这种类型的可以在中具体写明发送成功了多少条，失败了多少条，具体的错误信息是什么等，我们推荐使用这种返回值形式;
