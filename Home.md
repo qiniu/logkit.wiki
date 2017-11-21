@@ -137,7 +137,9 @@ logkit.conf是logkit工具基础配置文件，主要用于指定logkit运行时
 ![添加](https://raw.githubusercontent.com/qiniu/logkit/develop/resources/logkitnewconfig4.png)
 
 
-
-
 更多配置相关内容，请参阅logkit wiki中对应页面内容。
 
+logkit star 趋势图
+------
+
+[![Stargazers over time](https://starcharts.herokuapp.com/qiniu/logkit.svg)](https://starcharts.herokuapp.com/qiniu/logkit)
