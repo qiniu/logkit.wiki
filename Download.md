@@ -31,6 +31,8 @@ docker run -d -p 3000:3000 -v /local/logkit/dataconf:/app/confs -v /local/log/pa
 
 # logkit on Kubernetes
 
+您可以通过如下命令获取部署到Kubernetes的配置文件。
+
 ```
 curl -L -O https://raw.githubusercontent.com/qiniu/logkit/develop/deploy/logkit_on_k8s.yaml
 ```
@@ -53,3 +55,5 @@ curl -L -O https://raw.githubusercontent.com/qiniu/logkit/develop/deploy/logkit_
 ```
 kubectl create -f logkit_on_k8s.yaml
 ```
+
+然后日志就会源源不断流向你的pandora账号啦！
