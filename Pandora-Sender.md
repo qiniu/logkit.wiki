@@ -12,6 +12,7 @@
         "pandora_host":"https://pipeline.qiniu.com",
         "pandora_repo_name":"repo_req_io",
         "pandora_region":"nb",
+        "logkit_send_time": true,
         "request_rate_limit":"100",
         "flow_rate_limit":"1024",
         "pandora_schema":"field1 pandora_field1,field2,field3 pandora_field3,...",
@@ -30,6 +31,7 @@
 1. `pandora_host` *必填*，pandora 服务地址
 1. `pandora_repo_name` *必填*， pandora 的repo名字
 1. `pandora_region` *必填*，pandora 服务的地域
+1. `logkit_send_time` *可选字段*，默认为`true`，是否在发送时自动添加发送时间，时间格式为`RFC3339Nano`。
 1. `pandora_schema` *可选字段*，提供了schema的选项和别名功能，如果不填，则认为所有parser出来的field只要符合pandora schema就发送；如果填，可以只选择填了的字段打向pandora，根据逗号分隔，如果要以别名的方式打向pandora，加上空格跟上别名即可。若最后以逗号省略号",..."结尾则表示其他字段也以pandora的schema为准发送。Pandora Sender会在runner启动时获取repo的schema，若用户缺少一些必填的schema，会帮助填上默认值。
 1. `pandora_schema_update_interval` *可选字段*，自动更新pandora schema的周期时间，单位为秒，默认300s
 1. `request_rate_limit` *可选字段*，每秒请求数限制，默认不限速，注意填写的为数字字符串，如`"500"`,表示每秒限制最多500个请求。注意，限速并发准确值，会有数值上的偏差，偏差范围在每秒`20`个请求以内。
