@@ -100,7 +100,7 @@
 
 ### 字段说明
 
-`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
 * "system_load1": 1分钟平均
 * "system_load5": 5分钟平均load值
 * "system_load15": 15分钟的平均load值
@@ -135,7 +135,7 @@
 
 ### 字段说明
 
-`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
 
 #### 共有
 
@@ -195,7 +195,7 @@
 
 ### 字段说明
 
-`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
 * "netstat_tcp_established": `ESTABLISHED`状态的网络链接数
 * "netstat_tcp_syn_sent":    `SYN_SENT`状态的网络链接数
 * "netstat_tcp_syn_recv":    `SYN_RECV`状态的网络链接数
@@ -237,7 +237,7 @@
 
 ### 字段说明
 
-`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
 * "net_bytes_sent":   网卡发包总数(bytes)
 * "net_bytes_recv":   网卡收包总数(bytes)
 * "net_packets_sent": 网卡发包数量
@@ -275,7 +275,7 @@
 
 ### 字段说明
 
-`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
 * "mem_total":             内存总数
 * "mem_available":         可用内存数
 * "mem_used":              已用内存数
@@ -306,7 +306,7 @@
 
 ### 字段说明
 
-`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
 * "swap_total": Swap空间总量
 * "swap_used": Swap已使用空间
 * "swap_free": Swap空闲空间
@@ -354,7 +354,7 @@
 
 ### 字段说明
 
-`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
 
 #### CPU 时间统计
 * "cpu_time_user":       用户进程用时
@@ -415,7 +415,7 @@
 
 ### 字段说明
 
-`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
 * "kernel_interrupts":       内核中断次数
 * "kernel_context_switches": 内核上下文切换次数
 * "kernel_processes_forked": fork的进程数
@@ -448,7 +448,7 @@
 ```
 
 ### 字段说明
-`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
 * "disk_path":         磁盘路径
 * "disk_device":       磁盘设备名
 * "disk_fstype":       文件系统类型
@@ -491,7 +491,7 @@
 ```
 
 ### 字段说明
-`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
 * "diskio_reads":            磁盘被读的总次数
 * "diskio_writes":           磁盘被写的总次数
 * "diskio_read_bytes":       读取的总数据量
@@ -507,3 +507,28 @@
 * "device_tags":        选填，采集磁盘特定 tag 的信息, 为空时默认获取所有 tag 信息
 * "name_templates":     选填, 一些尝试加入设备的模板列表
 * skip_serial_number":  是否忽略磁盘序列号, 默认为 true
+
+# 将 `metric` 信息自动导出到七牛 `时序数据库服务`
+时序数据库是专为处理高写入和高并发查询而研制的针对带有时间戳数据的数据库，时序数据库支持对时序数据进行函数计算与分组聚合，并具有持续聚合（Continuous Query）的能力。它可用于存储任何带有时间戳的数据，通常作用于实时监控、应用程序度量、传感器数据汇入和实时数据分析(详细的时序数据库介绍，请参考 [时序数据库](https://qiniu.github.io/pandora-docs/#/quickstart/tsdb) )。
+对于系统信息导出到 `tsdb` 比导出到 `logdb` 更具有使用价值，我们强烈建议在添加 `metric runner` 时将数据导出到 `tsdb` 而不是 `logdb`。
+
+自动导出到 `tsdb` 时， `logkit` 会根据不同的 `metric` 类型把数据导出到同一个 `仓库` 的不同 `series` 中，并设置好 `timestmap` 字段, 方便后续对与数据的分析。
+
+# 使用配置助手进行配置
+logkit 配置助手是 logkit 的一大特色，它为用户提供了可视化的配置页面，和良好的交互体验。logkit 的 metric 模块完善之后，前端的配置助手也对此提供了可视化配置的支持。下面将对配置助手的使用做一些说明:
+* 以为一台机器添加 runner 为例，点击 “添加 Metric Runner“ 按钮，开始创建 Metric Runner
+![创建 Metric Runner](https://pandora-dl.qiniu.com/create_metric_runner.png)
+* 首先选择要收集的 Metric 信息类型，默认收集全部信息，点击下拉框可以选择不再收集；
+![选择 Metric 类型](https://pandora-dl.qiniu.com/select_metric.png)
+* 然后选择每个想要收集的 Metric 的字段，通过“全选/全不选“按钮可以快速选中/取消选择所有的字段。注意：请至少为每个 Metric 信息选择一个字段;
+![选择 Metric 字段](https://pandora-dl.qiniu.com/select_metric_attr.png) 
+* 然后填写相关 Metric 的配置信息，注意：有些 Metric 没有可以填写的配置，所以没有显示;
+![填写 Metric 配置](https://pandora-dl.qiniu.com/metric_options.png)
+* 与普通日志的 Runner 一样，每个 Metric Runner 也需要填写一个 Sender，Sender的具体配置内容，可以参考 [Senders Wiki](https://github.com/qiniu/logkit/wiki/Senders)
+如果想要导出到 `tsdb` ，请将 `pandora_enable_tsdb` 字段置为 `true`, 如下图所示:
+![开启自动导出到 tsdb](https://pandora-dl.qiniu.com/metric_sender_tsdb.png)
+![填写 Sender 配置](https://pandora-dl.qiniu.com/metric_sender.png)
+* 最后可以浏览一下配置文件的内容，避免之前有忽略的错误，并且可以配置 metric 信息收集的频率，默认是 `3s`
+![检查配置文件](https://pandora-dl.qiniu.com/metric_check.png)
+* 点击“确认并提交“后，一条收集 metric 信息的 runner 就创建成功了。
+
