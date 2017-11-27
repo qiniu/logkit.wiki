@@ -82,3 +82,18 @@ cluster 配置参数说明如下:
 
 * 在启用 cluster 功能时，建议将 logkit 主配置文件中的 `bind_host` 字段显式绑定一个可以保证`master`、`slave`能够互相通信的`ip地址`和`端口`。 因为当此处的`ip地址`为空时，作为`slave`的`logkit`会自行获取本机的一个`ip地址`，并在向`master`发心跳时将该`ip地址`发送给`master`, `master`会利用该`ip`与`slave`进行通信。此时，若该`ip`与`master`不在同一网段，就会造成`master`无法访问`slave`的情况。
 * 在配置结束后，建议先启动作为`master`的`logkit`，再启动作为`slave`的`logkit`，这样可以避免`slave`产生向`master`发心跳失败的错误日志。
+
+## 利用 logkit 助手来管理所有 runner
+logkit 助手一直是 logkit 的一大特色，它通过可视化的界面可以让人轻松搞定 `runner` 的配置以及 `runner` 运行状态的监控。加入 `cluster` 功能后，我们对 logkit 配置助手进行了完善，使其能更加便利的管理和监控 `master` 及其所有 `slave` 的 `runner`。下面是对 logkit 助手在 `cluster` 模块开启后的介绍。
+
+**注意：** 在开启 `cluster` 模式后，请在 `master` 的 `master_url` 选项中填入自己或者另一个 `master` 的 `url` 以便 `master` 自身的 `runner` 可以被监控起来。
+
+* 升级后的 logkit 监控中心在开启 `cluster` 功能后会分为三个部分，他们分别是`标签`页面、`机器`页面和`runner列表`页面。
+* “标签”页面：标签页面展示的是上文提到的 `tag` 的列表，在这个页面上，可以对同一个 `tag` 的 `slave` 添加一个 `runner`，或者对一个特定的 `runner` 进行 `开启`、`关闭`、`重置`和`删除`等操作。当然还可以更改这个 `tag` 的名字。
+[标签页面](https://pandora-dl.qiniu.com/tag_page.png)
+当需要进行批量操作时，可以通过一个弹框选择要操作的 `runner` 的名字。
+[弹框](https://pandora-dl.qiniu.com/tag_page_runner.png)
+* “机器”页面：机器页面展示的是 `master` 管理的所有的 `slave`, 包括他们的 `url`、`tag`、与 master 的连接`状态`、上次`心跳时间` 等。同时在该页面上也可以更改一台机器的 `tag`, 为一台特定的机器添加 `runner` 以及将这台机器从 `master` 的 `slave` 列表中删掉(**注意:** 这个删掉是临时的, 如果这个 `slave` 还处于活跃状态，当它向 `master` 发心跳注册时，它还会回到列表中, 提供这个功能的目的是在需要时从列表中清除处于失联状态的 `slave`)
+[机器页面](https://pandora-dl.qiniu.com/slave_page.png)
+* “runner管理”页面：runner管理页面会展示 `master` 下所有 `slave` 的 `runner`, 在这里可以看到每个 `runner` 的运行状态，并可以对这些 `runnr` 进行 `修改`、`关闭`、`重启`、`重置`和`删除`等操作。
+[runner管理页面](https://pandora-dl.qiniu.com/runner_page.png)
