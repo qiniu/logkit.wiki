@@ -510,9 +510,9 @@
 
 # 将 `metric` 信息自动导出到七牛 `时序数据库服务`
 时序数据库是专为处理高写入和高并发查询而研制的针对带有时间戳数据的数据库，时序数据库支持对时序数据进行函数计算与分组聚合，并具有持续聚合（Continuous Query）的能力。它可用于存储任何带有时间戳的数据，通常作用于实时监控、应用程序度量、传感器数据汇入和实时数据分析(详细的时序数据库介绍，请参考 [时序数据库](https://qiniu.github.io/pandora-docs/#/quickstart/tsdb) )。
-对于系统信息导出到 `tsdb` 比导出到 `logdb` 更具有使用价值，我们强烈建议在添加 `metric runner` 时将数据导出到 `tsdb` 而不是 `logdb`。
+对于系统信息来说导出到 `tsdb` 比导出到 `logdb` 更具有使用价值，我们强烈建议在添加 `metric runner` 时将数据导出到 `tsdb` 而不是 `logdb`。
 
-自动导出到 `tsdb` 时， `logkit` 会根据不同的 `metric` 类型把数据导出到同一个 `仓库` 的不同 `series` 中，并设置好 `timestmap` 字段, 方便后续对与数据的分析。
+自动导出到 `tsdb` 时， `logkit` 会根据不同的 `metric` 类型把数据导出到同一个 `仓库` 的不同 `series` 中，并设置好 `timestmap` 字段, 方便后续对数据的分析。
 
 # 使用配置助手进行配置
 logkit 配置助手是 logkit 的一大特色，它为用户提供了可视化的配置页面，和良好的交互体验。logkit 的 metric 模块完善之后，前端的配置助手也对此提供了可视化配置的支持。下面将对配置助手的使用做一些说明:
@@ -525,10 +525,9 @@ logkit 配置助手是 logkit 的一大特色，它为用户提供了可视化�
 * 然后填写相关 Metric 的配置信息，注意：有些 Metric 没有可以填写的配置，所以没有显示;
 ![填写 Metric 配置](https://pandora-dl.qiniu.com/metric_options.png)
 * 与普通日志的 Runner 一样，每个 Metric Runner 也需要填写一个 Sender，Sender的具体配置内容，可以参考 [Senders Wiki](https://github.com/qiniu/logkit/wiki/Senders)
+![填写 Sender 配置](https://pandora-dl.qiniu.com/metric_sender.png)
 如果想要导出到 `tsdb` ，请将 `pandora_enable_tsdb` 字段置为 `true`, 如下图所示:
 ![开启自动导出到 tsdb](https://pandora-dl.qiniu.com/metric_sender_tsdb.png)
-![填写 Sender 配置](https://pandora-dl.qiniu.com/metric_sender.png)
 * 最后可以浏览一下配置文件的内容，避免之前有忽略的错误，并且可以配置 metric 信息收集的频率，默认是 `3s`
 ![检查配置文件](https://pandora-dl.qiniu.com/metric_check.png)
 * 点击“确认并提交“后，一条收集 metric 信息的 runner 就创建成功了。
-
