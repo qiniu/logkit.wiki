@@ -90,10 +90,10 @@ logkit 助手一直是 logkit 的一大特色，它通过可视化的界面可�
 
 * 升级后的 logkit 监控中心在开启 `cluster` 功能后会分为三个部分，他们分别是`标签`页面、`机器`页面和`runner列表`页面。
 * “标签”页面：标签页面展示的是上文提到的 `tag` 的列表，在这个页面上，可以对同一个 `tag` 的 `slave` 添加一个 `runner`，或者对一个特定的 `runner` 进行 `开启`、`关闭`、`重置`和`删除`等操作。当然还可以更改这个 `tag` 的名字。
-[标签页面](https://pandora-dl.qiniu.com/tag_page.png)
+![标签页面](https://pandora-dl.qiniu.com/tag_page.png)
 当需要进行批量操作时，可以通过一个弹框选择要操作的 `runner` 的名字。
-[弹框](https://pandora-dl.qiniu.com/tag_page_runner.png)
+![弹框](https://pandora-dl.qiniu.com/tag_page_runner.png)
 * “机器”页面：机器页面展示的是 `master` 管理的所有的 `slave`, 包括他们的 `url`、`tag`、与 master 的连接`状态`、上次`心跳时间` 等。同时在该页面上也可以更改一台机器的 `tag`, 为一台特定的机器添加 `runner` 以及将这台机器从 `master` 的 `slave` 列表中删掉(**注意:** 这个删掉是临时的, 如果这个 `slave` 还处于活跃状态，当它向 `master` 发心跳注册时，它还会回到列表中, 提供这个功能的目的是在需要时从列表中清除处于失联状态的 `slave`)
-[机器页面](https://pandora-dl.qiniu.com/slave_page.png)
+![机器页面](https://pandora-dl.qiniu.com/slave_page.png)
 * “runner管理”页面：runner管理页面会展示 `master` 下所有 `slave` 的 `runner`, 在这里可以看到每个 `runner` 的运行状态，并可以对这些 `runnr` 进行 `修改`、`关闭`、`重启`、`重置`和`删除`等操作。
-[runner管理页面](https://pandora-dl.qiniu.com/runner_page.png)
+![runner管理页面](https://pandora-dl.qiniu.com/runner_page.png)
