@@ -88,7 +88,7 @@ logkit 助手一直是 logkit 的一大特色，它通过可视化的界面可�
 
 **注意：** 在开启 `cluster` 模式后，请在 `master` 的 `master_url` 选项中填入自己或者另一个 `master` 的 `url` 以便 `master` 自身的 `runner` 可以被监控起来。
 
-* 升级后的 logkit 监控中心在开启 `cluster` 功能后会分为三个部分，他们分别是`标签`页面、`机器`页面和`runner列表`页面。
+* 升级后的 logkit 监控中心在开启 `cluster` 功能后会分为三个部分，他们分别是`标签`页面、`机器`页面和`runner管理`页面。
 * “标签”页面：标签页面展示的是上文提到的 `tag` 的列表，在这个页面上，可以对同一个 `tag` 的 `slave` 添加一个 `runner`，或者对一个特定的 `runner` 进行 `开启`、`关闭`、`重置`和`删除`等操作。当然还可以更改这个 `tag` 的名字。
 ![标签页面](https://pandora-dl.qiniu.com/tag_page.png)
 当需要进行批量操作时，可以通过一个弹框选择要操作的 `runner` 的名字。
