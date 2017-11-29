@@ -65,7 +65,7 @@
 			"key":"status",
 			"offset":0,
 			"time_layout_before":"",
-			"time_layout_after":""
+			"time_layout_after":"2006-01-02T15:04:05Z07:00"
 		}],
 		"senders":[{
 			"name":"file_sender",
