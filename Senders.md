@@ -32,7 +32,7 @@ Senders的主要作用是将Parser后的数据发送至Sender支持的各类服�
 
 1. `name`： 是sender的标识
 2. `sender_type`： sender类型，支持`file`, `mongodb_acc`, `pandora`, `influxdb`
-3. `fault_tolerant`： 是否用异步容错方式进行发送，默认为false。
+3. `fault_tolerant`： 是否用异步容错方式进行发送，默认为true。
 4. `ft_save_log_path`: 当`fault_tolerant`为true时候必填。该路径必须为文件夹，该文件夹会作为本地磁盘队列，存放数据，进行异步容错发送。
 5. `ft_sync_every`：当`fault_tolerant`为true时候必填。多少次发送数据会记录一次本地磁盘队列的offset。
 6. `ft_write_limit`：选填，为了避免速率太快导致磁盘压力加大，可以根据系统情况自行限定写入本地磁盘的速率，单位MB/s。默认10MB/s
