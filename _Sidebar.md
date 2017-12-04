@@ -29,6 +29,7 @@
     1. [convert](https://github.com/qiniu/logkit/wiki/%5Bconvert%5DTransformer)
     1. [urlparam](https://github.com/qiniu/logkit/wiki/%5Burlparam%5DTransformer)
     1. [arrayexpand](https://github.com/qiniu/logkit/wiki/%5Barrayexpand%5DTransformer)
+    1. [rename](https://github.com/qiniu/logkit/wiki/%5Brename%5DTransformer)
   - [Channel](https://github.com/qiniu/logkit/wiki/Channel)
   - [Senders](https://github.com/qiniu/logkit/wiki/Senders)
     1. [Pandora Sender](https://github.com/qiniu/logkit/wiki/Pandora-Sender)
