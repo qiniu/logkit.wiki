@@ -49,7 +49,7 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 * [convert transformer](https://github.com/qiniu/logkit/wiki/%5Bconvert%5DTransformer): 按照dsl将数据进行格式转换。
 * [urlparam transformer](https://github.com/qiniu/logkit/wiki/%5Burlparam%5DTransformer): 将指定字段的数据按照url参数的格式转换为键值对。
 * [arrayexpand transformer](https://github.com/qiniu/logkit/wiki/%5Barrayexpand%5DTransformer): 将指定字段的数组展开并转换为键值对。
- [rename transformer](https://github.com/qiniu/logkit/wiki/%5Brename%5DTransformer): 将字段名称重命名，解决不同下游系统对字段名称中特殊字符不支持的问题。
+* [rename transformer](https://github.com/qiniu/logkit/wiki/%5Brename%5DTransformer): 将字段名称重命名，解决不同下游系统对字段名称中特殊字符不支持的问题。
 
 
 ## 如何贡献更多 Transformer ？
