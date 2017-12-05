@@ -35,7 +35,7 @@ logkit 的 cluster 功能配置非常简单，只需要在 logkit 的主配置�
 ```
 {
     "cluster": {
-        "master_url": ["192.168.0.2:3000"],
+        "master_url": ["http://192.168.0.2:3000"],
         "is_master": false,
         "enable": true
     }
@@ -59,7 +59,7 @@ logkit 的 cluster 功能配置非常简单，只需要在 logkit 的主配置�
     "timeformat_layouts":["[02/Jan/2006:15:04:05 -0700]"], #选填，默认为空。
     "confs_path": ["confs","confs2", "/home/me/*/confs"],  #必填，监听的日志目录
     "cluster": {                                           # 启用 cluster 功能时填写.
-        "master_url": ["192.168.0.2:3000"],
+        "master_url": ["http://192.168.0.2:3000"],
         "is_master": false,
         "enable": true
     }
