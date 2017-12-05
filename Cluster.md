@@ -48,7 +48,7 @@ logkit 的 cluster 功能配置非常简单，只需要在 logkit 的主配置�
 {
     "max_procs": 8,                  # 选填，默认为机器的CPU数量
     "debug_level": 1,                # 选填，默认为0，打印DEBUG日志
-    "bind_host":"127.0.0.1:4000",    # 选填，默认自己找一个4000以上的可用端口开启
+    "bind_host":"127.0.0.1:3000",    # 选填，默认自己找一个4000以上的可用端口开启
     "profile_host":"localhost:6060", # 选填，默认为空，不开启
     "clean_self_log":true,           # 选填，默认false
     "clean_self_dir":"./run",        # 选填，clean_self_log 为true时候生效，默认 "./run"
