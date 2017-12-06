@@ -26,7 +26,7 @@ PostgreSQL Reader是以定时任务的形式去执行 PostgreSQL 查询语句，
   - `password` : 用户密码
   - `host` : PostgreSQL 服务地址
   - `port` : 要绑定的端口 (默认是 5432)
-  - `sslmode` : 使用SSL的模式，默认是开启的，若关闭需要指定 `sslmode=disable`
+  - `sslmode` : 使用SSL的模式，默认是开启的，若关闭需要指定 `sslmode=disable`，其他模式还包括`require`（SSL、跳过认证）,`verify-ca`（SSL，证书认证）、`verify-full`( SSL，证书认证、且认证服务器的hostname包含在证书中)
   - `connect_timeout` : 连接最大超时时间，设置为 0 表示无限制。
   - `sslcert` : 证书路径地址，文件必须包含 `PEM` 编码的数据
   - `sslkey` : Key 文件路径，文件必须包含 `PEM` 编码的数据
