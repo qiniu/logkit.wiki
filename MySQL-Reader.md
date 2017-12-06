@@ -15,7 +15,6 @@ MySQL Reader是以定时任务的形式去执行mysql语句，将mysql读取到�
         "mysql_offset_key":"id",
         "mysql_limit_batch":"100",
         "mysql_cron":"00 00 04 * * *",
-        "sql_schema":"abc string,bcd float,xyz long",
         "mysql_exec_onstart":"true"
     },
 ```
@@ -39,7 +38,7 @@ MySQL Reader是以定时任务的形式去执行mysql语句，将mysql读取到�
     - 若`mysql_offset_key`存在，假设填写为100，则查询范式为`select * from table where mysql_offset_key >= 0 and mysql_offset_key < 0 + 100`;
     - 若没填写`mysql_offset_key`，则类似于 `select * from table limit 0,100`。
 * `mysql_exec_onstart`: `true`表示启动时执行一次，以后再按cron处理;`false`则表示到cron预设的时间才执行，默认为true。
-* `sql_schema`: 指定 `mysql` 字段的类型，目前支持`string`、`long`、`float`三种类型，单个字段左边为字段名称，右边为类型，空格分隔 `abc float`；不同的字段用逗号分隔。支持简写为`float`=>`f`，`long`=>`l`，`string`=>`s`.
+* `sql_schema`: 默认情况下会自动识别数据字段的类型，当不能识别时，可以`sql_schema`指定 `mysql` 数据字段的类型，目前支持`string`、`long`、`float`三种类型，单个字段左边为字段名称，右边为类型，空格分隔 `abc float`；不同的字段用逗号分隔。支持简写为`float`=>`f`，`long`=>`l`，`string`=>`s`.  如：`"sql_schema":"abc string,bcd float,xyz long"`。
 * `魔法变量`: 目前支持`年`,`月`,`日`,`时`,`分`,`秒`的魔法变量，以当前时间`2017年6月5日6时35分24秒`为例。
     - @(YYYY) 年份，就是`2017`
     - @(YY) 年份后两位，就是`17`。
