@@ -33,7 +33,7 @@ MySQL Reader是以定时任务的形式去执行mysql语句，将mysql读取到�
     - 描述式写法,类似于"@midnight", "@every 1h30m"，必须`@`符合开头，目前支持`@hourly`,`@weekly`,`@monthly`,`@yearly`,`@every <time duration>`,`@midnight`
 * `mysql_database`: 数据库名称。
 * `mysql_sql`: 填写要执行的sql语句,可以用@(var)使用魔法变量，用`;`分号隔开，多个语句按顺序执行。多条sql输出的内容必须schema相同，否则请使用多个配置文件解决不同sql schema问题。
-* `mysql_offset_key`: 指定一个mysql的列名，作为offset的记录，类型必须是整型。每次查询会指定这个key做where条件限制，避免单次查询性能消耗过大。
+* `mysql_offset_key`: 指定一个 mysql 的列名，作为 offset 的记录，类型必须是整型，建议使用插入(或修改)数据的时间戳(unixnano)作为该字段。每次查询会指定这个 key 做where条件限制，避免单次查询性能消耗过大。
 * `mysql_limit_batch`: `mysql_sql`的语句，若数据量大，可以填写该字段，分批次查询。
     - 若`mysql_offset_key`存在，假设填写为100，则查询范式为`select * from table where mysql_offset_key >= 0 and mysql_offset_key < 0 + 100`;
     - 若没填写`mysql_offset_key`，则类似于 `select * from table limit 0,100`。
