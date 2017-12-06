@@ -33,7 +33,7 @@ Microsoft SQL Server Reader是以定时任务的形式去执行sql语句，将sq
     * 描述式写法,类似于"@midnight", "@every 1h30m"，必须`@`符合开头，目前支持`@hourly`,`@weekly`,`@monthly`,`@yearly`,`@every <time duration>`
 * `mssql_database`: 数据库名称。
 * `mssql_sql`: 填写要执行的sql语句,可以用@(var)使用魔法变量，用`;`分号隔开，多个语句按顺序执行，多条sql输出的内容格式schema必须相同，否则请使用多个配置文件构建多个runner解决。
-* `mssql_offset_key`: 指定一个mssql的列名，作为offset的记录，类型必须是整型。每次查询会指定这个key做where条件限制，避免单次查询性能消耗过大。
+* `mssql_offset_key`: 指定一个mssql的列名，作为offset的记录，类型必须是整型，建议使用插入(或修改)数据的时间戳(unixnano)作为该字段。每次查询会指定这个 key 做 where 条件限制，避免单次查询性能消耗过大。
 * `mssql_limit_batch`: `mssql_sql`的语句，若数据量大，可以填写该字段，分批次查询。
     - 若`mssql_offset_key`存在，假设填写为100，则查询范式为`select * from table where mssql_offset_key >= 0 and mssql_offset_key < 0 + 100`;
     - 若没填写`mssql_offset_key`，则直接执行整个SQL `select * from table`，没有分页。
