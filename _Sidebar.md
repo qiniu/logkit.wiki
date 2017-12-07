@@ -8,7 +8,7 @@
     1. [MongoDB Reader](https://github.com/qiniu/logkit/wiki/MongoDB-Reader)
     1. [MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader)
     1. [Microsoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader)
-    1. [PostgreSQL SQL Server Reader](https://github.com/qiniu/logkit/wiki/PostgreSQL-Reader)
+    1. [PostgreSQL Reader](https://github.com/qiniu/logkit/wiki/PostgreSQL-Reader)
     1. [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader)
     1. [Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader)
     1. [Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader)
