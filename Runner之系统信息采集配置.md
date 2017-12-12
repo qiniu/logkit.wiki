@@ -1,81 +1,19 @@
 除了日志收集之外，logkit还提供系统信息采集的功能，方便安装了logkit的用户可以同时把logkit作为机器的agent，采集机器以及机器上部署的常见基础组件的各类指标。
 
-# 配置说明
+# 监控内容
 
-一份基本的系统信息采集的配置文件如下：
+目前支持收集的监控内容信息包括:
 
-```
-{
-    "name":"metric",
-    "metric":[
-        {
-            "type":"system",
-            "attributes":{}
-        },
-        {
-            "type":"processes",
-            "attributes":{}
-        },
-        {
-            "type":"netstat",
-            "attributes":{}
-        },
-        {
-            "type":"net",
-            "attributes":{},
-            "config":{}
-        },
-        {
-            "type":"mem",
-            "attributes":{}
-        },
-        {
-            "type":"swap",
-            "attributes":{}
-        },
-        {
-            "type":"kernel_vmstat"
-        },
-        {
-            "type":"kernel",
-            "attributes":{}
-        },
-        {
-            "type":"disk",
-            "attributes":{},
-            "config":{}
-        },
-        {
-            "type":"diskio",
-            "attributes":{},
-            "config":{}
-        },
-        {
-            "type":"cpu",
-            "attributes":{},
-            "config":{}
-        }
-     ],
-    "senders":[{
-        "name":"pandora_sender",
-        "sender_type":"pandora",
-        "pandora_ak":"<yourak>",
-        "pandora_sk":"<yoursk>",
-        "pandora_host":"https://pipeline.qiniu.com",
-        "pandora_repo_name":"metrics",
-        "pandora_region":"nb",
-        "pandora_schema_free":"true"
-    }]
-}
-```
-
-可以看到配置文件的结构与用户日志数据采集的配置相似，只是去掉了原来的`reader`和`parser`模块，增加了`metric`模块。
-
-* `metric`模块包含了支持的各项系统信息采集的指标类别，下文会详细描述支持的各类指标以及指标的字段名称和含义说明。
-* `senders`模块则与runner之数据收集的sender配置相同，由于metric的字段较多，建议使用`pandora sender`时开启 `pandora_schema_free`功能，字段增加检测到的字段。
-
-**注意，若同时写了`metric`模块以及`reader`、`parser`模块，则只识别`metric`模块数据，`reader`和`parser`会被忽略。**
-
+* system: 监控 load1、load5、load15、用户数、cpu核数以及系统启动时间等;
+* processes: 监控处于各种状态的进程数量, 比如运行中/暂停/可中断/空闲的进程数量等;
+* netstat: 监控处于各种状态的网络连接数, 比如Syn send/Syn Recv 等状态的网络连接数;
+* net: 监控网络设备的状态，比如收发包的数量、收发包的字节数等;
+* mem: 监控内存的实时状态;
+* swap: 监控 swap 分区的状态，比如换入换出、使用率、空闲大小等;
+* cpu: 监控 cpu 的实时状态，包括用量，中断时间占比等;
+* kernel: 监控内核中断次数、上下文切换次数、fork 的进程数等;
+* disk: 监控磁盘的使用情况, 包括磁盘用量、inode使用情况等;
+* diskio: 监控磁盘读写状态, 包括读写次数、总用时等;
 
 # 指标类别说明
 
@@ -531,3 +469,81 @@ logkit 配置助手是 logkit 的一大特色，它为用户提供了可视化�
 * 最后可以浏览一下配置文件的内容，避免之前有忽略的错误，并且可以配置 metric 信息收集的频率，默认是 `3s`
 ![检查配置文件](https://pandora-dl.qiniu.com/metric_check.png)
 * 点击“确认并提交“后，一条收集 metric 信息的 runner 就创建成功了。
+
+# 配置说明
+
+一份基本的系统信息采集的配置文件如下：
+
+```
+{
+    "name":"metric",
+    "metric":[
+        {
+            "type":"system",
+            "attributes":{}
+        },
+        {
+            "type":"processes",
+            "attributes":{}
+        },
+        {
+            "type":"netstat",
+            "attributes":{}
+        },
+        {
+            "type":"net",
+            "attributes":{},
+            "config":{}
+        },
+        {
+            "type":"mem",
+            "attributes":{}
+        },
+        {
+            "type":"swap",
+            "attributes":{}
+        },
+        {
+            "type":"kernel_vmstat"
+        },
+        {
+            "type":"kernel",
+            "attributes":{}
+        },
+        {
+            "type":"disk",
+            "attributes":{},
+            "config":{}
+        },
+        {
+            "type":"diskio",
+            "attributes":{},
+            "config":{}
+        },
+        {
+            "type":"cpu",
+            "attributes":{},
+            "config":{}
+        }
+     ],
+    "senders":[{
+        "name":"pandora_sender",
+        "sender_type":"pandora",
+        "pandora_ak":"<yourak>",
+        "pandora_sk":"<yoursk>",
+        "pandora_host":"https://pipeline.qiniu.com",
+        "pandora_repo_name":"metrics",
+        "pandora_region":"nb",
+        "pandora_schema_free":"true"
+    }]
+}
+```
+
+可以看到配置文件的结构与用户日志数据采集的配置相似，只是去掉了原来的`reader`和`parser`模块，增加了`metric`模块。
+
+* `metric`模块包含了支持的各项系统信息采集的指标类别，下文会详细描述支持的各类指标以及指标的字段名称和含义说明。
+* `senders`模块则与runner之数据收集的sender配置相同，由于metric的字段较多，建议使用`pandora sender`时开启 `pandora_schema_free`功能，字段增加检测到的字段。
+
+**注意，若同时写了`metric`模块以及`reader`、`parser`模块，则只识别`metric`模块数据，`reader`和`parser`会被忽略。**
+
+
