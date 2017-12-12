@@ -43,8 +43,8 @@ logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 监控信息采集
 -----
 
-[系统监控信息采集](https://github.com/qiniu/logkit/wiki/Runner%E4%B9%8B%E7%B3%BB%E7%BB%9F%E4%BF%A1%E6%81%AF%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE)：包含数十类上百种系统指标的采集。
-[其他常用组件信息采集]：待发布，敬请期待。
+* [系统监控信息采集](https://github.com/qiniu/logkit/wiki/Runner%E4%B9%8B%E7%B3%BB%E7%BB%9F%E4%BF%A1%E6%81%AF%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE)：包含数十类上百种系统指标的采集。
+* [其他常用组件信息采集]：待发布，敬请期待。
 
 集群化功能
 -----
