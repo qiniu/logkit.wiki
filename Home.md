@@ -40,7 +40,10 @@ logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 1. [Parsers](https://github.com/qiniu/logkit/wiki/Parsers)：针对整体数据的解析，支持包括json、csv、grok等大多数主流日志解析方式。
 2. [Transforms](https://github.com/qiniu/logkit/wiki/Transformers): 针对字段做数据变换, 支持包括字符串操作、ip扩展等多种数据变换方式。
 
+系统监控信息采集
+-----
 
+[系统信息采集配置](https://github.com/qiniu/logkit/wiki/Runner%E4%B9%8B%E7%B3%BB%E7%BB%9F%E4%BF%A1%E6%81%AF%E9%87%87%E9%9B%86%E9%85%8D%E7%BD%AE)：包含数十类上百种系统指标的采集。
 
 集群化功能
 -----
