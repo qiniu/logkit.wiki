@@ -9,7 +9,24 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 * 一个典型的配置如下:
 
 ```
-router {
+"senders": [
+	{
+		"name":           "file_sender0",
+		"sender_type":    "file",
+		"file_send_path": "sender/sender_file0"
+	},
+	{
+		"name":           "file_sender0",
+		"sender_type":    "file",
+		"file_send_path": "sender/sender_file0"
+	},
+	{
+		"name":           "file_sender0",
+		"sender_type":    "file",
+		"file_send_path": "sender/sender_file0"
+	}	
+],
+"router" {
 	"router_key_name": "field1",
 	"router_match_type": "equal",
 	"router_default_sender": 0,
