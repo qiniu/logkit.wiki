@@ -53,7 +53,7 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 目前支持的路由规则有两种 `equal` 和 `contains`:
 
 ### `equal`:
-该规则是指，当 `router_key_name` 的值与 `router_routes` 中的值完全相同时，进行路由.
+该规则是指，当 `router_key_name` 的值与 `router_routes` 中的 `key` 值完全相同时，成功匹配路由。
 
 #### 规则举例:
 
@@ -99,14 +99,14 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 		"file_send_path": "sender/sender_file0"
 	},
 	{
-		"name":           "file_sender0",
+		"name":           "file_sender1",
 		"sender_type":    "file",
-		"file_send_path": "sender/sender_file0"
+		"file_send_path": "sender/sender_file1"
 	},
 	{
-		"name":           "file_sender0",
+		"name":           "file_sender2",
 		"sender_type":    "file",
-		"file_send_path": "sender/sender_file0"
+		"file_send_path": "sender/sender_file2"
 	}	
 ]
 ```
@@ -173,7 +173,7 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 
 
 ### `contains`:
-该规则是指，当 `router_key_name` 的值包含 `router_routes` 中的值时，进行路由.
+该规则是指，当 `router_key_name` 的值包含 `router_routes` 中的某个 `key` 值时，成功匹配路由.
 
 #### 规则举例:
 
@@ -223,14 +223,14 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 		"file_send_path": "sender/sender_file0"
 	},
 	{
-		"name":           "file_sender0",
+		"name":           "file_sender1",
 		"sender_type":    "file",
-		"file_send_path": "sender/sender_file0"
+		"file_send_path": "sender/sender_file1"
 	},
 	{
-		"name":           "file_sender0",
+		"name":           "file_sender2",
 		"sender_type":    "file",
-		"file_send_path": "sender/sender_file0"
+		"file_send_path": "sender/sender_file2"
 	}	
 ]
 ```
@@ -238,7 +238,7 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 ```
 "router": {
 	"router_key_name": "field1",
-	"router_match_type": "equal",
+	"router_match_type": "contains",
 	"router_default_sender": 2,
 	"router_routes": {
 		"a": 0,
@@ -261,6 +261,8 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 	}
 ]
 ```
+说明: "field1" 的 "abc" 和 "a" 都包含 "a", 所以匹配到下标为 `0` 的 `sender`。
+
 * sender_file1
 ```
 [
@@ -282,6 +284,8 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 	}
 ]
 ```
+说明: "field1" 的 `"1234"`, `1234`, `1.123`, `123` 包含 "123", 所以匹配到下标为 `1` 的路由。
+
 * sender_file2
 ```
 [
@@ -295,6 +299,7 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 	}
 ]
 ```
+说明: 未匹配到任何路由，所以从默认 `sender` 发送。
 
 #### 注意事项
 * 从上面的例子也可以看出，该规则在进行匹配时，会将非 `string` 类型的数据，强制转换成 `string` 进行比较。
