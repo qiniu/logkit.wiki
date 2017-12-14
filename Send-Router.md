@@ -1,6 +1,9 @@
 ## 简述
 Sender Router 是一个根据要发送的数据中某个字段的值来决定从哪个 sender 发送的功能。
 
+## 场景
+比如收集 `nginx` 日志时，如果想要将 `response code == 200` 的日志与 `response code != 200` 的日志区分开来放到不同的地方进行分析，这个时候就可以使用这个功能，将 `response code` 作为路由参照字段，并配置路由规则，根据 `response code` 的值使用不同的 `sender` 发往不同的地方。
+
 ## 配置
 开启 Sender Router 功能需要在收集器的配置文件中添加 `router` 这个配置项。
 
