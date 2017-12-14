@@ -17,24 +17,23 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 		"file_send_path": "sender/sender_file0"
 	},
 	{
-		"name":           "file_sender0",
+		"name":           "file_sender1",
 		"sender_type":    "file",
-		"file_send_path": "sender/sender_file0"
+		"file_send_path": "sender/sender_file1"
 	},
 	{
-		"name":           "file_sender0",
+		"name":           "file_sender2",
 		"sender_type":    "file",
-		"file_send_path": "sender/sender_file0"
-	}	
+		"file_send_path": "sender/sender_file2"
+	}
 ],
 "router" {
-	"router_key_name": "field1",
+	"router_key_name": "response_code",
 	"router_match_type": "equal",
-	"router_default_sender": 0,
+	"router_default_sender": 2,
 	"router_routes": {
-		"value1": 0,
-		"value2": 1,
-		"value3": 2
+		"200": 0,
+		"500": 1
 	}
 }
 ```
@@ -43,10 +42,10 @@ Sender Router 是一个根据要发送的数据中某个字段的值来决定从
 
 |参数名称|参数类型|是否必填|参数说明|
 |:---:|:---:|:---:|:---|
-|router_key_name|string|必填|在发送数据的时候作为路由参照的字段名称|
+|router_key_name|string|必填|在发送数据的时候作为路由参照的字段名称, 比如上述场景中的 `response code`|
 |router_match_type|string|必填|匹配规则，目前支持的匹配规则有两种: `equal` 和 `contains`, 具体见下面的说明|
-|router_default_sender|int|必填|默认选择哪个 `sender` 发送, 当要发送的数据无法匹配 `router_routes` 中的任何一个路由规则时，将使用该选项指定的 `sender` 发送, 填入的值应当为 `senders` 配置项中该 `sender` 的下标, 从 `0` 开始|
-|router_routes|map[string]int|必填|具体的路由规则，以上面的配置为例，路由规则为:<br/>1. 当 `field1` 这个字段的值为 `value1` 时，使用 `senders` 配置中下标为 `0` 的 `sender` 发送;<br/>2. 当 `field1` 的值为 `value2` 时，使用下标为 `1` 的 `sender` 发送;<br/>3. 当 `field1` 的值为 `value3` 时，使用下标为 `2` 的 `sender` 发送|
+|router_default_sender|int|必填|默认选择的 `sender`, 当要发送的数据无法匹配 `router_routes` 中的任何一个路由规则时，将使用该选项指定的 `sender` 发送, 填入的值应当为该 `sender` 在 `senders` 配置项数组中的下标, 从 `0` 开始|
+|router_routes|map[string]int|必填|具体的路由规则，以上面的配置为例，路由规则为:<br/>1. 当 `response_code` 这个字段的值为 `200` 时，使用 `senders` 配置中下标为 `0` 的 `sender` 发送, 即发送到 `sender/sender_file0` 这个文件;<br/>2. 当 `response_code` 的值为 `500` 时，使用下标为 `1` 的 `sender` 发送, 即发送到 `sender/sender_file1` 这个文件;<br/>3. 其他的 `response_code` 值将使用下标为 `2` 的 `sender` 发送，即发送到 `sender/sender_file2` 这个文件|
 
 ## 匹配规则
 匹配规则是指 `router_key_name` 的字段的值在作为路由参照的时候，它的值应该与 `router_routes` 中的路由规则进行怎样的匹配，最终完成路由.
