@@ -4,7 +4,7 @@
 Sender Router 是一个根据要发送的数据中某个字段的值来决定从哪个 sender 发送的功能。
 
 ## 配置
-开启 Sender Router 功能是需要在收集器的配置文件中添加 `router` 这个配置项。
+开启 Sender Router 功能需要在收集器的配置文件中添加 `router` 这个配置项。
 
 * 一个典型的配置如下:
 
