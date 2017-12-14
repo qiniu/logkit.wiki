@@ -1,5 +1,3 @@
-# Sender Router
-
 ## 简述
 Sender Router 是一个根据要发送的数据中某个字段的值来决定从哪个 sender 发送的功能。
 
