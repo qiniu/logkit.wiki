@@ -80,3 +80,10 @@
     }]
 }
 ```
+
+## 无外网环境下收集日志并发往 pandora 平台
+如果想把一个没有外网的集群中的日志发往 pandora 平台，只需要一台可以连外网的服务器，结合 `logkit` 的 `http reader` 和 `http sender` 即可做到。
+具体方法如下:
+
+1. 在没有外网的服务器上, `logkit` 都使用 `http sender` 将数据发往有外网的服务器上的 `logkit`
+1. 在可以连外网的服务器上配置 `http reader` 和 `pandora sender` 将数据转发到 pandora 平台
