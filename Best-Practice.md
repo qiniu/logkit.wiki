@@ -87,3 +87,9 @@
 
 1. 在没有外网的服务器上, `logkit` 都使用 `http sender` 将数据发往有外网的服务器上的 `logkit`
 1. 在可以连外网的服务器上配置 `http reader` 和 `pandora sender` 将数据转发到 pandora 平台
+
+传送门:
+
+[http reader](https://github.com/qiniu/logkit/wiki/Http-Reader)
+[http sender](https://github.com/qiniu/logkit/wiki/Http-Sender)
+[pandora sender](https://github.com/qiniu/logkit/wiki/Pandora-Sender)
