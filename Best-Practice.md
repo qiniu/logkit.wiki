@@ -88,6 +88,10 @@
 1. 在没有外网的服务器上, `logkit` 都使用 `http sender` 将数据发往有外网的服务器上的 `logkit`
 1. 在可以连外网的服务器上配置 `http reader` 和 `pandora sender` 将数据转发到 pandora 平台
 
+注意事项:
+1. 该场景下, `http sender` 请使用 `json` 形式发送
+1. 采集的日志的 `logkit` 的 reader 中请填写 `datasource_tag` 字段，以便可以标记日志来源, 做为中转的 `logkit` 的 `pandora sender` 中请将 `pandora_extra_info` 字段置为 `false`。
+
 传送门:
 
 [http reader](https://github.com/qiniu/logkit/wiki/Http-Reader)
