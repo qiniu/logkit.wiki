@@ -1,0 +1,21 @@
+Http Sender 是 `logkit` 提供的以 http post 请求的方式发送数据的形式
+
+## 典型配置如下
+
+```
+"sender":{
+    "sender_type":"http",
+    "http_sender_url": "127.0.0.1:4001/logkit/data",
+    "http_sender_gzip": "true",
+    "http_sender_protocol": "json",
+    "http_sender_csv_head": "true",
+    "http_sender_csv_split": "\t",
+},
+```
+
+## 配置参数说明
+1. `http_sender_url`: 必填, post 请求发送的路径
+1. `http_sender_gzip`: 选填, 发送时启用 `gzip`, 默认开启
+1. `http_sender_protocol`: 选填, 发送的数据格式, 有 `json` 和 `csv` 两种选择, 默认为 `json`
+1. `http_sender_csv_head`: 选填, 若值为 `true`, 则使用 `csv` 发送时第一行为每一列的列名称, 默认为 `true`
+1. `http_sender_csv_split`: 选填, 使用 `csv` 发送时, 不同列之前的分隔符, 默认为 `\t`
