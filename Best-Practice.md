@@ -92,3 +92,79 @@
 1. 该场景下, `http sender` 请使用 `json` 形式发送
 1. 采集的日志的 `logkit` 的 reader 中请填写 `datasource_tag` 字段，以便可以标记日志来源, 作为中转的 `logkit` 的 `pandora sender` 中, 请将 `pandora_extra_info` 字段置为 `false`。
 
+例如，现有三台服务器，分别为服务器A(ip: 10.10.10.2/24), 服务器B(ip: 10.10.10.3/24), 服务器C(ip: 10.10.10.4/24), 其中服务器A和服务器B无法连接外网, 服务器C可以连接外网。现想要把服务器A、B上的日志发送到 pandora 平台，则各个服务器上 logkit 的配置示例如下:
+
+* 服务器A:
+```
+{
+    "name":"serverA",
+    "batch_len": 1000,
+    "batch_size": 2097152,
+    "reader":{
+        "datasource_tag": "serverA",
+        ... 此处省略
+    },
+    "parser":{
+        ... 此处省略
+    },
+    "senders":[{
+        "name": "serverA_sender"
+        "sender_type":"http",
+        "http_sender_url": "10.10.10.4:4001/logkit/data",
+        "http_sender_gzip": "true",
+        "http_sender_protocol": "json"
+    }]
+}
+```
+
+* 服务器B:
+```
+{
+    "name":"serverB",
+    "batch_len": 1000,
+    "batch_size": 2097152,
+    "reader":{
+        "datasource_tag": "serverB",
+        ... 此处省略
+    },
+    "parser":{
+        ... 此处省略
+    },
+    "senders":[{
+        "name": "serverB_sender"
+        "sender_type":"http",
+        "http_sender_url": "10.10.10.4:4001/logkit/data",
+        "http_sender_gzip": "true",
+        "http_sender_protocol": "json"
+    }]
+}
+```
+
+* 服务器C:
+```
+{
+    "name":"serverC",
+    "batch_len": 1000,
+    "batch_size": 2097152,
+    "reader":{
+        "mode": "http",
+        "http_service_address": ":4001",
+        "http_service_path": "/logkit/data"
+    },
+    "parser":{
+        "type": "json",
+        "name": "serverC_parser"
+    },
+    "senders":[{
+        "name":"pandora_sender",
+        "sender_type":"pandora",
+        "pandora_ak":"<your qiniu access key>",
+        "pandora_sk":"<your qiniu secret key>",
+        "pandora_host":"https://pipeline.qiniu.com",
+        "pandora_repo_name":"<your pandora repo(工作流名称)>",
+        "pandora_region":"nb",
+        "pandora_schema_free":"true",
+        "pandora_extra_info": "false"
+    }]
+}
+```
