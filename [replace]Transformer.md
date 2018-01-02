@@ -8,7 +8,7 @@
 ```
 {
 		"type":"replace",
-		"stage":"before_parser",
+		"stage":"after_parser",
 		"key":"MyReplaceFieldKey",
 		"old":"myOldString",
 		"new":"myNewString",
@@ -18,3 +18,34 @@
 
 * `key` 字段支持多级嵌套，多级间用`.`符号连接，如`abc.xyz`，表示 data["abc"]["xyz"]中的数据。
 * replace Transformer支持正则表达式，当 regex 标志位为 `true` 时，把 `old` 字段对应的字符串当作正则表达式处理。
+
+一份带有replace Transformer的完整配置类似如下：
+
+实例的配置会将字段“MyReplaceFieldKey”中的字符串“myOldString”替换为“myNewString”。
+
+```
+{
+		"name":"test2.csv",
+		"reader":{
+			"log_path":"./tests/logdir",
+			"mode":"dir"
+		},
+		"parser":{
+			"name":"jsonps",
+			"type":"json"
+		},
+		"transforms":[{
+		   "type":"replace",
+		   "stage":"after_parser",
+		   "key":"MyReplaceFieldKey",
+		   "old":"myOldString",
+		   "new":"myNewString",
+                   "regex":false,
+                }],
+		"senders":[{
+			"name":"file_sender",
+			"sender_type":"file",
+			"file_send_path":"./test2/test2_csv_file.txt"
+		}]
+	}
+```
