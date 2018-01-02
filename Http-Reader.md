@@ -7,7 +7,7 @@ Http Reader 是 `logkit` 提供的以 http post 请求的方式接受并读取�
     "mode": "http",
     "http_service_address": "127.0.0.1:4001",
     "http_service_path": "/logkit/data"
-},
+}
 ```
 
 ## 配置参数说明
