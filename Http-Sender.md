@@ -9,7 +9,7 @@ Http Sender 是 `logkit` 提供的以 http post 请求的方式发送数据的�
     "http_sender_gzip": "true",
     "http_sender_protocol": "json",
     "http_sender_csv_head": "true",
-    "http_sender_csv_split": "\t",
+    "http_sender_csv_split": "\t"
 },
 ```
 
