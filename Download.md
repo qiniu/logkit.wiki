@@ -2,9 +2,9 @@
 
 # Windows 版本 logkit下载
 
-[windows 64位版本下载](https://pandora-dl.qiniu.com/logkit_windows_v1.4.1.zip)
+[windows 64位版本下载](https://pandora-dl.qiniu.com/logkit_windows_v1.4.2.zip)
 
-[windows 32位版本下载](https://pandora-dl.qiniu.com/logkit_windows32_v1.4.1.zip)
+[windows 32位版本下载](https://pandora-dl.qiniu.com/logkit_windows32_v1.4.2.zip)
 
 
 # Linux 版本 logkit下载
