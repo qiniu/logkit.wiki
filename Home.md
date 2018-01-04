@@ -23,6 +23,7 @@ logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 * [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader): 读取Kafka中的数据。
 * [Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader): 读取Redis中的数据。
 * [Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader): 读取tcp\udp\unixsocket协议中的数据。
+* [Http Reader](https://github.com/qiniu/logkit/wiki/Http-Reader): 读取 Http POST 请求中的数据。
 
 发送数据 支持的发送服务端
 ------
@@ -33,6 +34,7 @@ logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 1. [InfluxDB Sender](https://github.com/qiniu/logkit/wiki/InfluxDB-Sender): 发送到InfluxDB。
 1. [MongoDB Accumulate Sender](https://github.com/qiniu/logkit/wiki/Mongodb-Accumulate-Sender): 聚合后发送到MongoDB。
 1. [Kafka Sender](https://github.com/qiniu/logkit/wiki/Kafka-Sender): 发送到Kafka。
+1. [Http Sender](https://github.com/qiniu/logkit/wiki/Http-Sender): 以 Http POST 请求的方式发送数据。
 
 数据解析与变换
 -----
