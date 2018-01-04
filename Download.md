@@ -9,14 +9,14 @@
 
 # Linux 版本 logkit下载
 
-[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_v1.4.1.tar.gz)
+[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_v1.4.2.tar.gz)
 
-[linux 32位版本下载](https://pandora-dl.qiniu.com/logkit_linux32_v1.4.1.tar.gz)
+[linux 32位版本下载](https://pandora-dl.qiniu.com/logkit_linux32_v1.4.2.tar.gz)
 
 
 # MacOS 版本下载
 
-[MacOS 版本下载](https://pandora-dl.qiniu.com/logkit_mac_v1.4.1.tar.gz)
+[MacOS 版本下载](https://pandora-dl.qiniu.com/logkit_mac_v1.4.2.tar.gz)
 
 # Docker 镜像版本下载
 
