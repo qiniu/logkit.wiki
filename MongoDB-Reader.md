@@ -34,6 +34,7 @@ MongoDB reader 是logkit提供的从MongoDB读取数据的配置方式。**Mongo
 1. `mongo_limit_batch` *选填* 默认为"100", 表示单次请求获取的数据量。
 1. `mongo_exec_onstart` *选填* 默认为`false`, `true`表示启动时执行一次，以后再按cron处理;`false`则表示到cron预设的时间才执行，默认为true。
 1. `mongo_filters`  *选填* 表示collection的过滤规则，默认不过滤，全部获取。最外层是collection名称，里面对应的是json的规则。如示例所示，表示`foo`这个collection，`i`字段的值大于10的全部数据。
+1. `tag_file`可选项，可以读取一个json格式的文件，并把json的数据作为标签附着在所有数据之上。典型的应用场景为一些机器或者容器相关的元数据存以json格式放在文件中，logkit发送的数据都带上这些元数据，以便查询时可以快速定位机器元数据，并根据元数据做报警等后续事宜。
 
 ## 注意
 
