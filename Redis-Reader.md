@@ -24,3 +24,4 @@ Redis Reader 是logkit提供的从Redis读取日志的配置方式
    * `channel`模式通过Redis的Pub/Sub模式读取，启动Redis后，订阅(Sub) `redis_key`指定的键(即Redis中的channel)，当该channel有信息被发布(Pub)时，即获取该数据。
    * `pattern_channel`，该模式与`channel`模式几乎相同，区别是，在该模式下`redis_key`可以指定为一个模式串，如"abc*",则所有"abc"为前缀的channel都会被监听。
 1. `redis_timeout` *选填*，默认为"5s"，在模式为`list`时每次等待键值数据的超时时间
+1. `tag_file`可选项，可以读取一个json格式的文件，并把json的数据作为标签附着在所有数据之上。典型的应用场景为一些机器或者容器相关的元数据存以json格式放在文件中，logkit发送的数据都带上这些元数据，以便查询时可以快速定位机器元数据，并根据元数据做报警等后续事宜。
