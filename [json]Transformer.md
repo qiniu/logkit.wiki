@@ -67,7 +67,7 @@
 {
     "field1": "aaaa",
     "field2": "bbbb",
-    "myOldKey": "{"uid":123,"name":"tom","age":10}"
+    "myOldKey": "{\"uid\":123,\"name\":\"tom\",\"age\":10}"
     "myNewKey": {"uid":123,"name":"tom","age":10}
 }
 ~~~~
