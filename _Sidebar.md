@@ -33,6 +33,7 @@
     1. [arrayexpand](https://github.com/qiniu/logkit/wiki/%5Barrayexpand%5DTransformer)
     1. [rename](https://github.com/qiniu/logkit/wiki/%5Brename%5DTransformer)
     1. [label](https://github.com/qiniu/logkit/wiki/%5Blabel%5DTransformer)
+    1. [json](https://github.com/qiniu/logkit/wiki/%5Bjson%5DTransformer)
   - [Channel](https://github.com/qiniu/logkit/wiki/Channel)
   - [Senders](https://github.com/qiniu/logkit/wiki/Senders)
     1. [Pandora Sender](https://github.com/qiniu/logkit/wiki/Pandora-Sender)
