@@ -21,7 +21,7 @@
 # Docker 镜像版本下载
 
 ```
-docker pull wonderflow/logkit:v1.4.1
+docker pull wonderflow/logkit:v1.4.2
 docker run -d -p 3000:3000 -v /local/logkit/dataconf:/app/confs -v /local/log/path:/logs/path logkit:<version>
 ```
 
