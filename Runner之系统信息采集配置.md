@@ -483,7 +483,7 @@
 
 `config` 代表该系统指标需要配置的参数，各参数说明如下:
 
-** 下面选项关于收集进程的哪些信息 **
+**下面选项关于收集进程的哪些信息**
 
 * "cpu_usage_related": 选填, 默认为 `true`, 是否收集 cpu 使用率.
 * "mem_related": 选填, 默认为 `true`, 是否收集内存相关的信息.
@@ -494,7 +494,7 @@
 * "file_descriptor_related": 选填, 默认为 `false`, 是否收集文件描述符相关的信息.
 * "resource_limits": 选填, 默认为 `false`, 是否收集资源限制相关的信息.
 
-** 下面选项关于收集哪些进程的信息, 最终收集的进程, 为下方所有选项过滤出来的进程的并集 **
+**下面选项关于收集哪些进程的信息, 最终收集的进程, 为下方所有选项过滤出来的进程的并集**
 
 * "cpu_top_10": 选填, 默认为 `false`, 是否收集 cpu 使用前十的进程信息, 对于linux, 使用 `ps -Ao pid= --sort=-pcpu | head -n 10` 来过滤进程, 对于mac, 使用 `ps x -o pid= -r | head -n 10` 来过滤进程.
 * "mem_top_10": 选项, 默认为 `false`, 是否收集 mem 使用前十的进程信息, 对于linux, 使用 `ps -Ao pid= --sort=-pmem | head -n 10`来过滤进程, 对于mac, 使用`ps x -o pid= -m | head -n 10`来过滤进程.
