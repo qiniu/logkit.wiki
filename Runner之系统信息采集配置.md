@@ -14,6 +14,7 @@
 * kernel: 监控内核中断次数、上下文切换次数、fork 的进程数等;
 * disk: 监控磁盘的使用情况, 包括磁盘用量、inode使用情况等;
 * diskio: 监控磁盘读写状态, 包括读写次数、总用时等;
+* procstat: 监控某个/些进程的信息，包括cpu,内存,磁盘io,资源限制等;
 
 # 指标类别说明
 
@@ -444,13 +445,71 @@
 * "devices":            选填，获取特定设备的信息, 为空时默认获取所有设备的信息
 * "device_tags":        选填，采集磁盘特定 tag 的信息, 为空时默认获取所有 tag 信息
 * "name_templates":     选填, 一些尝试加入设备的模板列表
-* skip_serial_number":  是否忽略磁盘序列号, 默认为 true
+* "skip_serial_number":  是否忽略磁盘序列号, 默认为 true
+
+## 系统--进程信息(procstat)
+### 配置
+
+```
+{
+    "type": "procstat",
+    "config": {
+        "cpu_usage_related": true,
+        "mem_related": true,
+        "cpu_time_related": false,
+        "io_related": true,
+        "threads_related": false,
+        "context_switch_related": false,
+        "file_descriptor_related": false,
+        "resource_limits": false,
+        "cpu_top_10": false,
+        "mem_top_10": false,
+        "supervisord": false,
+        "daemon_tools": false,
+        "pid_file": "",
+        "exe": "",
+        "pattern": "",
+        "user": "",
+        "system_unit": "",
+        "cgroup": ""
+    }
+}
+```
+
+### 原理
+进程信息收集的基本原理为先通过一些系统命令过滤出想要收集的进程的 pid, 然后收集这些 pid 所对应的进程的信息.
+
+### 字段说明
+
+`config` 代表该系统指标需要配置的参数，各参数说明如下:
+** 下面选项关于收集进程的哪些信息 **
+* "cpu_usage_related": 选填, 默认为 `true`, 是否收集 cpu 使用率.
+* "mem_related": 选填, 默认为 `true`, 是否收集内存相关的信息.
+* "cpu_time_related": 选填, 默认为 `false`, 是否收集 cpu 时间相关的信息.
+* "io_related": 选填, 默认为 `true`, 是否收集 I/O 相关的信息.
+* "threads_related": 选填, 默认为 `false`, 是否收集该进程下的线程数.
+* "context_switch_related": 选填, 默认为 `false`, 是否收集上下文切换相关的信息.
+* "file_descriptor_related": 选填, 默认为 `false`, 是否收集文件描述符相关的信息.
+* "resource_limits": 选填, 默认为 `false`, 是否收集资源限制相关的信息.
+
+** 下面选项关于收集哪些进程的信息, 最终收集的进程, 为下方所有选项过滤出来的进程的并集 **
+* "cpu_top_10": 选填, 默认为 `false`, 是否收集 cpu 使用前十的进程信息, 对于linux, 使用 `ps -Ao pid= --sort=-pcpu | head -n 10` 来过滤进程, 对于mac, 使用 `ps x -o pid= -r | head -n 10` 来过滤进程.
+* "mem_top_10": 选项, 默认为 `false`, 是否收集 mem 使用前十的进程信息, 对于linux, 使用 `ps -Ao pid= --sort=-pmem | head -n 10`来过滤进程, 对于mac, 使用`ps x -o pid= -m | head -n 10`来过滤进程.
+* "supervisord": 选填, 默认为 `false`, 是否收集被 supervisord 管理起来的进程信息, 使用 `ps -ef | grep supervisord | grep -v 'grep ' | awk '{print $2}'|xargs ps -o pid= --ppid`命令来过滤进程.
+* "daemon_tools": 选填, 默认为 `false`, 是否收集被 daemontools 管理起来的进程信息, 使用 `ps -ef | grep daemontools | grep -v 'grep ' | awk '{print $2}'|xargs ps -o pid= --ppid`命令来过滤进程.
+* "pid_file": 选填, 填写某进程的 pid 文件, 从 pid 文件中获取 pid.
+* "exe": 选填, 填写进程名称, 通过 `pgrep exe` 命令来过滤进程.
+* "pattern": 选填, 填写 pattern, 通过 `pgrep -f pattern` 来过滤进程.
+* "user": 选填, 填写 user, 通过 `pgrep -u user` 来过滤进程.
+* "system_unit": 选填, 通过 `systemctl show xxx` 来过滤进程.
+* "cgroup": 选填, 通过读取 `/sys/fs/cgroup/**/cgroup.procs` 文件获取 pid. 填写的内容以 `/` 开头认为是 `cgroup.procs` 所在的文件夹路径, 否则会认为填写的内容为前面给出的路径中的 `**`.
+
 
 # 将 `metric` 信息自动导出到七牛 `时序数据库服务`
 时序数据库是专为处理高写入和高并发查询而研制的针对带有时间戳数据的数据库，时序数据库支持对时序数据进行函数计算与分组聚合，并具有持续聚合（Continuous Query）的能力。它可用于存储任何带有时间戳的数据，通常作用于实时监控、应用程序度量、传感器数据汇入和实时数据分析(详细的时序数据库介绍，请参考 [时序数据库](https://qiniu.github.io/pandora-docs/#/quickstart/tsdb) )。
 对于系统信息来说导出到 `tsdb` 比导出到 `logdb` 更具有使用价值，我们强烈建议在添加 `metric runner` 时将数据导出到 `tsdb` 而不是 `logdb`。
 
-自动导出到 `tsdb` 时， `logkit` 会根据不同的 `metric` 类型把数据导出到同一个 `仓库` 的不同 `series` 中，并设置好 `timestmap` 字段, 方便后续对数据的分析。
+自动导出到 `tsdb` 时， `logkit` 会根据不同的 `metric` 类型把数据导出到同一个 `仓库` 的不同 `series` 中，并设置好 `timestmap` 字段, 方便后续对数据的分析。
 
 # 使用配置助手进行配置
 logkit 配置助手是 logkit 的一大特色，它为用户提供了可视化的配置页面，和良好的交互体验。logkit 的 metric 模块完善之后，前端的配置助手也对此提供了可视化配置的支持。下面将对配置助手的使用做一些说明:
@@ -545,5 +604,3 @@ logkit 配置助手是 logkit 的一大特色，它为用户提供了可视化�
 * `senders`模块则与runner之数据收集的sender配置相同，由于metric的字段较多，建议使用`pandora sender`时开启 `pandora_schema_free`功能，字段增加检测到的字段。
 
 **注意，若同时写了`metric`模块以及`reader`、`parser`模块，则只识别`metric`模块数据，`reader`和`parser`会被忽略。**
-
-
