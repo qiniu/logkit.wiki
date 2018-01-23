@@ -33,10 +33,10 @@ Senders的主要作用是将Parser后的数据发送至Sender支持的各类服�
 1. `name`： 是sender的标识
 2. `sender_type`： sender类型，支持`file`, `mongodb_acc`, `pandora`, `influxdb`
 3. `fault_tolerant`： 是否用异步容错方式进行发送，默认为true。
-4. `ft_save_log_path`: 当`fault_tolerant`为true时候必填。该路径必须为文件夹，该文件夹会作为本地磁盘队列，存放数据，进行异步容错发送。
-5. `ft_sync_every`：当`fault_tolerant`为true时候必填。多少次发送数据会记录一次本地磁盘队列的offset。
+4. `ft_save_log_path`: 选填，当`fault_tolerant`为true时可以指定备份数据的存放路径。该路径必须为文件夹，该文件夹会作为本地磁盘队列，存放数据，进行异步容错发送。
+5. `ft_sync_every`：选填，当`fault_tolerant`为true时候，该参数可以确定多少次发送数据会记录一次本地磁盘队列的offset。
 6. `ft_write_limit`：选填，为了避免速率太快导致磁盘压力加大，可以根据系统情况自行限定写入本地磁盘的速率，单位MB/s。默认10MB/s
-7. `ft_strategy`： 选填，该选项设置为`backup_only`的时候，数据**不经过**本地队列直接发送到下游，设为`always_save`时则所有数据会先发送到本地队列，选`concurrent`的时候会直接并发发送，不经过队列。无论该选项设置什么，失败的数据都会加入到重试队列中异步循环重试。默认选项为`always_save`。
+7. `ft_strategy`： 选填，该选项设置为`backup_only`的时候，数据**不经过**本地队列直接发送到下游，设为`always_save`时则所有数据会先发送到本地队列，选`concurrent`的时候会直接并发发送，不经过队列。无论该选项设置什么，失败的数据都会加入到重试队列中异步循环重试。默认选项为`backup_only`。
 8. `ft_procs` ：该选项表示从本地队列获取数据点并向下游发送的并发数，如果ft_strategy设置为`backup_only`，则本项设置无效，只有本地队列有数据时，该项配置才有效，默认并发数为1.
 9. `ft_memory_channel`: 选填，默认为"false"，不启用。开启该选项会使用memory channel作为 `fault_tolerant` 中disk queue的替代，相当于把`fault_tolerant` 作为一个队列使用，使得发送和数据读取解析变为异步，加速整个发送的过程。但是使用 memory channel 数据不落磁盘，会有数据丢失的风险。该功能适合与 `ft_procs` 连用，利用内存队列，异步后，在发送端多并发加速。
 10. `ft_memory_channel_size`: 选填，默认为"100"，单位为batch，也就是100代表100个待发送的批次，当`ft_memory_channel`启用时有效，设置memory channel的大小。 **注意：该选项设置的大小表达的是队列中可存储的元素个数，并不是占用的内存大小**
