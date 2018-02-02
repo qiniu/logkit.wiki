@@ -1,4 +1,4 @@
-logkit目前提供九种读取日志的方式，分别为[File Reader](https://github.com/qiniu/logkit/wiki/File-Reader)、[ElasticSearch Reader](https://github.com/qiniu/logkit/wiki/ElasticSearch-Reader)、[MongoDB Reader](https://github.com/qiniu/logkit/wiki/MongoDB-Reader)、[MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader)、[MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader)、[Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader)、[Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader)、[Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader)、[Script Reader](https://github.com/qiniu/logkit/wiki/Script-Reader)
+logkit目前提供十种读取日志的方式，分别为[File Reader](https://github.com/qiniu/logkit/wiki/File-Reader)、[ElasticSearch Reader](https://github.com/qiniu/logkit/wiki/ElasticSearch-Reader)、[MongoDB Reader](https://github.com/qiniu/logkit/wiki/MongoDB-Reader)、[MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader)、[MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader)、[PostgreSQL Reader](https://github.com/qiniu/logkit/wiki/PostgreSQL-Reader)、[Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader)、[Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader)、[Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader)、[Script Reader](https://github.com/qiniu/logkit/wiki/Script-Reader)
 
 
 * [File Reader](https://github.com/qiniu/logkit/wiki/File-Reader): 读取文件中的日志数据，包括csv格式的文件，kafka-rest日志文件，nginx日志文件等,并支持以grok的方式解析日志。
@@ -6,10 +6,11 @@ logkit目前提供九种读取日志的方式，分别为[File Reader](https://g
 * [MongoDB Reader](https://github.com/qiniu/logkit/wiki/MongoDB-Reader): 读取MongoDB中的数据。
 * [MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader): 读取MySQL中的数据。
 * [MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader): 读取Microsoft SQL Server中的数据。
+* [PostgreSQL Reader](https://github.com/qiniu/logkit/wiki/PostgreSQL-Reader): 从PostgreSQL中读取数据。
 * [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader): 读取Kafka中的数据。
 * [Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader): 读取Redis中的数据。
 * [Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader): 读取Socket中的数据。
-* [Script Reader](https://github.com/qiniu/logkit/wiki/Script-Reader): 读取脚本执行结果中的数据
+* [Script Reader](https://github.com/qiniu/logkit/wiki/Script-Reader): 读取脚本执行结果中的数据。
 
 
 ## 如何添加更多Reader（自定义Reader）？
@@ -45,7 +46,7 @@ type Reader interface {
 
 ### 从数据存储服务中读取数据
 
-这一类目前logkit支持从MongoDB、MySQL、MSSQL、Elasticsearch这四个数据源中读取。
+这一类目前logkit支持从MongoDB、MySQL、MSSQL、PostgreSQL、Elasticsearch这五个数据源中读取。
 
 * **在`SyncMeta()`的策略上**，这一类从服务器中读取的数据可以采用时间戳策略，如MongoDB、MySQL中记录的数据，应该都包含一个时间戳(timestamp)的字段，每次读取数据均按这个时间戳字段排序，以此获得新增的数据或者数据更新(数据有更新也要更新这个时间戳字段)。
 
