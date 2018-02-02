@@ -13,6 +13,7 @@
     1. [Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader)
     1. [Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader)
     1. [Http Reader](https://github.com/qiniu/logkit/wiki/Http-Reader)
+    1. [Script Reader](https://github.com/qiniu/logkit/wiki/Script-Reader)
   - [Parsers](https://github.com/qiniu/logkit/wiki/Parsers)
     1. [csv parser](https://github.com/qiniu/logkit/wiki/CSV-Parser)
     1. [json parser](https://github.com/qiniu/logkit/wiki/JSON-Parser)
