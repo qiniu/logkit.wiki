@@ -1,4 +1,4 @@
-logkit目前提供六种读取日志的方式，分别为[File Reader](https://github.com/qiniu/logkit/wiki/File-Reader)、[ElasticSearch Reader](https://github.com/qiniu/logkit/wiki/ElasticSearch-Reader)、[MongoDB Reader](https://github.com/qiniu/logkit/wiki/MongoDB-Reader)、[MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader)、[MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader)、[Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader)
+logkit目前提供九种读取日志的方式，分别为[File Reader](https://github.com/qiniu/logkit/wiki/File-Reader)、[ElasticSearch Reader](https://github.com/qiniu/logkit/wiki/ElasticSearch-Reader)、[MongoDB Reader](https://github.com/qiniu/logkit/wiki/MongoDB-Reader)、[MySQL Reader](https://github.com/qiniu/logkit/wiki/MySQL-Reader)、[MicroSoft SQL Server Reader](https://github.com/qiniu/logkit/wiki/MicroSoft-SQL-Server-Reader)、[Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader)、[Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader)、[Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader)、[Script Reader](https://github.com/qiniu/logkit/wiki/Script-Reader)
 
 
 * [File Reader](https://github.com/qiniu/logkit/wiki/File-Reader): 读取文件中的日志数据，包括csv格式的文件，kafka-rest日志文件，nginx日志文件等,并支持以grok的方式解析日志。
@@ -9,6 +9,7 @@ logkit目前提供六种读取日志的方式，分别为[File Reader](https://g
 * [Kafka Reader](https://github.com/qiniu/logkit/wiki/Kafka-Reader): 读取Kafka中的数据。
 * [Redis Reader](https://github.com/qiniu/logkit/wiki/Redis-Reader): 读取Redis中的数据。
 * [Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader): 读取Socket中的数据。
+* [Script Reader](https://github.com/qiniu/logkit/wiki/Script-Reader): 读取脚本执行结果中的数据
 
 
 ## 如何添加更多Reader（自定义Reader）？
@@ -55,4 +56,3 @@ type Reader interface {
 ### 从消息队列中读取数据
 
 从消息队列中读取数据在设计上最为简单，因为消息队列服务器在提供服务的时候就会考虑到读取的各类问题，直接利用好消费队列的API即可。注意记录读取的Offset，防止数据丢失。
-
