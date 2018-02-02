@@ -8,9 +8,9 @@ Script Reader是以定时任务的形式执行脚本，将脚本执行的结果�
 "reader":{
 		"log_path":"./script.sh", 
 		"script_exec_interpreter":"/bin/bash",
-        "script_cron":"00 00 04 * * *",
-        "script_exec_onstart":"true"
-    },
+                "script_cron":"00 00 04 * * *",
+                "script_exec_onstart":"true"
+         },
 ```
 
 1. `log_path` 必填项，需要执行的脚本路径
