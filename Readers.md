@@ -12,6 +12,7 @@ logkit目前提供十一种读取日志的方式，分别为[File Reader](https:
 * [Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader): 读取Socket中的数据。
 * [Http Reader](https://github.com/qiniu/logkit/wiki/Http-Reader): 读取Http POST请求中的数据。
 * [Script Reader](https://github.com/qiniu/logkit/wiki/Script-Reader): 读取脚本执行结果中的数据。
+* [Snmp Reader](https://github.com/qiniu/logkit/wiki/Snmp-Reader): 读取 Snmp 服务中的数据。
 
 
 ## 如何添加更多Reader（自定义Reader）？
