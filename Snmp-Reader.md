@@ -318,4 +318,6 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 
 [http://www.oid-info.com/index.htm](http://www.oid-info.com/index.htm)
 
+[http://cric.grenoble.cnrs.fr/Administrateurs/Outils/MIBS/?oid=1](http://cric.grenoble.cnrs.fr/Administrateurs/Outils/MIBS/?oid=1)
+
 [http://www.alvestrand.no/objectid/top.html](http://www.alvestrand.no/objectid/top.html)
