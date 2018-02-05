@@ -25,6 +25,8 @@ logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 1. [Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader): 读取tcp\udp\unixsocket协议中的数据。
 1. [Http Reader](https://github.com/qiniu/logkit/wiki/Http-Reader): 读取 Http POST 请求中的数据。
 1. [Script Reader](https://github.com/qiniu/logkit/wiki/Script-Reader): 读取脚本执行结果中的数据。
+1. [Snmp Reader](https://github.com/qiniu/logkit/wiki/Snmp-Reader): 读取 Snmp 服务中的数据。
+
 
 发送数据 支持的发送服务端
 ------
