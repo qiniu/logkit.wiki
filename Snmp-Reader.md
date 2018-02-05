@@ -54,7 +54,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * 系统参数（1.3.6.1.2.1.1）
 
 |OID|描述|备注|请求方式|
-|:--:|:--:|:--:|:--:|
+|--|--|--|--|
 |.1.3.6.1.2.1.1.1.0|获取系统基本信息|SysDesc|GET|
 |.1.3.6.1.2.1.1.3.0|监控时间|sysUptime|GET|
 |.1.3.6.1.2.1.1.4.0|系统联系人|sysContact|GET|
@@ -67,7 +67,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * 网络接口（1.3.6.1.2.1.2）
 
 |OID|描述|备注|请求方式|
-|:--:|:--:|:--:|:--:|
+|--|--|--|--|
 |.1.3.6.1.2.1.2.1.0|网络接口的数目|IfNumber|GET|
 |.1.3.6.1.2.1.2.2.1.2|网络接口信息描述|IfDescr|WALK|
 |.1.3.6.1.2.1.2.2.1.3|网络接口类型|IfType|WALK|
@@ -83,7 +83,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * CPU及负载
 
 |OID|描述|备注|请求方式|
-|:--:|:--:|:--:|:--:|
+|--|--|--|--|
 |.1.3.6.1.4.1.2021.11.9.0|用户CPU百分比|ssCpuUser|GET|
 |.1.3.6.1.4.1.2021.11.10.0|系统CPU百分比|ssCpuSystem|GET|
 |.1.3.6.1.4.1.2021.11.11.0|空闲CPU百分比|ssCpuIdle|GET|
@@ -114,7 +114,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * 内存及磁盘（1.3.6.1.2.1.25）
 
 |OID|描述|备注|请求方式|
-|:--:|:--:|:--:|:--:|
+|--|--|--|--|
 |.1.3.6.1.2.1.25.2.2.0|获取内存大小|hrMemorySize|GET|
 |.1.3.6.1.2.1.25.2.3.1.1|存储设备编号|hrStorageIndex|WALK|
 |.1.3.6.1.2.1.25.2.3.1.2|存储设备类型|hrStorageType[OID]|WALK|
@@ -141,7 +141,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * System Group
 
 |名称|OID|
-|:--:|:--:|
+|--|--|
 |sysDescr|1.3.6.1.2.1.1.1|
 |sysObjectID|1.3.6.1.2.1.1.2|
 |sysUpTime|1.3.6.1.2.1.1.3|
@@ -153,7 +153,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * Interfaces Group
 
 |名称|OID|
-|:--:|:--:|
+|--|--|
 |ifNumber|1.3.6.1.2.1.2.1|
 |ifTable|1.3.6.1.2.1.2.2|
 |ifEntry|1.3.6.1.2.1.2.2.1|
@@ -183,7 +183,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * IP Group
 
 |名称|OID|
-|:--:|:--:|
+|--|--|
 |ipForwarding|1.3.6.1.2.1.4.1|
 |ipDefaultTTL|1.3.6.1.2.1.4.2|
 |ipInReceives|1.3.6.1.2.1.4.3|
@@ -214,7 +214,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * ICMP Group
 
 |名称|OID|
-|:--:|:--:|
+|--|--|
 |icmpInMsgs|1.3.6.1.2.1.5.1|
 |icmpInErrors|1.3.6.1.2.1.5.2|
 |icmpInDestUnreachs|1.3.6.1.2.1.5.3|
@@ -245,7 +245,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * TCP Group
 
 |名称|OID|
-|:--:|:--:|
+|--|--|
 |tcpRtoAlgorithm|1.3.6.1.2.1.6.1|
 |tcpRtoMin|1.3.6.1.2.1.6.2|
 |tcpRtoMax|1.3.6.1.2.1.6.3|
@@ -271,7 +271,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * UDP Group
 
 |名称|OID|
-|:--:|:--:|
+|--|--|
 |udpInDatagrams|1.3.6.1.2.1.7.1|
 |udpNoPorts|1.3.6.1.2.1.7.2|
 |udpInErrors|1.3.6.1.2.1.7.3|
@@ -284,7 +284,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 * SNMP Group
 
 |名称|OID|
-|:--:|:--:|
+|--|--|
 |snmpInPkts|1.3.6.1.2.1.11.1|
 |snmpOutPkts|1.3.6.1.2.1.11.2|
 |snmpInBadVersions|1.3.6.1.2.1.11.3|
