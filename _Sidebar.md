@@ -14,6 +14,7 @@
     1. [Socket Reader](https://github.com/qiniu/logkit/wiki/Socket-Reader)
     1. [Http Reader](https://github.com/qiniu/logkit/wiki/Http-Reader)
     1. [Script Reader](https://github.com/qiniu/logkit/wiki/Script-Reader)
+    1. [Snmp Reader](https://github.com/qiniu/logkit/wiki/Snmp-Reader)
   - [Parsers](https://github.com/qiniu/logkit/wiki/Parsers)
     1. [csv parser](https://github.com/qiniu/logkit/wiki/CSV-Parser)
     1. [json parser](https://github.com/qiniu/logkit/wiki/JSON-Parser)
