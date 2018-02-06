@@ -8,7 +8,9 @@ InfluxDB Sender 是将结构化的数据发送到InfluxDB的发送器
         "sender_type":"inlfuxdb",
         "fault_tolerant":"false",
         "influxdb_host":"127.0.0.1:8086",
+        "influxdb_autoCreate":"true",
         "influxdb_retention":"oneDay",
+        "influxdb_retention_duration":"7d",
         "influxdb_db":"testdb",
         "influxdb_measurement":"test_table",
         "influxdb_tags":"bucket, service",
@@ -26,3 +28,5 @@ InfluxDB Sender 是将结构化的数据发送到InfluxDB的发送器
 5. `influxdb_fields` influxdb 的field 列名，同tags
 6. `influxdb_timestamp` influxdb 的时间戳列名
 7. `influxdb_timestamp_precision` 时间戳列的精度，如果设置100，那么就会在send的时候将`influxdb_timestamp*100`作为nano时间戳发送到influxdb
+8. `influxdb_autoCreate` 自动创建influxdb的database、series以及retention policy
+9. `KeyInfluxdbRetetionDuration` 指定的retention名称若不存在对应retention，会根据 `influxdb_autoCreate`选为true时自动创建，自动创建指定的时间周期由该选项确定
