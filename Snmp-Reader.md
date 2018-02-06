@@ -74,7 +74,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 |.1.3.6.1.2.1.2.2.1.4|接口发送和接收的最大IP数据报[BYTE]|IfMTU|WALK|
 |.1.3.6.1.2.1.2.2.1.5|接口当前带宽[bps]|IfSpeed|WALK|
 |.1.3.6.1.2.1.2.2.1.6|接口的物理地址|IfPhysAddress|WALK|
-|.1.3.6.1.2.1.2.2.1.8|接口当前操作状态[up|down]|IfOperStatus|WALK|
+|.1.3.6.1.2.1.2.2.1.8|接口当前操作状态[up/down]|IfOperStatus|WALK|
 |.1.3.6.1.2.1.2.2.1.10|接口收到的字节数|IfInOctet|WALK|
 |.1.3.6.1.2.1.2.2.1.16|接口发送的字节数|IfOutOctet|WALK|
 |.1.3.6.1.2.1.2.2.1.11|接口收到的数据包个数|IfInUcastPkts|WALK|
