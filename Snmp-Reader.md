@@ -45,6 +45,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
     * `field_oid_index_suffix`: *选填项* 填写后会剥离 `field_oid` 的子标示符便于将其与其他字段匹配
 1. `snmp_tables`: *选填项* 程序将会使用 `Walk` 请求来获取字段数据, 需要填入一个符合 `json数组` 格式的字符串, 数组中的每一项有以下字段
     * `table_name`: *选填项* 表格变量的名称，当该项为空时，会根据 `table_oid` 字段解析出来的内容填充
+    * `table_oid`: *必填项*  表格变量的 `对象标识符`
     * `table_fields`: *选填项* 除了从 `table_oid` 中解析出来的字段外，还可以根据此配置项将简单变量放入其中
 
 **注意:** `snmp_fields` 和 `snmp_tables` 这两项配置需要填入符合 `json数组` 格式的字符串, 字符串内的双引号需要转义
