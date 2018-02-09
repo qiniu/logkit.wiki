@@ -51,7 +51,7 @@
 1. `pandora_tsdb_series_tags` *可选字段*, 在创建序列时，将该选项中填入的字段设置为索引字段(具体请参考[Pandora时序数据库服务](https://qiniu.github.io/pandora-docs/#/quickstart/tsdb)), 当有多个字段时，用空格隔开。
 1. `pandora_tsdb_host` *可选字段*, 默认为`https://tsdb.qiniu.com`，创建时序数据库仓库的服务地址。
 1. `pandora_tsdb_timestamp`  *可选字段*, 序列的`时间戳`字段，当字段为空时，时序数据库将自动将导出时间作为时间戳。
-1. `pandora_auto_create` *可选字段*，该字段表示字段创建，默认为空，不自动创建。若填写该字段，则表示自动创建。repo的DSL创建规则为`<字段名称> <类型>`,字段名称和类型用空格符隔开，不同字段用逗号隔开。若字段必填，则在类型前加`*`号表示。
+1. `pandora_auto_create` *可选字段*，该字段表示字段创建，默认为空，不自动创建。若填写该字段，则表示自动创建。若repo不存在，则先创建repo，若repo存在，则在已存在的repo上添加字段。repo的DSL创建规则为`<字段名称> <类型>`,字段名称和类型用空格符隔开，不同字段用逗号隔开。若字段必填，则在类型前加`*`号表示。
     * pandora date类型：`date`,`DATE`,`d`,`D`
     * pandora long类型：`long`,`LONG`,`l`,`L`
     * pandora float类型: `float`,`FLOAT`,`F`,`f`
