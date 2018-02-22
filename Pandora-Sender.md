@@ -66,6 +66,7 @@
 1. `pandora_enable_kodo` *可选字段*, 默认为`false`，不启用，该字段表示是否在用户`pandora_schema_free`状态下直接将数据导出到七牛云存储。所以若`pandora_enable_kodo`生效的前提是`pandora_schema_free`是生效的。注意：该配置**不会自动创建云存储的bucket**，使用该功能注意提前创建bucket，同时在`pandora_schema_free`字段增加的情况下会更新导出。 **注意，自动导出到云存储的数据默认保存30天，如需长时间保存，请到workflow页面修改导出的数据保存时间**。
 1. `pandora_bucket_name` *当pandora_enable_kodo生效是必填*, 默认与`pandora_repo_name`相同，指定云存储的bucket名称。
 1. `qiniu_email` *当pandora_enable_kodo生效时必填*, 填写您账户的邮箱。
+1. `pandora_unescape` *可选字段*，在pandora服务端反转译`\\n`=>`\n`, `\\t`=>`\t`; 由于pandora数据上传的编码方式会占用`\t`和`\n`这两个符号，所以在sdk中打点时会默认把`\t`转译为`\\t`，把`\n`转译为`\\n`，开启这个选项就是在服务端把这个反转译回来。开启该选项也会转译数据中原有的这些`\\t`和`\\n`符号
 
 ## 常见功能
 
