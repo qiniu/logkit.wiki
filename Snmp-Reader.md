@@ -6,7 +6,7 @@ Snmp Reader 可以从 Snmp 服务中收集数据
     "snmp_version": "2"
     "snmp_retries": "3",
     "snmp_time_out": "5s",
-    "snmp_interval": "3s",
+    "snmp_interval": "30s",
     "snmp_reader_name": "system",
     "snmp_agents": "127.0.0.1:161",
     "snmp_community": "public",
@@ -23,8 +23,8 @@ Snmp Reader 可以从 Snmp 服务中收集数据
 ## 配置参数说明
 1. `snmp_version`: *选填项*, 默认 2, snmp 版本 1, 2 或 3.
 1. `snmp_retries`: *选填项*, 默认 3, 重试次数
-1. `snmp_time_out`: *选填项*, 默认 3s, 超时时间
-1. `snmp_interval`: *选填项*, 默认 3s, 采集频率
+1. `snmp_time_out`: *选填项*, 默认 5s, 超时时间
+1. `snmp_interval`: *选填项*, 默认 30s, 采集频率
 1. `snmp_reader_name`: *选填项*, 默认 system, 对于简单变量(snmp_fields中的字段), 将把该字段放入收集的数据中, 所谓标识, 类似于 table_name
 1. `snmp_agents`: *必填项*, snmp 代理地址, 当有多个 agents 时, 地址使用 ',' 分割
 1. `snmp_community`: *version 1, 2 必填项*, 默认为 public, snmp 的 community
