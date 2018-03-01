@@ -16,7 +16,7 @@ Qiniu Log Parser 为使用了七牛开源的Golang日志库(https://github.com/q
 * `labels` 填一些额外的标签信息，同样逗号分隔，每个部分由空格隔开，左边是标签的key，右边是value。
 * `qiniulog_log_headers`可以指定字段名称的顺序， 默认为`prefix`、`date`、`time`、`reqid`、`level`、`file`
   - `prefix` qiniulog的前缀，默认为空，不解析。
-  - `date` 日志容器
+  - `date` 日志日期
   - `time` 日志时间
   - `reqid` 日志中用户请求的ID
   - `level` 日志等级
