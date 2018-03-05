@@ -55,7 +55,7 @@
 		}]
 	}
 ```
-此时会执行/usr/local/my.sh脚本，并将执行的脚本结果替换"key"字段
+此时会执行`/usr/local/my.sh`脚本，并将执行的脚本结果替换`key`字段
 
 带有script Transformer的完整配置类似如下：
 
