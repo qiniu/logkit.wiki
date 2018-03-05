@@ -21,3 +21,4 @@ KafkaRestLog Parser将Kafka Rest日志文件的每一行解析为一条结构化
   - `log_time`: 日志产生的时间
   - `error`: 表示是一条error日志，也只有error日志才解析出该字段
   - `warn`: 表示是一条warn日志，也只有warn日志才解析出该字段
+* `disable_record_errdata` 默认为`false`，解析失败的数据会默认出现在"pandora_stash"字段，该选项可以禁止记录解析失败的数据。
