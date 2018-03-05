@@ -24,3 +24,4 @@ Qiniu Log Parser 为使用了七牛开源的Golang日志库(https://github.com/q
   - 可以配置成: `prefix,date,time,level,reqid,file,log`
 * `log` 字段表示日志体的内容，顺序一定是在最后，不能改变。
 * 最终qiniulog parser解析出来的字段为`prefix`、`date`、`time`、`reqid`、`level`、`file`、`log`以及标签，可以在sender中选择需要发送的字段和标签。
+* `disable_record_errdata` 默认为`false`，解析失败的数据会默认出现在"pandora_stash"字段，该选项可以禁止记录解析失败的数据。
