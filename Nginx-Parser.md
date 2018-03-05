@@ -35,6 +35,8 @@ Nginx Parser 会根据Nginx配置文件去寻找Nginx日志的生成格式，举
 * `nginx_log_format_name` 实际access log使用的格式名称，如图2
 * `nginx_schema` 默认情况下nginx日志都被解析为string，指定该格式可以设置为float、long、date等三种类型。指定范式为逗号分隔每个字段和类型，每个字段和类型用空格分隔，左边为字段名称，右边为类型。
 * labels中定义的标签如果跟数据有冲突，labels中的标签会被舍弃
+* `disable_record_errdata` 默认为`false`，解析失败的数据会默认出现在"pandora_stash"字段，该选项可以禁止记录解析失败的数据。
+
 
 * 图1 http://op26gaeek.bkt.clouddn.com/logformat.png
 
