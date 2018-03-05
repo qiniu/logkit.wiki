@@ -26,3 +26,4 @@ RFC 5424 : https://tools.ietf.org/html/rfc5424 样例日志如下：
 ```
 
 * `syslog_rfc` 表示日志针对的RFC标准，选择 `automic` 可以识别，也可以直接填写rfc3164或者rfc5424。
+* `disable_record_errdata` 默认为`false`，解析失败的数据会默认出现在"pandora_stash"字段，该选项可以禁止记录解析失败的数据。
