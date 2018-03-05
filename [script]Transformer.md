@@ -27,7 +27,37 @@
 
 ## 配置示例
 
-一份带有script Transformer的完整配置类似如下：
+带有script Transformer的完整配置类似如下：
+
+```
+{
+		"name":"test2.csv",
+		"reader":{
+			"log_path":"./tests/logdir",
+			"mode":"dir"
+		},
+		"parser":{
+			"name":"jsonps",
+			"type":"json"
+		},
+		"transforms":[{
+			"type":"script",
+			"key":"/usr/local/my.sh",
+			"new":"",
+			"interpreter":"bash",
+			"scriptpath":"",
+                        "script":""
+		}],
+		"senders":[{
+			"name":"file_sender",
+			"sender_type":"file",
+			"file_send_path":"./test2/test2_csv_file.txt"
+		}]
+	}
+```
+此时会执行/usr/local/my.sh脚本，并将执行的脚本结果替换"key"字段
+
+带有script Transformer的完整配置类似如下：
 
 ```
 {
@@ -43,9 +73,9 @@
 		"transforms":[{
 			"type":"script",
 			"key":"status",
-			"new":"",
+			"new":"newKey",
 			"interpreter":"bash",
-			"scriptpath":"",
+			"scriptpath":"/usr/local/status.sh",
                         "script":""
 		}],
 		"senders":[{
@@ -55,3 +85,4 @@
 		}]
 	}
 ```
+此时会执行`/usr/local/status.sh`脚本，然后新建字段`newKey`,并将脚本执行的结果放入`newKey`中
