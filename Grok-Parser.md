@@ -63,6 +63,8 @@ Grok Parser是一个类似于Logstash Grok Parser一样的解析配置方式，�
 		 - `Jan _2 15:04:05.000000000` StampNano,
        * `drop` 表示扔掉该字段
     - `验证自定义pattern的正确性`：[http://grokdebug.herokuapp.com](http://grokdebug.herokuapp.com), 这个网站可以debug你的grok pattern
+* `disable_record_errdata` 默认为`false`，解析失败的数据会默认出现在"pandora_stash"字段，该选项可以禁止记录解析失败的数据。
+
 
 ## 如何调试您的grok pattern【grokdebug用法】
 
