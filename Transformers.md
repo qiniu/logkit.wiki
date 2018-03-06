@@ -52,7 +52,9 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 * [rename transformer](https://github.com/qiniu/logkit/wiki/%5Brename%5DTransformer): 将字段名称重命名，解决不同下游系统对字段名称中特殊字符不支持的问题。
 * [label transformer](https://github.com/qiniu/logkit/wiki/%5Blabel%5DTransformer): 添加一个带有固定值的字段到数据中，相当于加个标签。
 * [json transformer](https://github.com/qiniu/logkit/wiki/%5Bjson%5DTransformer): 将一个符合json格式的字符串字段，反序列化为对应结构体类型。
-* [script transformer](https://github.com/qiniu/logkit/wiki/%5Bscript%5DTransformer):执行脚本文件并记录脚本执行结果。
+* [script transformer](https://github.com/qiniu/logkit/wiki/%5Bscript%5DTransformer): 执行脚本文件并记录脚本执行结果。
+* [clocktrail transformer](https://github.com/qiniu/logkit/wiki/%5Bclocktrail%5DTransformer): 针对 AWS ClockTrail的数据做格式转换的Transformer，可以将ClockTrail的json格式中的 Records逐条变为数据。
+* [pandora_key_convert](https://github.com/qiniu/logkit/wiki/%5Bpandora_key_convert%5DTransformer): 将不符合pandora 字段类型的key字符转化为下划线。
 
 
 ## 如何贡献更多 Transformer ？
