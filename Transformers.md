@@ -55,7 +55,7 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 * [script transformer](https://github.com/qiniu/logkit/wiki/%5Bscript%5DTransformer): 执行脚本文件并记录脚本执行结果。
 * [clocktrail transformer](https://github.com/qiniu/logkit/wiki/%5Bclocktrail%5DTransformer): 针对 AWS ClockTrail的数据做格式转换的Transformer，可以将ClockTrail的json格式中的 Records逐条变为数据。
 * [pandora_key_convert](https://github.com/qiniu/logkit/wiki/%5Bpandora_key_convert%5DTransformer): 将不符合pandora 字段类型的key字符转化为下划线。
-
+* [UserAgent](https://github.com/qiniu/logkit/wiki/%5BUserAgent%5DTransformer): 浏览器中的user agent信息解析，可以解析出包括设备、操作系统、版本号在内的多种信息。
 
 ## 如何贡献更多 Transformer ？
 
