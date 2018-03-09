@@ -39,6 +39,7 @@
     1. [script](https://github.com/qiniu/logkit/wiki/%5Bscript%5DTransformer)
     1. [clocktrail](https://github.com/qiniu/logkit/wiki/%5Bclocktrail%5DTransformer)
     1. [pandora_key_convert](https://github.com/qiniu/logkit/wiki/%5Bpandora_key_convert%5DTransformer)
+    1. [UserAgent](https://github.com/qiniu/logkit/wiki/%5BUserAgent%5DTransformer)
   - [Channel](https://github.com/qiniu/logkit/wiki/Channel)
   - [Senders](https://github.com/qiniu/logkit/wiki/Senders)
     1. [Pandora Sender](https://github.com/qiniu/logkit/wiki/Pandora-Sender)
