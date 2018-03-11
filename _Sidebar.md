@@ -24,6 +24,7 @@
     1. [kafkarest log Parser](https://github.com/qiniu/logkit/wiki/KafkaRestLog-Parser)
     1. [raw parser](https://github.com/qiniu/logkit/wiki/Raw-Parser)
     1. [syslog parser](https://github.com/qiniu/logkit/wiki/Syslog-Parser)
+    1. [mysqllog parser](https://github.com/qiniu/logkit/wiki/mysqllog-parser)
   - [Transformers](https://github.com/qiniu/logkit/wiki/Transformers)
     1. [replace](https://github.com/qiniu/logkit/wiki/%5Breplace%5DTransformer) 
     1. [IP](https://github.com/qiniu/logkit/wiki/%5BIP%5DTransformer)
