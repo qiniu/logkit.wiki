@@ -9,6 +9,7 @@ Parser 是在数据被logkit读取后，用户可以根据需要定制化的解�
 1. `kafkarest`(Kafkarest日志解析): [KafkaRestLog Parser](https://github.com/qiniu/logkit/wiki/KafkaRestLog-Parser)
 1. `raw`(直接按行读取返回): [Raw Parser](https://github.com/qiniu/logkit/wiki/Raw-Parser)
 1. `syslog`(系统的syslog日志格式): [syslog parser](https://github.com/qiniu/logkit/wiki/Syslog-Parser)
+1. `mysqllog`(mysql慢请求日志解析): [mysqllog parser](https://github.com/qiniu/logkit/wiki/mysqllog-parser)
 
 ## Parser 典型配置如下
 
