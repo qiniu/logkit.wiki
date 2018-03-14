@@ -11,6 +11,18 @@ logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 
 请移步至[Download页面](https://github.com/qiniu/logkit/wiki/Download)
 
+升级
+-----
+
+### 后端升级
+
+方法一. 下载并解压logkit包后，将已经在运行的logkit二进制包替换为解压后的logkit二进制包，重启logkit。
+方法二. 停止logkit，执行命令 `logkit -upgrade`，启动logkit。
+
+### 前端升级
+
+停止运行 logkit，下载并解压 logkit 包后，将 logkit 指定的 public 文件夹替换为解压后的 logkit 二进制包中的 public 文件夹。
+
 收集数据 支持的数据源
 ------
 
