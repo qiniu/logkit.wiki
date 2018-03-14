@@ -21,7 +21,7 @@ logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 
 ### 前端升级
 
-* 停止运行 logkit，下载并解压 logkit 包后，将 logkit 指定的 public 文件夹替换为解压后的 logkit 二进制包中的 public 文件夹。
+* 停止运行 logkit，下载并解压 logkit 包后，将 logkit 指定的 public 文件夹替换为解压后的 logkit 二进制包中的 public 文件夹，重新启动logkit。
 
 收集数据 支持的数据源
 ------
