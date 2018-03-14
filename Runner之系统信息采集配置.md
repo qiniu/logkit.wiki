@@ -14,6 +14,7 @@
 * kernel: 监控内核中断次数、上下文切换次数、fork 的进程数等;
 * disk: 监控磁盘的使用情况, 包括磁盘用量、inode使用情况等;
 * diskio: 监控磁盘读写状态, 包括读写次数、总用时等;
+* http: 监控某个或者某些http请求;
 * procstat: 监控某个或者某些进程的信息，包括cpu,内存,磁盘io,资源限制等;
 
 # 指标类别说明
@@ -447,6 +448,40 @@
 * "name_templates":     选填, 一些尝试加入设备的模板列表
 * "skip_serial_number":  是否忽略磁盘序列号, 默认为 true
 
+## 系统--HTTP(http)
+### 配置
+
+```
+{
+    "type":"http",
+    "attributes":{
+        "http_status_code": true,
+        "http_data": true,
+        "http_target": true,
+        "http_err_msg": true,
+        "http_resp_head": true,
+        "http_time_cost": true,
+        "http_err_state": true
+    },
+    "config": {
+        "http_datas": [{"method":"GET", "url":"https://www.qiniu.com", "expect_code":200, "expect_data":"七牛云"},{"method":"GET", "url":"https://www.qiniu.com/products/pandora", "expect_code":200, "expect_data":"七牛云"}],
+    }
+}
+```
+### 字段说明
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+`http_status_code` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+* "http_status_code":    http响应状态码
+* "http_data":           http响应内容
+* "http_target":         http请求地址
+* "http_err_msg":        http响应错误信息
+* "http_resp_head":      http响应头部信息
+* "http_time_cost":      http响应用时
+* "http_err_state":      http响应状态
+
+`config` 代表该系统指标需要配置的参数，各参数说明如下:
+* "http_datas":          必填，获取某些http的信息及匹配相应的状态码或者响应内容
+
 ## 系统--进程信息(procstat)
 ### 配置
 
@@ -584,6 +619,11 @@ logkit 配置助手是 logkit 的一大特色，它为用户提供了可视化�
         },
         {
             "type":"cpu",
+            "attributes":{},
+            "config":{}
+        },
+        {
+            "type":"http",
             "attributes":{},
             "config":{}
         }
