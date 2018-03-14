@@ -19,7 +19,7 @@ logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 * 方法一. 下载并解压logkit包后，将已经在运行的logkit二进制包替换为解压后的logkit二进制包，重启logkit。
 * 方法二. 停止logkit，执行命令 `logkit -upgrade`，启动logkit。
 
-*升级后，配置文件不会变，重启也不会造成任何数据丢失*
+**升级后，配置文件不会变，重启也不会造成任何数据丢失**
 
 ### 前端升级
 
