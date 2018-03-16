@@ -7,12 +7,15 @@
 [windows 32位版本下载](https://pandora-dl.qiniu.com/logkit_windows32_v1.4.5.zip)
 
 
-# Linux 版本 logkit下载
+# Linux Ubuntu/Debian 版本下载
 
 [linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_v1.4.5.tar.gz)
 
 [linux 32位版本下载](https://pandora-dl.qiniu.com/logkit_linux32_v1.4.5.tar.gz)
 
+# Linux Centos/Redhat 版本下载
+
+[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_centos64_v1.4.5.tar.gz)
 
 # MacOS 版本下载
 
