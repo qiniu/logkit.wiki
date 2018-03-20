@@ -148,19 +148,27 @@ logkit.conf是logkit工具基础配置文件，主要用于指定logkit运行时
 
 浏览器访问的地址就是您在第2步中填写的 `bind_host` 选项地址
 
+* 首页查看正在运行的logkit状态，或者添加新的logkit Runner
+
+![查看并添加](https://raw.githubusercontent.com/qiniu/logkit/master/resources/logkitnewconfig1.png)
+
 * 根据页面配置数据源、配置解析方式、配置发送方式
 
-![配置数据源](https://raw.githubusercontent.com/qiniu/logkit/develop/resources/logkitnewconfig1.png)
-![尝试解析](https://raw.githubusercontent.com/qiniu/logkit/develop/resources/logkitnewconfig2.png)
-
+![配置数据源](https://raw.githubusercontent.com/qiniu/logkit/master/resources/logkitnewconfig2.png)
 
 * 在配置解析方式的页面您还可以根据配置尝试解析您的样例数据
 
-![添加](https://raw.githubusercontent.com/qiniu/logkit/develop/resources/logkitnewconfig3.png)
+![尝试解析](https://raw.githubusercontent.com/qiniu/logkit/master/resources/logkitnewconfig3.png)
 
-* 最后在确认并添加页面点击生成配置文件，还可以直接修改，再点击添加Runner即可生效
+* 除了解析以外，您可以可以针对解析出来的某个字段内容做数据变换（Transform），可以像管道一样多个拼接。
 
-![添加](https://raw.githubusercontent.com/qiniu/logkit/develop/resources/logkitnewconfig4.png)
+* 填写必要信息以配置数据发送
+
+![发送](https://raw.githubusercontent.com/qiniu/logkit/master/resources/logkitnewconfig5.png)
+
+* 最后在确认并添加页面点击生成配置文件，再点击添加Runner即可生效
+
+![添加runner](https://raw.githubusercontent.com/qiniu/logkit/master/resources/logkitnewconfig4.png)
 
 
 更多配置相关内容，请参阅logkit wiki中对应页面内容。
