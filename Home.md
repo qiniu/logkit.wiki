@@ -82,7 +82,7 @@ logkit支持通过集群化的方式管理，批量管理所有机器的数据�
 Logkit本身支持多种数据源，并且可以同时发送多个数据源的数据到Pandora，每个数据源对应一个逻辑上的runner，一个runner负责一个数据源的数据推送，工作原理如下图所示
 
 
-![Logkit 工作原理图](http://op26gaeek.bkt.clouddn.com/alltech.png)
+![Logkit 工作原理图](https://raw.githubusercontent.com/qiniu/logkit/master/resources/logkit.png)
 
 使用方式
 ------
