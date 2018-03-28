@@ -20,7 +20,9 @@ file_send_path 支持写一个Pattern作为路径，例如 `"file_send_path":"da
 1. 在做测试时使用该模式，发送到本地磁盘，查看发送情况
 1. 部署虚拟文件系统，挂载volume，使用HDFS等
 
-## file_send_path支持的渲染变量
+## 渲染变量
+
+file_send_path支持的渲染变量列表如下：
 
 | 填写模式 | 描述 |
 |:--------|:------------|
