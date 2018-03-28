@@ -7,7 +7,7 @@ File Sender
         "name":"file_sender",
         "sender_type":"file",
         "fault_tolerant":"false",
-        "file_send_path":"./a.txt"
+        "file_send_path":"./myapp-%Y-%m-%d.txt"
 }
 ```
 
