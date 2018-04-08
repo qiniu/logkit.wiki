@@ -40,6 +40,7 @@ logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志
 1. [Http](https://github.com/qiniu/logkit/wiki/Http-Reader): 作为 http 服务端，接受 POST 请求发送过来的数据。
 1. [Script](https://github.com/qiniu/logkit/wiki/Script-Reader): 支持执行脚本，并获得执行结果中的数据。
 1. [Snmp](https://github.com/qiniu/logkit/wiki/Snmp-Reader): 主动抓取 Snmp 服务中的数据。
+1. [CloudWatch](https://github.com/qiniu/logkit/wiki/CloudWatch-Reader): 主动获取AWS CloudWatch 接口中的数据。
 
 
 发送数据 支持的发送服务端
