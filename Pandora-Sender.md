@@ -67,6 +67,7 @@
 1. `pandora_bucket_name` *当pandora_enable_kodo生效是必填*, 默认与`pandora_repo_name`相同，指定云存储的bucket名称。
 1. `qiniu_email` *当pandora_enable_kodo生效时必填*, 填写您账户的邮箱。
 1. `pandora_unescape` *可选字段*，在pandora服务端反转译`\\n`=>`\n`, `\\t`=>`\t`; 由于pandora数据上传的编码方式会占用`\t`和`\n`这两个符号，所以在sdk中打点时会默认把`\t`转译为`\\t`，把`\n`转译为`\\n`，开启这个选项就是在服务端把这个反转译回来。开启该选项也会转译数据中原有的这些`\\t`和`\\n`符号
+1. `number_use_float` *可选字段*，默认为"false"，当填为true时，会将数据中所有的数字作为float类型。该功能适用于数字又有可能是整型又有可能是浮点型的场景，统一作为float，可避免数据类型冲突。
 
 ## 常见功能
 
