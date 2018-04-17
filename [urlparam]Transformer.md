@@ -1,5 +1,5 @@
 ## 作用
-该 transformer 可以解析 url parameter 格式的字符串（如`uid=123&name=tom&age=10`），并将其转化为键值对填充到原数据中.
+该 transformer 可以解析带有 url parameter 格式的字符串（如`uid=123&name=tom&age=10`或`/mytest?uid=123&name=tom&age=10`），并将其转化为键值对填充到原数据中.
 
 ## 作用时间
 在Parser后使用，针对指定的字段做 url param 解析
@@ -48,7 +48,7 @@
 {
     "field1": "aaaa",
     "field2": "bbbb",
-    "params": "uid=123&name=tom&age=10"
+    "params": "/mytest?uid=123&name=tom&age=10"
 }
 ```
 
@@ -58,10 +58,11 @@
 {
     "field1": "aaaa",
     "field2": "bbbb",
-    "params": "uid=123&name=tom&age=10",
+    "params": "/mytest?uid=123&name=tom&age=10",
     "params_uid": "123",
     "params_name": "tom",
-    "params_age": "10"
+    "params_age": "10",
+    "params_url_param_path": "/mytest",
 }
 ```
 
@@ -86,4 +87,3 @@
 		"params_age": "10"
 	}
 	```
-
