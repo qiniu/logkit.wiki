@@ -14,7 +14,7 @@ cleaner是logkit提供的日志删除功能，可以方便用户删除已经读�
 1. `delete_enable` 该选项表示是否启用cleaner，cleaner是删除控制功能，默认不开启，当delete_enable为true时开启。开启后，当reader已经读取完毕的数据，cleaner会负责通知mgr删除。
 1. `delete_interval` cleaner执行周期，会在每个周期检查是否符合删除的条件，单位为秒(s)，到了删除周期，且检测发现符合删除条件的数据会被删除，reader读取完毕后会生成file.done文件，当整个file.done文件里的日志都被发送至mgr删除时，文件名会变为file.deleted。
 1. `reserve_file_number` 最大保留的已读取文件数，当超过这个数量时就会把多出的文件删除，默认为保留10个.
-1. `reserve_file_size` 最大保留已读文件总大小，当已读文件的总大小超过这个值时，会把最老的那部分删掉，默认保留2M，单位为MB.
+1. `reserve_file_size` 最大保留已读文件总大小，当已读文件的总大小超过这个值时，会把最老的那部分删掉，默认保留2GB，单位为MB.
 1. `reserve_file_number` 和 `reserve_file_size` 这2个条件只要满足其一，且文件在file.done中（已经读取完毕），就会触发删除。
 
 ## 多个runner读取同一份日志时的Cleaner
