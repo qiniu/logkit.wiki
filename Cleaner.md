@@ -1,4 +1,4 @@
-cleaner是logkit提供的日志删除功能，可以方便用户删除已经读取到Pandora的日志文件。目前Cleaner仅支持针对文本文件进行删除，故reader模式为`dir`时，才能使用cleaner功能。其他如`MongoDB Reader`、`Kafka Reader`、`MySQL Reader`、`MSSQL Reader`、`ElasticSearch` 以及 `File Reader`中的`tailx`、`file`模式等，暂不支持删除数据的配置。
+cleaner是logkit提供的日志删除功能，可以方便用户删除已经读取到Pandora的日志文件。目前Cleaner仅支持针对文本文件进行删除，故reader模式为`dir`、`file`时，才能使用cleaner功能。其他如`MongoDB Reader`、`Kafka Reader`、`MySQL Reader`、`MSSQL Reader`、`ElasticSearch` 以及 `File Reader`中的`tailx`模式等，暂不支持删除数据的配置。
 
 ## 典型配置如下
 
