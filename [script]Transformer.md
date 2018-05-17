@@ -42,7 +42,7 @@
 		},
 		"transforms":[{
 			"type":"script",
-			"key":"/usr/local/my.sh",
+			"key":"key1",
 			"new":"",
 			"interpreter":"bash",
 			"scriptpath":"",
