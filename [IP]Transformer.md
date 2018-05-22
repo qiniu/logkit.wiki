@@ -17,6 +17,6 @@
 }
 ```
 
-其中 data_path 填写你拥有的ip数据库文件路径，可以在 ipip.net 下载，也可以使用logkit 源码包中的ip数据库（https://github.com/qiniu/logkit/blob/master/transforms/ip/17monipdb.dat）。
+其中 data_path 填写你拥有的ip数据库文件路径，可以在 ipip.net 下载，也可以使用logkit 源码包中的ip数据库（ https://raw.githubusercontent.com/qiniu/logkit/master/transforms/ip/17monipdb.dat ）。
 
 * `key` 字段支持多级嵌套，多级间用`.`符号连接，如`abc.xyz`，表示 data["abc"]["xyz"]中的数据。
