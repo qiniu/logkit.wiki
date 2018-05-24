@@ -1,30 +1,30 @@
-# Logkit version  v1.4.8
+# Logkit version  v1.4.9
 
 # Windows 版本 logkit下载
 
-[windows 64位版本下载](https://pandora-dl.qiniu.com/logkit_windows_v1.4.8.zip)
+[windows 64位版本下载](https://pandora-dl.qiniu.com/logkit_windows_v1.4.9.zip)
 
-[windows 32位版本下载](https://pandora-dl.qiniu.com/logkit_windows32_v1.4.8.zip)
+[windows 32位版本下载](https://pandora-dl.qiniu.com/logkit_windows32_v1.4.9.zip)
 
 
 # Linux Ubuntu/Debian 版本下载
 
-[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_linux_v1.4.8.tar.gz)
+[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_linux_v1.4.9.tar.gz)
 
-[linux 32位版本下载](https://pandora-dl.qiniu.com/logkit_linux32_v1.4.8.tar.gz)
+[linux 32位版本下载](https://pandora-dl.qiniu.com/logkit_linux32_v1.4.9.tar.gz)
 
 # Linux Centos/Redhat 版本下载
 
-[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_centos_v1.4.8.tar.gz)
+[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_centos_v1.4.9.tar.gz)
 
 # MacOS 版本下载
 
-[MacOS 版本下载](https://pandora-dl.qiniu.com/logkit_mac_v1.4.8.tar.gz)
+[MacOS 版本下载](https://pandora-dl.qiniu.com/logkit_mac_v1.4.9.tar.gz)
 
 # Docker 镜像版本下载
 
 ```
-docker pull wonderflow/logkit:v1.4.8
+docker pull wonderflow/logkit:v1.4.9
 docker run -d -p 3000:3000 -v /local/logkit/dataconf:/app/confs -v /local/log/path:/logs/path logkit:<version>
 ```
 
