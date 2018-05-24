@@ -9,7 +9,7 @@
 
 # Linux Ubuntu/Debian 版本下载
 
-[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_linux_v1.4.9.tar.gz)
+[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_v1.4.9.tar.gz)
 
 [linux 32位版本下载](https://pandora-dl.qiniu.com/logkit_linux32_v1.4.9.tar.gz)
 
