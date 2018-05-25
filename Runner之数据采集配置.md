@@ -4,7 +4,7 @@
 
 1. `name` 必填，用来标识runner的名字，一个运行的logkit的runner的唯一标志，重名的runner将只加载一个。同时也用来标志日志。
 1. `batch_len` 可选，每读取多少行作为一个batch，进行解析和发送。默认无限制
-1. `batch_size` 可选，每读取多少数据作为一个batch，单位为byte。默认2097152（2MB:`2*1024*1024`）
+1. `batch_size` 可选，每读取多少数据作为一个batch，单位为`byte`。默认`2097152`（2MB:`2*1024*1024`）
 1. `batch_interval` 可选，每读取多长时间作为一个batch，无论batch达到多少都直接进行解析和发送。默认60秒
 1. `batch_try_times` 可选，每个batch最多尝试发送多少次，如果仍然发送失败，则抛弃该数据。默认永远不抛弃数据始终重试
 1. `extra_info` 可选，为true时带上系统的hostname、ip、os等信息
