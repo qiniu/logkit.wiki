@@ -57,6 +57,7 @@ Transform既可以在Parser前调用，也可以在Parser后调用。同样，�
 * [pandora_key_convert transformer](https://github.com/qiniu/logkit/wiki/%5Bpandora_key_convert%5DTransformer): 将不符合pandora 字段类型的key字符转化为下划线。
 * [UserAgent transformer](https://github.com/qiniu/logkit/wiki/%5BUserAgent%5DTransformer): 浏览器中的user agent信息解析，可以解析出包括设备、操作系统、版本号在内的多种信息。
 * [xml transformer](https://github.com/qiniu/logkit/wiki/%5Bxml%5DTransformer): 将一个符合xml格式的字符串字段，反序列化为对应`map[string]interface{}`结构体类型。
+* [mapreplace transformer](https://github.com/qiniu/logkit/wiki/%5Bmapreplace%5DTransformer): 以map的形式将字符串的值替换到对应映射的内容。
 
 ## 如何贡献更多 Transformer ？
 
