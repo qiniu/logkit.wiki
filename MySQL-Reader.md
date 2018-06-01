@@ -15,7 +15,9 @@ MySQL Reader是以定时任务的形式去执行mysql语句，将mysql读取到�
         "mysql_offset_key":"id",
         "mysql_limit_batch":"100",
         "mysql_cron":"00 00 04 * * *",
-        "mysql_exec_onstart":"true"
+        "mysql_exec_onstart":"true",
+        "history_all": "false",
+        "mysql_table": "",
     },
 ```
 
@@ -31,7 +33,7 @@ MySQL Reader是以定时任务的形式去执行mysql语句，将mysql读取到�
      * 直接写"loop",任务会不停的循环，执行完一次再接着执行下一次，后面可以跟循环的间歇时间，如"loop 10s"，表示每次循环间隔10s，支持的单位还有"m（分钟）"，"h(小时)"
     * crontab的写法,类似于`* * * * * *`，对应的是秒(`0~59`)，分(`0~59`)，时(`0~23`)，日(`1~31`)，月(`1-12`)，星期(`0~6`)，填*号表示所有遍历都执行。
     - 描述式写法,类似于"@midnight", "@every 1h30m"，必须`@`符合开头，目前支持`@hourly`,`@weekly`,`@monthly`,`@yearly`,`@every <time duration>`,`@midnight`
-* `mysql_database`: 数据库名称，数据库名称也支持魔法变量，可以用@(var)的形式写年月日的魔法变量，具体的变量与数字的对应关系参照`魔法变量`的描述。
+* `mysql_database`: 数据库名称，数据库名称也支持魔法变量，可以用@(var)的形式写年月日的魔法变量，具体的变量与数字的对应关系参照`魔法变量`的描述。当`history_all`为true时，表示导入历史数据，此时，数据库名称使用魔法变量只支持@(YYYY) @(YY) @(MM) @(DD) @(hh) @(mm) @(ss)的写法(不支持@(M) @(D) @(h) @(m) @(s)单个数字表示)，同事支持在最后使用通配符*，表示匹配所有后缀例如 mydb@(YYYY)@(MM)@(DD)test*，会匹配出所有以mydb为前缀，日期早于当前时间，同时日期后紧跟着test的数据库，如果当前时间为20180601，则此时mydb20180530test、mydb20180530test001、mydb20180531test002都符合要求。
 * `mysql_sql`: 默认为空，自动读取数据库中所有的表;也可以填写要执行的sql语句,可以用@(var)使用魔法变量，用`;`分号隔开，多个语句按顺序执行。多条sql输出的内容必须schema相同，否则请使用多个配置文件解决不同sql schema问题。
 * `mysql_offset_key`: 指定一个 mysql 的列名，作为 offset 的记录，类型必须是整型，建议使用插入(或修改)数据的时间戳(unixnano)作为该字段。每次查询会指定这个 key 做where条件限制，避免单次查询性能消耗过大。
 * `mysql_limit_batch`: `mysql_sql`的语句，若数据量大，可以填写该字段，分批次查询。
@@ -54,3 +56,5 @@ MySQL Reader是以定时任务的形式去执行mysql语句，将mysql读取到�
     - @(s): 秒,`24`
 * magic_lag_duration: 针对魔法变量进行时间延迟，单位支持h(时)、m(分)、s(秒)，如写`24h`，则渲染出来的时间魔法变量往前1天,`2017年6月5日6时35分24秒` 的 @(D) 渲染出来的就是4. 
 * `tag_file`可选项，可以读取一个json格式的文件，并把json的数据作为标签附着在所有数据之上。典型的应用场景为一些机器或者容器相关的元数据存以json格式放在文件中，logkit发送的数据都带上这些元数据，以便查询时可以快速定位机器元数据，并根据元数据做报警等后续事宜。
+* `history_all`可选项，默认为false，表示不导入历史数据，设置为true时，表示导入符合条件的历史数据，配合`mysql_database`、`mysql_table`使用。
+* `mysql_talbe`可选项，默认为空，表示读取数据库中的所有表，不为空时，表名也支持魔法变量，可以用@(var)的形式写年月日的魔法变量，具体的变量与数字的对应关系参照`魔法变量`的描述。当`history_all`为true时，表示导入历史数据，此时，表名使用魔法变量只支持@(YYYY) @(YY) @(MM) @(DD) @(hh) @(mm) @(ss)的写法(不支持@(M) @(D) @(h) @(m) @(s)单个数字表示)，同事支持在最后使用通配符*，表示匹配所有后缀例如 mytable@(YYYY)@(MM)@(DD)test*，会匹配出所有以mydb为前缀，日期早于当前时间，同时日期后紧跟着test的表名，如果当前时间为20180601，则此时mytable20180530test、mytable20180530test001、mytable20180531test002都符合要求。配合magic_lag_duration使用
