@@ -7,7 +7,8 @@
 ```
 {
 		"type":"discard",
-		"key":"DiscardFieldKey"
+		"key":"DiscardFieldKey",
+                "stage":"after_parser"
 }
 ```
 
@@ -15,6 +16,7 @@ discard transformer的应用场景就在于，当你的数据解析完后，有�
 
 * `key` 字段支持多级嵌套，多级间用`.`符号连接，如`abc.xyz`，表示 data["abc"]["xyz"]中的数据。
 * `key` 也支持写多个，用逗号分隔，比如 `field1,field2` 表示删除field1和field2 2个key。
+* `stage` 默认为`after_parser`，在parser后使用，也可以写 `before_parser`，在parser前，用法类型 `grep -v <key>`, 此时key字段对应的就是过滤掉不要的关键字
 
 
 一份带有discard Transformer的完整配置类似如下：
