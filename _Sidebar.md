@@ -31,6 +31,7 @@
     1. [IP](https://github.com/qiniu/logkit/wiki/%5BIP%5DTransformer)
     1. [date](https://github.com/qiniu/logkit/wiki/%5Bdate%5DTransformer)
     1. [discard](https://github.com/qiniu/logkit/wiki/%5Bdiscard%5DTransformer)
+    1. [pick](https://github.com/qiniu/logkit/wiki/%5Bpick%5DTransformer)
     1. [split](https://github.com/qiniu/logkit/wiki/%5Bsplit%5DTransformer)
     1. [convert](https://github.com/qiniu/logkit/wiki/%5Bconvert%5DTransformer)
     1. [urlparam](https://github.com/qiniu/logkit/wiki/%5Burlparam%5DTransformer)
