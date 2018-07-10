@@ -1,3 +1,5 @@
+## 在社区版的基础上，我们开发了体验更好，功能更全的专业版(logkit-pro)，欢迎大家下载体验 [logkit-pro（专业版）](https://developer.qiniu.com/insight/manual/4738/logkit%20Pro%20%E4%BB%8B%E7%BB%8D)
+
 # Logkit version  v1.5.0
 
 # Windows 版本 logkit下载
