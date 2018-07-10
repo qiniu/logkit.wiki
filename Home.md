@@ -1,14 +1,16 @@
-欢迎大家体验 logkit 的高级版本 [https://logkit-pro.qiniu.com](https://logkit-pro.qiniu.com) , 文档参见： https://qiniu.github.io/pandora-docs/#/logkit-pro
+## 在社区版的基础上，我们开发了体验更好，功能更全的专业版(logkit-pro)，欢迎大家体验 [logkit-pro（专业版）](https://developer.qiniu.com/insight/manual/4738/logkit%20Pro%20%E4%BB%8B%E7%BB%8D)
+
 ------
 
 
-logkit快速开始
+logkit-community快速开始
 ======
 
 简介
 ------
 
-logkit是[Pandora](https://pandora-docs.qiniu.com)开源的一个通用的日志收集工具，可以将不同数据源的数据方便的发送到Pandora进行数据分析，除了基本的数据读取、解析、变换、发送、删除等功能，logkit还具有集群管理、可视化页面配置等强大的功能。
+logkit-community（社区版）是[七牛智能日志管理平台](https://www.qiniu.com/products/insight)开发的一个配套的日志收集工具，支持海量的数据源，方便地发送到[七牛智能日志管理平台](https://www.qiniu.com/products/insight)以及其他常见的数据存储服务进行分析，同时也，除了基本的数据发送功能，logkit还有容错、并发、监控、删除等功能。
+。
 
 下载
 -----
