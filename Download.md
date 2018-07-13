@@ -1,32 +1,32 @@
-## 在社区版的基础上，我们开发了体验更好，功能更全的专业版(logkit-pro)，欢迎大家下载体验 [logkit-pro（专业版）](https://developer.qiniu.com/insight/manual/4738/logkit%20Pro%20%E4%BB%8B%E7%BB%8D)
+## 在社区版的基础上，我们开发了体验更好，功能更全的专业版(logkit-pro)，欢迎大家下载体验 [logkit-pro（专业版）](https://developer.qiniu.com/insight/manual/4738/logkit-pro-induction)
 
-# Logkit version  v1.5.0
+# Logkit version  v1.5.1
 
 # Windows 版本 logkit下载
 
-[windows 64位版本下载](https://pandora-dl.qiniu.com/logkit_windows_v1.5.0.zip)
+[windows 64位版本下载](https://pandora-dl.qiniu.com/logkit_windows_v1.5.1.zip)
 
-[windows 32位版本下载](https://pandora-dl.qiniu.com/logkit_windows32_v1.5.0.zip)
+[windows 32位版本下载](https://pandora-dl.qiniu.com/logkit_windows32_v1.5.1.zip)
 
 
 # Linux Ubuntu/Debian 版本下载
 
-[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_v1.5.0.tar.gz)
+[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_v1.5.1.tar.gz)
 
-[linux 32位版本下载](https://pandora-dl.qiniu.com/logkit_linux32_v1.5.0.tar.gz)
+[linux 32位版本下载](https://pandora-dl.qiniu.com/logkit_linux32_v1.5.1.tar.gz)
 
 # Linux Centos/Redhat 版本下载
 
-[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_centos_v1.5.0.tar.gz)
+[linux 64位版本下载](https://pandora-dl.qiniu.com/logkit_centos_v1.5.1.tar.gz)
 
 # MacOS 版本下载
 
-[MacOS 版本下载](https://pandora-dl.qiniu.com/logkit_mac_v1.5.0.tar.gz)
+[MacOS 版本下载](https://pandora-dl.qiniu.com/logkit_mac_v1.5.1.tar.gz)
 
 # Docker 镜像版本下载
 
 ```
-docker pull wonderflow/logkit:v1.5.0
+docker pull wonderflow/logkit:v1.5.1
 docker run -d -p 3000:3000 -v /local/logkit/dataconf:/app/confs -v /local/log/path:/logs/path logkit:<version>
 ```
 
