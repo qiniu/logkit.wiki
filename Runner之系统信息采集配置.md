@@ -543,6 +543,42 @@
 * "system_unit": 选填, 通过 `systemctl show xxx` 来过滤进程.
 * "cgroup": 选填, 通过读取 `/sys/fs/cgroup/**/cgroup.procs` 文件获取 pid. 填写的内容以 `/` 开头认为是 `cgroup.procs` 所在的文件夹路径, 否则会认为填写的内容为前面给出的路径中的 `**`.
 
+## Memcached(memcached)
+
+### 配置
+
+```json
+{
+    "type": "memcached",
+    "attributes": {
+        "memcached_get_hits": true,
+        "memcached_get_misses": true,
+        "memcached_evictions": true,
+        "memcached_limit_maxbytes": true,
+        "memcached_bytes": true,
+        "memcached_uptime": true,
+        "memcached_curr_items": true,
+        "memcached_total_items": true,
+        "memcached_curr_connections": true,
+        "memcached_total_connections": true,
+        "memcached_connection_structures": true,
+        "memcached_cmd_get": true,
+        "memcached_cmd_set": true,
+        "memcached_delete_hits": true,
+        "memcached_delete_misses": true,
+        "memcached_incr_hits": true,
+        "memcached_incr_misses": true,
+        "memcached_decr_hits": true,
+        "memcached_decr_misses": true,
+        "memcached_cas_hits": true,
+        "memcached_cas_misses": true,
+        "memcached_bytes_read": true,
+        "memcached_bytes_written": true,
+        "memcached_threads": true,
+        "memcached_conn_yields": true
+    }
+}
+```
 
 # 将 `metric` 信息自动导出到七牛 `时序数据库服务`
 时序数据库是专为处理高写入和高并发查询而研制的针对带有时间戳数据的数据库，时序数据库支持对时序数据进行函数计算与分组聚合，并具有持续聚合（Continuous Query）的能力。它可用于存储任何带有时间戳的数据，通常作用于实时监控、应用程序度量、传感器数据汇入和实时数据分析(详细的时序数据库介绍，请参考 [时序数据库](https://qiniu.github.io/pandora-docs/#/quickstart/tsdb) )。
