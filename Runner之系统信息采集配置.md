@@ -580,6 +580,34 @@
 }
 ```
 
+### 字段说明
+
+`attributes` 代表收集的字段，当显式配置某字段为 `false` 时，将不再收集该字段的值，不配置或者配置字段值为`true`时，收集该字段的值。各个字段的含义如下:
+* "memcached_get_hits": get命中次数
+* "memcached_get_misses": get未命中次数
+* "memcached_evictions": 驱逐次数
+* "memcached_limit_maxbytes": 限制大字节数
+* "memcached_bytes": 字节数
+* "memcached_uptime": 运行时间
+* "memcached_curr_items": 当前数量
+* "memcached_curr_connections": 当前连接数
+* "memcached_total_connections": 总连接数
+* "memcached_connection_structures": 连接结构数
+* "memcached_cmd_get": get请求数
+* "memcached_cmd_set": set请求数
+* "memcached_delete_hits": delete命中次数
+* "memcached_delete_misses": delete未命中次数
+* "memcached_incr_hits": incr命中次数
+* "memcached_incr_misses": incr未命中次数
+* "memcached_decr_hits": decr命中次数
+* "memcached_decr_misses": decr未命中次数
+* "memcached_cas_hits": cas命中次数
+* "memcached_cas_misses": cas未命中次数
+* "memcached_bytes_read": 读取字节数
+* "memcached_bytes_written": 响应字节数
+* "memcached_threads": 线程数
+* "memcached_conn_yields": 连接退让次数
+
 # 将 `metric` 信息自动导出到七牛 `时序数据库服务`
 时序数据库是专为处理高写入和高并发查询而研制的针对带有时间戳数据的数据库，时序数据库支持对时序数据进行函数计算与分组聚合，并具有持续聚合（Continuous Query）的能力。它可用于存储任何带有时间戳的数据，通常作用于实时监控、应用程序度量、传感器数据汇入和实时数据分析(详细的时序数据库介绍，请参考 [时序数据库](https://qiniu.github.io/pandora-docs/#/quickstart/tsdb) )。
 对于系统信息来说导出到 `tsdb` 比导出到 `logdb` 更具有使用价值，我们强烈建议在添加 `metric runner` 时将数据导出到 `tsdb` 而不是 `logdb`。
