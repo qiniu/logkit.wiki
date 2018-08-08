@@ -137,14 +137,14 @@ TEST_LOG_B \[%{TEST_TIMESTAMP:timestamp:date}\] %{NUMBER:myfloat:float} %{WORD:m
 "POST /resouce/abc HTTP/1.1"
 ```
 
-2. POST中不包含协议信息
+2. GET中不包含协议信息
 ```
 "GET /resouce/abc"
 ```
 
 此时就需要编写一种组合场景，表达`或`的逻辑，此时可以在Pattern组合中融入正则表达式的组概念，如下串即可解析：
 ```
-"(?:%{WORD:verb} %{NOTSPACE:request}(?: HTTP/%{NUMBER:httpversion}))"
+MYLOGFIANL "%{WORD:verb} %{NOTSPACE:request}\s*(?: HTTP/%{NUMBER:httpversion}|)"
 ```
 其中括号就是正则表达式的组，组里面还可以包含组，每个组通过"?"问号开头表示可以存在0次或1次，":"冒号后表达匹配的内容。
 
