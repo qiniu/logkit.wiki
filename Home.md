@@ -1,5 +1,7 @@
 ## 在社区版的基础上，我们开发了体验更好，功能更全的专业版(logkit-pro)，欢迎大家体验 [logkit-pro（专业版）](https://logkit-pro.qiniu.com)
 
+迁移文档： https://developer.qiniu.com/insight/manual/5040/migrated-from-the-open-source-logkit-logkit-pro
+
 ------
 
 
